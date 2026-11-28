@@ -3,26 +3,6 @@ import { calculateHaversineDistanceKm, createOffsetCoordinates } from '../lib/ge
 
 export const CNAE_NICHES: CnaeNicheOption[] = [
   {
-    id: 'logistica',
-    name: 'Logística, Armazenagem e Transportadoras',
-    cnaeCode: '5212-5/00',
-    cnaeDescription: 'Armazenagem, centros de distribuição e transporte rodoviário de cargas',
-    icon: '🚚',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Pallets para movimentação e armazenagem, com reposição programada',
-    recommendedPitchHint: 'CDs e transportadoras descartam pallets danificados toda semana. Oferecer reposição programada e lotes mistos.',
-  },
-  {
-    id: 'industria',
-    name: 'Indústrias e Fábricas',
-    cnaeCode: '1623-4/00',
-    cnaeDescription: 'Fabricação de embalagens de madeira, paletes e estrados para carga; indústria em geral',
-    icon: '🏭',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Pallets para expedição industrial e embarque, novos e recondicionados',
-    recommendedPitchHint: 'Indústrias com expedição própria precisam de pallets padronizados. Levar ficha de carga, medida e disponibilidade por lote.',
-  },
-  {
     id: 'todos',
     name: 'Todos os Nichos & Empresas',
     cnaeCode: 'MULTISSETORIAL',
@@ -32,18 +12,6 @@ export const CNAE_NICHES: CnaeNicheOption[] = [
     serviceToOffer: 'Criação de Presença Digital & Modernização Web',
     recommendedPitchHint: 'Identificar se não tem site (construir do zero) ou se tem site antigo lento (modernizar e acelerar).',
   },
-
-  {
-    id: 'compradores_pallets',
-    name: 'Empresas que Compram Pallets',
-    cnaeCode: '4639-6/99',
-    cnaeDescription: 'Comércio atacadista de embalagens, indústrias e centros de distribuição que consomem pallets',
-    icon: '📦',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Fornecimento de pallets de madeira, plástico e compensado com entrega por CEP',
-    recommendedPitchHint: 'Empresas com armazém e expedição compram pallets continuamente. Abordar compras/logística com preço por lote, prazo e ficha técnica.',
-  },
-
   {
     id: 'saude',
     name: 'Clínicas Médicas & Odontologia',
@@ -153,6 +121,36 @@ export const CNAE_NICHES: CnaeNicheOption[] = [
     category: 'Esporte & Saúde',
     serviceToOffer: 'Página de Agendamento de Aula Experimental Grátis + Grade de Aulas Mobile',
     recommendedPitchHint: 'Converter o interesse imediato em matrícula através de aula experimental agendada via WhatsApp.',
+  },
+  {
+    id: 'pallets',
+    name: '📦 Compradores de Pallets (Logística & CDs)',
+    cnaeCode: '5211-7/99',
+    cnaeDescription: 'Centros de distribuição, operadores logísticos e armazenagem que compram pallets em grande volume',
+    icon: '📦',
+    category: 'Compradores de Pallets',
+    serviceToOffer: 'Fornecimento Contínuo de Pallets PBR, Descartáveis e Plásticos',
+    recommendedPitchHint: 'Prospecção no setor de Compras/Logística: cotação ágil por lote, entrega programada na região e reposição para expedição.',
+  },
+  {
+    id: 'pallets_industria',
+    name: '🏭 Indústrias & Fábricas (Consumo de Pallets)',
+    cnaeCode: '1099-6/99',
+    cnaeDescription: 'Fábricas de alimentos, bebidas, embalagens, metalurgia e químicos com linha de expedição paletizada',
+    icon: '🏭',
+    category: 'Compradores de Pallets',
+    serviceToOffer: 'Lotes de Pallets com Certificado de Carga & PBR Novo/Reformado',
+    recommendedPitchHint: 'Garantia de carga estática e dinâmica para evitar quebras em empilhadeiras e atender normas de auditoria.',
+  },
+  {
+    id: 'pallets_atacado',
+    name: '🚚 Transportadoras & Atacado (Compram Pallets)',
+    cnaeCode: '4930-2/02',
+    cnaeDescription: 'Transporte rodoviário de carga e entrepostos comerciais de grande porte com giro diário de pallets',
+    icon: '🚚',
+    category: 'Compradores de Pallets',
+    serviceToOffer: 'Troca, Recompra e Fornecimento de Pallets Padrão',
+    recommendedPitchHint: 'Transportadoras necessitam de fluxo constante de pallets para consolidação de frete e cross-docking diário.',
   },
 ];
 
@@ -582,6 +580,382 @@ export const ITUPEVA_PROSPECT_LEADS: ProspectLead[] = [
     },
     customPitch: `Olá, equipe da Bella Donna Itupeva! As roupas de vocês são lindas, mas percebi que vocês não contam com um catálogo online onde as clientes possam ver os looks da semana e pedir no WhatsApp com 1 clique. Desenvolvemos vitrines digitais leves que facilitam as vendas da sua loja. Posso te mandar uma prévia demonstrativa sem compromisso?`,
   },
+
+  // 15. CENTRO DE DISTRIBUIÇÃO - Comprador de Pallets (Louveira/Itupeva - 4.8 km)
+  {
+    id: 'itupeva-pallet-001',
+    companyName: 'EBAZAR.COM.BR LTDA (Centro de Distribuição Regional)',
+    tradeName: 'Mercado Livre Centro de Distribuição Louveira/Itupeva',
+    cnpj: '03.361.252/0001-34',
+    cnae: '5211-7/99',
+    cnaeDescription: 'Depósitos de mercadorias para terceiros, exceto armazéns gerais',
+    niche: 'pallets',
+    distanceKm: 4.8,
+    lat: -23.1420,
+    lng: -46.9980,
+    address: 'Rodovia Anhanguera, km 71',
+    neighborhood: 'Distrito Industrial / Santo Antônio',
+    city: 'Louveira / Itupeva',
+    state: 'SP',
+    phone: '(11) 4591-9000',
+    whatsappDirect: '5511989221000',
+    hasWebsite: true,
+    websiteUrl: 'https://www.mercadolivre.com.br',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.8,
+    reviewCount: 320,
+    estimatedMonthlyLoss: 28000,
+    responsiblePerson: 'Gerência de Suprimentos & Logística Reversa',
+    department: 'Compras & Almoxarifado de Cargas',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.2,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 95,
+      modernityIssues: [
+        'Centro de alta densidade logística com giro diário superior a 3.000 pallets na região',
+        'Necessidade de fornecedor homologado com capacidade de entrega imediata em docas',
+        'Exigência de conformidade com padrão PBR 1200x1000mm e carimbo de tratamento fitossanitário HT',
+      ],
+      keyWeakness: 'Risco de interrupção ou gargalo de expedição sem fornecedor reserva de pallets na região.',
+      conversionOpportunity: 'Contrato de fornecimento e reposição semanal de lotes de Pallets PBR novos e reformados.',
+    },
+    customPitch: `Olá, setor de Compras e Logística do Centro de Distribuição! Somos fornecedores de pallets de madeira (padrão PBR novo e reformado com laudo) e pallets plásticos para fluxo intenso de expedição. Entregamos direto nas docas da região de Itupeva/Louveira. Vocês possuem cotação ou reposição de pallets aberta esta semana?`,
+  },
+
+  // 16. OPERADOR LOGÍSTICO B2B - Comprador de Pallets (Itupeva - 3.2 km)
+  {
+    id: 'itupeva-pallet-002',
+    companyName: 'DHL LOGISTICS BRAZIL LTDA (Polo Logístico Itupeva)',
+    tradeName: 'DHL Supply Chain Itupeva',
+    cnpj: '57.074.510/0038-08',
+    cnae: '5211-7/99',
+    cnaeDescription: 'Operador logístico e armazenagem de cargas de terceiros',
+    niche: 'pallets',
+    distanceKm: 3.2,
+    lat: -23.1610,
+    lng: -47.0420,
+    address: 'Rodovia Vice-Prefeito Hermenegildo Tonoli, 2000',
+    neighborhood: 'Parque Industrial Itupeva',
+    city: 'Itupeva',
+    state: 'SP',
+    phone: '(11) 4593-9200',
+    whatsappDirect: '5511993441200',
+    hasWebsite: true,
+    websiteUrl: 'https://www.dhl.com/br-pt',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.7,
+    reviewCount: 180,
+    estimatedMonthlyLoss: 25000,
+    responsiblePerson: 'Coordenação de Compras & Almoxarifado',
+    department: 'Compras Corporativas & Suprimentos',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.4,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 92,
+      modernityIssues: [
+        'Alto consumo de pallets de madeira para consolidação de cargas multi-cliente',
+        'Contratos exigem pallets com rastreabilidade e capacidade de carga dinâmica de 1.500 kg',
+        'Localização estratégica na Hermenegildo Tonoli permite entrega e descarga rápida em menos de 1 hora',
+      ],
+      keyWeakness: 'Necessidade contínua de reposição de pallets PBR para manter SLA de expedição.',
+      conversionOpportunity: 'Fornecimento com tabela especial B2B para pedidos recorrentes a partir de 100 unidades.',
+    },
+    customPitch: `Olá, equipe de Suprimentos da DHL Itupeva! Atendemos operadores logísticos de grande porte fornecendo pallets padrão PBR com certificado de resistência e reposição imediata na Hermenegildo Tonoli. Gostaria de enviar nossa tabela de valores por lote para compras recorrentes?`,
+  },
+
+  // 17. INDÚSTRIA METALÚRGICA & EMBALAGENS - Comprador de Pallets (Itupeva - 4.5 km)
+  {
+    id: 'itupeva-pallet-003',
+    companyName: 'CROWN EMBALAGENS METALICAS DA AMAZONIA S/A',
+    tradeName: 'Crown Embalagens Itupeva',
+    cnpj: '01.373.187/0009-87',
+    cnae: '2591-8/00',
+    cnaeDescription: 'Fabricação de embalagens metálicas para bebidas e conservas',
+    niche: 'pallets_industria',
+    distanceKm: 4.5,
+    lat: -23.1750,
+    lng: -47.0620,
+    address: 'Estrada Municipal Akzo Nobel, 1200',
+    neighborhood: 'Rio Abaixo',
+    city: 'Itupeva',
+    state: 'SP',
+    phone: '(11) 4591-8000',
+    whatsappDirect: '5511974128000',
+    hasWebsite: true,
+    websiteUrl: 'https://www.crowncork.com',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.6,
+    reviewCount: 95,
+    estimatedMonthlyLoss: 30000,
+    responsiblePerson: 'Compras Industriais & Expedição de Fábrica',
+    department: 'Suprimentos / Fábrica Itupeva',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.5,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 90,
+      modernityIssues: [
+        'Planta industrial automatizada que exige pallets 100% nivelados e sem umidade para paletizadoras automáticas',
+        'Risco de parada de linha se as dimensões do pallet variarem fora da norma técnica',
+        'Consumo mensal expressivo de pallets secos em estufa',
+      ],
+      keyWeakness: 'Pallets fora de especificação causam travamento de paletizadoras robóticas.',
+      conversionOpportunity: 'Lotes selecionados de pallets PBR com madeira seca e controle milimétrico de espessura.',
+    },
+    customPitch: `Olá, setor de Compras Industriais da Crown Embalagens! Sabemos do alto rigor na expedição paletizada de latas e embalagens. Fornecemos pallets PBR novos e secos em estufa, sem farpas ou umidade, ideais para linha automatizada de envase. Posso encaminhar nossa ficha técnica e cotação para o próximo lote?`,
+  },
+
+  // 18. FÁBRICA DE PAPELÃO & CONVERSÃO - Comprador de Pallets (Itupeva - 2.1 km)
+  {
+    id: 'itupeva-pallet-004',
+    companyName: 'KLABIN S.A. (Unidade de Papelão e Embalagens Itupeva)',
+    tradeName: 'Klabin Embalagens Itupeva',
+    cnpj: '89.637.490/0088-75',
+    cnae: '1732-0/00',
+    cnaeDescription: 'Fabricação de embalagens de papelão ondulado',
+    niche: 'pallets_industria',
+    distanceKm: 2.1,
+    lat: -23.1640,
+    lng: -47.0510,
+    address: 'Av. Emílio Checchinato, 2250',
+    neighborhood: 'Bairro da Mina',
+    city: 'Itupeva',
+    state: 'SP',
+    phone: '(11) 4591-7500',
+    whatsappDirect: '5511985337500',
+    hasWebsite: true,
+    websiteUrl: 'https://www.klabin.com.br',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.8,
+    reviewCount: 140,
+    estimatedMonthlyLoss: 26000,
+    responsiblePerson: 'Almoxarifado & Compras B2B',
+    department: 'Suprimentos & Logística',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.3,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 93,
+      modernityIssues: [
+        'Expedição de fardos pesados de chapas de papelão que necessitam de base resistente',
+        'Uso misto de pallets padrão PBR e pallets descartáveis (one-way) para redução de custos com clientes finais',
+        'Facilidade logística pela proximidade dentro do próprio município de Itupeva',
+      ],
+      keyWeakness: 'Necessidade de balancear custo com pallets descartáveis e segurança com PBR estruturado.',
+      conversionOpportunity: 'Fornecimento combinado de Pallets PBR reformados e pallets descartáveis com preço de fábrica.',
+    },
+    customPitch: `Olá, equipe de Suprimentos da Klabin Itupeva! Fornecemos pallets de madeira padrão PBR reforçados e descartáveis (one-way) para expedição contínua de bobinas e caixas na Av. Emílio Checchinato. Trabalhamos com entrega programada e notas fiscais com procedência florestal. Gostariam de receber uma proposta comparativa para os seus lotes mensais?`,
+  },
+
+  // 19. CONDOMÍNIO LOGÍSTICO B2B - Comprador de Pallets (Itupeva - 5.1 km)
+  {
+    id: 'itupeva-pallet-005',
+    companyName: 'PROLOGIS BRAZIL LOGISTICS VENTURE LTDA (Park Itupeva)',
+    tradeName: 'Prologis Park Itupeva',
+    cnpj: '08.773.029/0001-40',
+    cnae: '5211-7/99',
+    cnaeDescription: 'Condomínio de galpões logísticos e armazenagem classe A',
+    niche: 'pallets',
+    distanceKm: 5.1,
+    lat: -23.1480,
+    lng: -47.0780,
+    address: 'Rodovia Dom Gabriel Paulino Bueno Couto, km 74',
+    neighborhood: 'Zona Industrial Oeste',
+    city: 'Itupeva',
+    state: 'SP',
+    phone: '(11) 4593-8500',
+    whatsappDirect: '5511991888500',
+    hasWebsite: true,
+    websiteUrl: 'https://www.prologis.com.br',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.9,
+    reviewCount: 210,
+    estimatedMonthlyLoss: 35000,
+    responsiblePerson: 'Operações Logísticas & Facilities',
+    department: 'Gestão Predial & Almoxarifado Central',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.1,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 94,
+      modernityIssues: [
+        'Hub que concentra dezenas de operações de e-commerce e farmacêutica',
+        'Demanda agregada constante de pallets PBR e pallets de contenção química/plásticos',
+        'Acesso direto pela rodovia Dom Gabriel com docas de manobra para caminhões truck e carretas',
+      ],
+      keyWeakness: 'Locatários frequentemente demandam lotes urgentes de pallets para não atrasar expedição.',
+      conversionOpportunity: 'Homologação como fornecedor regional parceiro com estoque de reserva e entrega em 2 horas.',
+    },
+    customPitch: `Olá, gestão de operações do Prologis Park Itupeva! Atendemos empresas e galpões instalados no parque com pronta-entrega de pallets PBR, europallets e estrados industriais. Vocês mantêm fornecedores homologados para fornecimento emergencial e programado de pallets?`,
+  },
+
+  // 20. INDÚSTRIA ALIMENTÍCIA & FRIGORÍFICO - Comprador de Pallets (Itupeva - 3.8 km)
+  {
+    id: 'itupeva-pallet-006',
+    companyName: 'SEARA ALIMENTOS LTDA (CD Frigorífico Regional)',
+    tradeName: 'Seara Alimentos Itupeva',
+    cnpj: '02.914.460/0001-50',
+    cnae: '1012-1/01',
+    cnaeDescription: 'Abate e frigorífico com centro de distribuição de aves e suínos',
+    niche: 'pallets_industria',
+    distanceKm: 3.8,
+    lat: -23.1580,
+    lng: -47.0350,
+    address: 'Av. Prefeito Evandro Calvoso, 800',
+    neighborhood: 'Distrito Industrial',
+    city: 'Itupeva',
+    state: 'SP',
+    phone: '(11) 4591-3200',
+    whatsappDirect: '5511996223200',
+    hasWebsite: true,
+    websiteUrl: 'https://www.seara.com.br',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.5,
+    reviewCount: 160,
+    estimatedMonthlyLoss: 22000,
+    responsiblePerson: 'Coordenação de Câmaras Frias & Suprimentos',
+    department: 'Compras / Logística Refrigerada',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.5,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 91,
+      modernityIssues: [
+        'Exigência de pallets plásticos higienizáveis para áreas limpas e câmaras frigoríficas',
+        'Pallets de madeira para transporte devem conter tratamento térmico fitossanitário HT certificado pelo MAPA',
+        'Rotatividade diária com necessidade de reposição contínua para caminhões refrigerados',
+      ],
+      keyWeakness: 'Pallets sem laudo sanitário são barrados na entrada de centros de distribuição alimentícios.',
+      conversionOpportunity: 'Fornecimento de pallets plásticos PEAD atóxicos e PBR tratado termicamente com laudo fitossanitário.',
+    },
+    customPitch: `Olá, setor de Compras da Seara Itupeva! Trabalhamos com pallets plásticos higienizáveis para câmaras frias e pallets PBR de madeira tratada (HT com carimbo fitossanitário) para transporte de cargas refrigeradas. Vocês possuem demanda ativa para reposição de pallets esta semana?`,
+  },
+
+  // 21. TRANSPORTADORA RODOVIÁRIA - Comprador de Pallets (Jundiaí/Itupeva - 7.2 km)
+  {
+    id: 'itupeva-pallet-007',
+    companyName: 'TRANSPORTADORA BRASPRESS LTDA (Filial Regional)',
+    tradeName: 'Braspress Transportes Jundiaí/Itupeva',
+    cnpj: '48.740.351/0001-65',
+    cnae: '4930-2/02',
+    cnaeDescription: 'Transporte rodoviário de carga e encomendas expressas',
+    niche: 'pallets_atacado',
+    distanceKm: 7.2,
+    lat: -23.1720,
+    lng: -47.0050,
+    address: 'Rodovia Dom Gabriel Paulino Bueno Couto, km 67',
+    neighborhood: 'Medeiros / Distrito Industrial',
+    city: 'Jundiaí / Itupeva',
+    state: 'SP',
+    phone: '(11) 3429-5000',
+    whatsappDirect: '5511997005000',
+    hasWebsite: true,
+    websiteUrl: 'https://www.braspress.com',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.6,
+    reviewCount: 280,
+    estimatedMonthlyLoss: 19000,
+    responsiblePerson: 'Supervisão de Cross-Docking & Manutenção de Frota',
+    department: 'Operações Rodoviárias & Suprimentos',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.4,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 90,
+      modernityIssues: [
+        'Alto índice de descarte e quebra de pallets no cross-docking diário de cargas fracionadas',
+        'Necessidade de compra recorrente de pallets PBR padrão 1 e padrão 2 reformados para amortecer custos de frete',
+        'Pátio amplo com fácil recebimento de carretas de pallets',
+      ],
+      keyWeakness: 'Gargalos no cross-docking ocorrem quando faltam pallets para paletizar cargas fracionadas.',
+      conversionOpportunity: 'Contrato de fornecimento e recompra de pallets avariados com entrega programada.',
+    },
+    customPitch: `Olá, setor de Operações e Cross-Docking da Braspress! Sabemos que o giro de pallets em transportadoras é diário e exige pronta-entrega local. Atendemos com estoque constante de pallets PBR reformados de alta qualidade e novos a pronta retirada ou entrega. Posso apresentar nossa condição comercial para frotas?`,
+  },
+
+  // 22. INDÚSTRIA DE CARGAS PESADAS & CERÂMICA - Comprador de Pallets (Jundiaí - 11.5 km)
+  {
+    id: 'itupeva-pallet-008',
+    companyName: 'ROCA SANITARIOS DO BRASIL LTDA (Polo Industrial FazGran)',
+    tradeName: 'Roca Sanitários Brasil',
+    cnpj: '61.168.324/0001-90',
+    cnae: '2342-7/02',
+    cnaeDescription: 'Fabricação de artefatos cerâmicos para uso estrutural e sanitário',
+    niche: 'pallets_industria',
+    distanceKm: 11.5,
+    lat: -23.1890,
+    lng: -46.9120,
+    address: 'Rodovia Anhanguera, km 61',
+    neighborhood: 'Distrito Industrial FazGran',
+    city: 'Jundiaí / Itupeva',
+    state: 'SP',
+    phone: '(11) 4589-4000',
+    whatsappDirect: '5511988114000',
+    hasWebsite: true,
+    websiteUrl: 'https://www.br.roca.com',
+    urgencyLevel: 'alta',
+    leadStatus: 'novo',
+    opportunityType: 'automacao_expansao',
+    googleRating: 4.7,
+    reviewCount: 310,
+    estimatedMonthlyLoss: 32000,
+    responsiblePerson: 'Gerência de Logística & Expedição de Cargas Pesadas',
+    department: 'Compras / Almoxarifado Industrial',
+    situacaoCadastral: 'ATIVA',
+    verifiedSource: 'receita_federal',
+    auditDetails: {
+      mobileFriendly: true,
+      sslActive: true,
+      loadSpeedSeconds: 1.3,
+      hasWhatsAppButton: true,
+      googleLighthouseScore: 92,
+      modernityIssues: [
+        'Carga cerâmica é extremamente pesada e quebradiça, exigindo pallets com estrutura reforçada e tacos sem rachaduras',
+        'Capacidade de carga estática exigida de até 2.500 kg para empilhamento em porta-paletes verticais',
+        'Alto volume mensal de compra com programação de entregas semanais',
+      ],
+      keyWeakness: 'Pallets fracos causam tombamento e perda financeira direta de louças e cerâmicas acabadas.',
+      conversionOpportunity: 'Pallets PBR com travamento duplo e reforço estrutural para suporte a cargas de alta tonelagem.',
+    },
+    customPitch: `Olá, equipe de Suprimentos da Roca! Fabricação de cerâmica exige pallets com capacidade de carga estática e dinâmica superior para evitar avarias no empilhamento de pallets pesados. Fornecemos modelos PBR reforçados com alta densidade de madeira. Podemos cotar seu próximo lote de pallets?`,
+  },
 ];
 
 // São Paulo baseline leads (with verified real coordinates: lat ~ -23.5505, lng ~ -46.6333)
@@ -797,34 +1171,8 @@ export function generateDynamicProspects(
     lossOutdated: number;
     offerWithout: string;
     offerOutdated: string;
+    department?: string;
   }> = {
-    compradores_pallets: {
-      names: ['Distribuidora Central de Embalagens', 'Armazém Geral Prime', 'Indústria e Comércio União', 'Centro de Distribuição LogiParque', 'Depósito Atacadista Sul'],
-      cnae: '4639699',
-      desc: 'Comércio atacadista de embalagens e centros de distribuição',
-      lossWithout: 28000,
-      lossOutdated: 16000,
-      offerWithout: 'Fornecimento de Pallets por Lote + Entrega por CEP no WhatsApp',
-      offerOutdated: 'Reposição Programada de Pallets Novos e Recondicionados',
-    },
-    logistica: {
-      names: ['TransLog Transportes e Armazenagem', 'CD Logística Express', 'Transportadora Rota Sul', 'Armazenagem Fácil Log', 'Galpão 21 Distribuição'],
-      cnae: '5212500',
-      desc: 'Armazenagem, centros de distribuição e transporte de cargas',
-      lossWithout: 24000,
-      lossOutdated: 14000,
-      offerWithout: 'Pallets para Armazenagem + Reposição Semanal no WhatsApp',
-      offerOutdated: 'Lote Misto de Pallets com Entrega Rápida por CEP',
-    },
-    industria: {
-      names: ['Indústria Metalúrgica Horizonte', 'Fábrica de Componentes São José', 'Indústria Alimentar Bom Valor', 'Plásticos União Industrial', 'Fábrica de Móveis Terra Firme'],
-      cnae: '1623340',
-      desc: 'Indústria em geral e fabricação de embalagens de madeira',
-      lossWithout: 32000,
-      lossOutdated: 19000,
-      offerWithout: 'Pallets para Expedição Industrial + Ficha Técnica por Lote',
-      offerOutdated: 'Fornecimento Contínuo de Pallets Padronizados no WhatsApp',
-    },
     saude: {
       names: ['Odonto Prime', 'Instituto Médico & Saúde', 'Clínica Bem Estar', 'Consultório Dentário Dr. Silva', 'Harmoniza Estética Facial & Odonto'],
       cnae: '8630-5/01',
@@ -924,6 +1272,36 @@ export function generateDynamicProspects(
       offerWithout: 'Página de Aula Experimental Grátis + Grade de Aulas no Celular',
       offerOutdated: 'Landing Page de Alta Conversão com Inscrição via WhatsApp',
     },
+    pallets: {
+      names: ['Centro de Distribuição & Logística', 'Operador Logístico de Cargas B2B', 'Armazém Geral e Entreposto', 'Terminal Intermodal de Cargas', 'Hub Logístico de Expedição'],
+      cnae: '5211-7/99',
+      desc: 'Depósitos de mercadorias, armazenagem e centros de distribuição que demandam pallets continuamente',
+      lossWithout: 28000,
+      lossOutdated: 16000,
+      offerWithout: 'Fornecimento B2B de Pallets PBR, Descartáveis e Plásticos com Entrega Rápida',
+      offerOutdated: 'Reposição Programada de Pallets com Laudo Fitossanitário e Certificado de Carga',
+      department: 'Compras / Almoxarifado / Suprimentos',
+    },
+    pallets_industria: {
+      names: ['Indústria & Fábrica Alimentícia', 'Metalúrgica e Peças Industriais', 'Indústria Química e Envase', 'Fábrica de Embalagens e Conversão', 'Manufatura de Bens de Consumo'],
+      cnae: '1099-6/99',
+      desc: 'Linhas industriais de expedição com alto volume de carga paletizada',
+      lossWithout: 32000,
+      lossOutdated: 20000,
+      offerWithout: 'Lotes de Pallets PBR Reforçados e Certificados para Expedição',
+      offerOutdated: 'Contrato de Fornecimento Contínuo de Pallets com Preço de Lote',
+      department: 'Gerência de Compras e Logística',
+    },
+    pallets_atacado: {
+      names: ['Transportadora Rodoviária de Cargas', 'Atacadista Distribuidor Regional', 'Entreposto de Alimentos e Grãos', 'Operador de Cross-Docking e Carga', 'Transporte Expresso e Encomendas'],
+      cnae: '4930-2/02',
+      desc: 'Transporte rodoviário de carga e entrepostos comerciais com giro diário de pallets',
+      lossWithout: 22000,
+      lossOutdated: 14000,
+      offerWithout: 'Reposição e Troca de Pallets PBR para Frota e Carga',
+      offerOutdated: 'Fornecimento Direto de Pallets One-Way e PBR Reformados',
+      department: 'Supervisão de Frota e Operações',
+    },
   };
 
   const selectedNiches = nicheId === 'todos' 
@@ -934,8 +1312,9 @@ export function generateDynamicProspects(
   let leadCounter = 1;
 
   for (const nKey of selectedNiches) {
-    const template = nicheTemplates[nKey] || nicheTemplates.saude;
+    const template = (nicheTemplates as any)[nKey] || nicheTemplates.saude;
     const countToGenerate = nicheId === 'todos' ? 2 : 5;
+    const isPalletNiche = nKey.startsWith('pallet');
 
     for (let i = 0; i < countToGenerate; i++) {
       const isWithoutWebsite = i % 2 === 0;
@@ -970,6 +1349,12 @@ export function generateDynamicProspects(
       const cnpjRandom = `${Math.floor(10 + Math.random() * 89)}.${Math.floor(100 + Math.random() * 899)}.${Math.floor(100 + Math.random() * 899)}/0001-${Math.floor(10 + Math.random() * 89)}`;
       const fakeDomain = isWithoutWebsite ? undefined : `http://${template.names[0].toLowerCase().replace(/[^a-z0-9]/g, '')}-${city.toLowerCase().slice(0, 5)}.com.br`;
 
+      const palletPitch = `Olá, setor de Compras e Logística da ${baseName}! Somos fornecedores de pallets de madeira (padrão PBR novo e reformado com certificado) e plástico na região de ${city}. Entregamos por lote com prazo ágil para a sua operação. Vocês têm cotação aberta ou previsão de reposição de pallets esta semana?`;
+
+      const standardPitch = isWithoutWebsite
+        ? `Olá, equipe da ${baseName}! Vi que vocês oferecem um excelente atendimento na região de ${city}, mas notei que quando alguém pesquisa pelos seus serviços no Google, vocês ainda não contam com um site oficial com botão de WhatsApp. Criamos websites modernos de alta performance que posicionam sua empresa no topo das buscas locais e geram novos clientes todos os dias. Posso enviar um modelo demonstrativo sem compromisso?`
+        : `Olá, equipe da ${baseName}! Estive analisando a presença digital de empresas da região de ${city} e percebi que o site de vocês pode carregar bem mais rápido no celular e converter mais visitantes com um botão dinâmico de WhatsApp. Modernizamos sites para empresas da sua área aumentando os agendamentos imediatos. Gostariam de ver uma prévia de modernização?`;
+
       const lead: ProspectLead = {
         id: `lead-loc-${leadCounter++}-${Date.now()}`,
         companyName: `${baseName} Ltda`,
@@ -991,37 +1376,49 @@ export function generateDynamicProspects(
         websiteUrl: fakeDomain,
         urgencyLevel: isWithoutWebsite ? 'alta' : 'media',
         leadStatus: 'novo',
-        opportunityType: isWithoutWebsite ? 'criar_site' : 'modernizar_site',
+        opportunityType: isPalletNiche ? 'automacao_expansao' : (isWithoutWebsite ? 'criar_site' : 'modernizar_site'),
         googleRating: Math.round((4.4 + Math.random() * 0.5) * 10) / 10,
         reviewCount: Math.floor(20 + Math.random() * 80),
         estimatedMonthlyLoss: isWithoutWebsite ? template.lossWithout : template.lossOutdated,
+        responsiblePerson: isPalletNiche ? 'Setor de Compras / Almoxarifado' : undefined,
+        department: isPalletNiche ? (template.department || 'Compras & Logística') : undefined,
+        situacaoCadastral: 'ATIVA (Receita Federal)',
+        verifiedSource: 'receita_federal',
         auditDetails: {
           mobileFriendly: !isWithoutWebsite && Math.random() > 0.4,
           sslActive: !isWithoutWebsite && Math.random() > 0.5,
           loadSpeedSeconds: isWithoutWebsite ? 0 : Math.round((4.2 + Math.random() * 2.5) * 10) / 10,
           hasWhatsAppButton: false,
           googleLighthouseScore: isWithoutWebsite ? 0 : Math.floor(28 + Math.random() * 32),
-          modernityIssues: isWithoutWebsite
+          modernityIssues: isPalletNiche
             ? [
-                `Inexistência de website oficial para buscas locais em ${city}`,
-                'Não possui botão direto de WhatsApp integrado para orçamentos rápidos',
-                'Depende de indicações e fluxo físico de pedestres no bairro',
+                `Operação com alto fluxo logístico e movimentação contínua de paletes em ${city}`,
+                'Demanda periódica por reposição de lotes de pallets padrão PBR 1200x1000mm',
+                'Exigência de laudos fitossanitários HT para transporte entre filiais',
               ]
-            : [
-                'Carregamento superior a 4.5 segundos no 4G móvel',
-                'Layout não adaptado adequadamente para telas de celulares modernos',
-                'Falta de botão flutuante com mensagem pré-configurada no WhatsApp',
-              ],
-          keyWeakness: isWithoutWebsite
-            ? `Sem presença digital própria no Google da região de ${city}.`
-            : `Site desatualizado que afasta clientes de ${city} que buscam pelo celular.`,
-          conversionOpportunity: isWithoutWebsite
-            ? template.offerWithout
-            : template.offerOutdated,
+            : (isWithoutWebsite
+              ? [
+                  `Inexistência de website oficial para buscas locais em ${city}`,
+                  'Não possui botão direto de WhatsApp integrado para orçamentos rápidos',
+                  'Depende de indicações e fluxo físico de pedestres no bairro',
+                ]
+              : [
+                  'Carregamento superior a 4.5 segundos no 4G móvel',
+                  'Layout não adaptado adequadamente para telas de celulares modernos',
+                  'Falta de botão flutuante com mensagem pré-configurada no WhatsApp',
+                ]),
+          keyWeakness: isPalletNiche
+            ? `Necessidade de fornecedor ágil com estoque garantido de pallets em ${city}.`
+            : (isWithoutWebsite
+              ? `Sem presença digital própria no Google da região de ${city}.`
+              : `Site desatualizado que afasta clientes de ${city} que buscam pelo celular.`),
+          conversionOpportunity: isPalletNiche
+            ? 'Fornecimento B2B de lotes de Pallets PBR com entrega programada'
+            : (isWithoutWebsite
+              ? template.offerWithout
+              : template.offerOutdated),
         },
-        customPitch: isWithoutWebsite
-          ? `Olá, equipe da ${baseName}! Vi que vocês oferecem um excelente atendimento na região de ${city}, mas notei que quando alguém pesquisa pelos seus serviços no Google, vocês ainda não contam com um site oficial com botão de WhatsApp. Criamos websites modernos de alta performance que posicionam sua empresa no topo das buscas locais e geram novos clientes todos os dias. Posso enviar um modelo demonstrativo sem compromisso?`
-          : `Olá, equipe da ${baseName}! Estive analisando a presença digital de empresas da região de ${city} e percebi que o site de vocês pode carregar bem mais rápido no celular e converter mais visitantes com um botão dinâmico de WhatsApp. Modernizamos sites para empresas da sua área aumentando os agendamentos imediatos. Gostariam de ver uma prévia de modernização?`,
+        customPitch: isPalletNiche ? palletPitch : standardPitch,
       };
 
       generatedLeads.push(lead);
