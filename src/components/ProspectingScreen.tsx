@@ -21,7 +21,6 @@ import {
   Layers
 } from 'lucide-react';
 import { CNAE_NICHES, ITUPEVA_PROSPECT_LEADS, generateDynamicProspects } from '../data/prospectingData';
-import { ProspectingRealData } from './ProspectingRealData';
 import { ProspectLead, GeoLocationPoint } from '../types';
 import { geocodeLocation } from '../lib/geoService';
 import { buildWhatsAppSearchUrl, formatWhatsAppLink } from '../lib/phone';
@@ -183,8 +182,6 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
 
   return (
     <div className="space-y-8 animate-fade-in pb-16">
-      <ProspectingRealData />
-
       
       {/* Title Header */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#121518] via-[#101316] to-[#0c0e10] border border-cyan-500/30 shadow-2xl relative overflow-hidden">
