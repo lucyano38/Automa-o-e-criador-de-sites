@@ -3,6 +3,36 @@ import { calculateHaversineDistanceKm, createOffsetCoordinates } from '../lib/ge
 
 export const CNAE_NICHES: CnaeNicheOption[] = [
   {
+    id: 'compradores_pallets',
+    name: 'Empresas que Compram Pallets',
+    cnaeCode: '4639-6/99',
+    cnaeDescription: 'Comércio atacadista de embalagens, indústrias e centros de distribuição que consomem pallets',
+    icon: '📦',
+    category: 'Indústria & Logística',
+    serviceToOffer: 'Fornecimento de pallets de madeira, plástico e compensado com entrega por CEP',
+    recommendedPitchHint: 'Empresas com armazém e expedição compram pallets continuamente. Abordar compras/logística com preço por lote, prazo e ficha técnica.',
+  },
+  {
+    id: 'logistica',
+    name: 'Logística, Armazenagem e Transportadoras',
+    cnaeCode: '5212-5/00',
+    cnaeDescription: 'Armazenagem, centros de distribuição e transporte rodoviário de cargas',
+    icon: '🚚',
+    category: 'Indústria & Logística',
+    serviceToOffer: 'Pallets para movimentação e armazenagem, com reposição programada',
+    recommendedPitchHint: 'CDs e transportadoras descartam pallets danificados toda semana. Oferecer reposição programada e lotes mistos.',
+  },
+  {
+    id: 'industria',
+    name: 'Indústrias e Fábricas',
+    cnaeCode: '1623-4/00',
+    cnaeDescription: 'Fabricação de embalagens de madeira, paletes e estrados para carga; indústria em geral',
+    icon: '🏭',
+    category: 'Indústria & Logística',
+    serviceToOffer: 'Pallets para expedição industrial e embarque, novos e recondicionados',
+    recommendedPitchHint: 'Indústrias com expedição própria precisam de pallets padronizados. Levar ficha de carga, medida e disponibilidade por lote.',
+  },
+  {
     id: 'todos',
     name: 'Todos os Nichos & Empresas',
     cnaeCode: 'MULTISSETORIAL',
@@ -12,7 +42,6 @@ export const CNAE_NICHES: CnaeNicheOption[] = [
     serviceToOffer: 'Criação de Presença Digital & Modernização Web',
     recommendedPitchHint: 'Identificar se não tem site (construir do zero) ou se tem site antigo lento (modernizar e acelerar).',
   },
-  
   {
     id: 'saude',
     name: 'Clínicas Médicas & Odontologia',
@@ -767,6 +796,33 @@ export function generateDynamicProspects(
     offerWithout: string;
     offerOutdated: string;
   }> = {
+    compradores_pallets: {
+      names: ['Distribuidora Central de Embalagens', 'Armazém Geral Prime', 'Indústria e Comércio União', 'Centro de Distribuição LogiParque', 'Depósito Atacadista Sul'],
+      cnae: '4639699',
+      desc: 'Comércio atacadista de embalagens e centros de distribuição',
+      lossWithout: 28000,
+      lossOutdated: 16000,
+      offerWithout: 'Fornecimento de Pallets por Lote + Entrega por CEP no WhatsApp',
+      offerOutdated: 'Reposição Programada de Pallets Novos e Recondicionados',
+    },
+    logistica: {
+      names: ['TransLog Transportes e Armazenagem', 'CD Logística Express', 'Transportadora Rota Sul', 'Armazenagem Fácil Log', 'Galpão 21 Distribuição'],
+      cnae: '5212500',
+      desc: 'Armazenagem, centros de distribuição e transporte de cargas',
+      lossWithout: 24000,
+      lossOutdated: 14000,
+      offerWithout: 'Pallets para Armazenagem + Reposição Semanal no WhatsApp',
+      offerOutdated: 'Lote Misto de Pallets com Entrega Rápida por CEP',
+    },
+    industria: {
+      names: ['Indústria Metalúrgica Horizonte', 'Fábrica de Componentes São José', 'Indústria Alimentar Bom Valor', 'Plásticos União Industrial', 'Fábrica de Móveis Terra Firme'],
+      cnae: '1623340',
+      desc: 'Indústria em geral e fabricação de embalagens de madeira',
+      lossWithout: 32000,
+      lossOutdated: 19000,
+      offerWithout: 'Pallets para Expedição Industrial + Ficha Técnica por Lote',
+      offerOutdated: 'Fornecimento Contínuo de Pallets Padronizados no WhatsApp',
+    },
     saude: {
       names: ['Odonto Prime', 'Instituto Médico & Saúde', 'Clínica Bem Estar', 'Consultório Dentário Dr. Silva', 'Harmoniza Estética Facial & Odonto'],
       cnae: '8630-5/01',
