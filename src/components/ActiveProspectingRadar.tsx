@@ -31,6 +31,7 @@ import {
   calculateHaversineDistanceKm, 
   getBrowserLocation 
 } from '../lib/geoService';
+import { fetchCnpjBrasilApi, convertBrasilApiToLead } from '../lib/brasilApi';
 import { TechGlobeCanvas } from './TechGlobeCanvas';
 import { AnimatedTechBackground } from './AnimatedTechBackground';
 
@@ -79,6 +80,9 @@ export const ActiveProspectingRadar: React.FC<ActiveProspectingRadarProps> = ({
   // Expanded lead details
   const [expandedLeadId, setExpandedLeadId] = useState<string | null>(null);
   const [copiedPitchId, setCopiedPitchId] = useState<string | null>(null);
+  const [directCnpjInput, setDirectCnpjInput] = useState<string>('');
+  const [isSearchingCnpj, setIsSearchingCnpj] = useState<boolean>(false);
+  const [cnpjSearchResult, setCnpjSearchResult] = useState<string | null>(null);
 
   // All active leads in memory (pre-loaded with Itupeva leads)
   const [leads, setLeads] = useState<ProspectLead[]>(() => {
@@ -269,6 +273,24 @@ export const ActiveProspectingRadar: React.FC<ActiveProspectingRadarProps> = ({
       return;
     }
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleDirectCnpjSearch = async () => {
+    if (!directCnpjInput.trim()) return;
+    setIsSearchingCnpj(true);
+    setCnpjSearchResult(null);
+    try {
+      const data = await fetchCnpjBrasilApi(directCnpjInput);
+      const targetNiche = selectedNiche === 'todos' ? 'pallets' : selectedNiche;
+      const newLead = convertBrasilApiToLead(data, targetNiche);
+      setLeads(prev => [newLead, ...prev.filter(l => l.cnpj !== newLead.cnpj)]);
+      setCnpjSearchResult(`✅ Empresa "${newLead.tradeName}" localizada na Receita Federal (CNPJ: ${newLead.cnpj}) e inserida no radar com dados 100% reais!`);
+      setDirectCnpjInput('');
+    } catch (err: any) {
+      setCnpjSearchResult(`❌ ${err.message || 'Erro ao consultar CNPJ na Receita Federal.'}`);
+    } finally {
+      setIsSearchingCnpj(false);
+    }
   };
 
   // Export CSV
@@ -678,6 +700,46 @@ export const ActiveProspectingRadar: React.FC<ActiveProspectingRadarProps> = ({
           </div>
         )}
 
+        {/* Live BrasilAPI CNPJ Consultation Box */}
+        <div className="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-3 shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span>Consultar CNPJ em Tempo Real (BrasilAPI / Receita Federal)</span>
+            </div>
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+              Dados 100% Reais & Oficiais
+            </span>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <div className="relative flex-1 w-full">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={directCnpjInput}
+                onChange={(e) => setDirectCnpjInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleDirectCnpjSearch(); }}
+                placeholder="Digite o CNPJ da empresa (ex: 01.373.187/0009-87)..."
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleDirectCnpjSearch}
+              disabled={isSearchingCnpj || !directCnpjInput.trim()}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 text-xs font-bold font-mono inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-cyan-500/20"
+            >
+              {isSearchingCnpj ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+              <span>{isSearchingCnpj ? 'Buscando na Receita...' : 'Consultar & Adicionar Lead'}</span>
+            </button>
+          </div>
+          {cnpjSearchResult && (
+            <div className="text-xs font-mono text-slate-200 bg-slate-950/80 p-2.5 rounded-xl border border-white/10">
+              {cnpjSearchResult}
+            </div>
+          )}
+        </div>
+
         {/* RESULTS HEADER & SEARCH WITHIN LEADS */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-b border-slate-800 pb-3">
           <div>
@@ -798,14 +860,32 @@ export const ActiveProspectingRadar: React.FC<ActiveProspectingRadarProps> = ({
 
                     {/* Company Details */}
                     <div>
-                      <h4 className="text-lg sm:text-xl font-black text-white">
-                        {lead.tradeName}
-                      </h4>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="text-lg sm:text-xl font-black text-white">
+                          {lead.tradeName}
+                        </h4>
+                        {lead.situacaoCadastral && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold">
+                            {lead.situacaoCadastral}
+                          </span>
+                        )}
+                        {lead.verifiedSource && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold">
+                            Receita Federal
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-slate-400 mt-0.5">
-                        {lead.companyName} · CNPJ: {lead.cnpj}
+                        {lead.companyName} · CNPJ: <strong className="text-slate-300 font-mono">{lead.cnpj}</strong>
                       </p>
+                      {lead.responsiblePerson && (
+                        <p className="text-xs text-cyan-300 mt-1 font-mono">
+                          👤 Contato/Responsável: <strong className="text-white">{lead.responsiblePerson}</strong>
+                          {lead.department && <span className="text-emerald-400 ml-2">({lead.department})</span>}
+                        </p>
+                      )}
                       <p className="text-xs text-slate-300 mt-1">
-                        📍 <strong>{lead.city}/{lead.state}</strong> ({lead.neighborhood}) · {lead.address} · 📞 {lead.phone}
+                        📍 <strong>{lead.city}/{lead.state}</strong> ({lead.neighborhood}) · {lead.address} · 📞 <strong className="text-white">{lead.phone}</strong>
                       </p>
                     </div>
 
@@ -892,6 +972,20 @@ export const ActiveProspectingRadar: React.FC<ActiveProspectingRadarProps> = ({
                             <div className="font-semibold text-xs mt-0.5 font-mono text-cyan-300">{displayDistance} km</div>
                           </div>
                         </div>
+
+                        {/* Official Receita Federal Details */}
+                        {lead.socios && lead.socios.length > 0 && (
+                          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
+                            <div className="text-slate-400 font-bold">Sócios / Administradores Registrados na Receita:</div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {lead.socios.map((s, idx) => (
+                                <span key={idx} className="bg-slate-800 px-2 py-0.5 rounded text-cyan-300 border border-slate-700">
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
 
                         {/* Ready-to-send Pitch Box */}
                         <div className="p-3.5 rounded-2xl bg-[#090b0c] border border-cyan-500/30 space-y-2">
