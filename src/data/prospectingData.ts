@@ -3,16 +3,6 @@ import { calculateHaversineDistanceKm, createOffsetCoordinates } from '../lib/ge
 
 export const CNAE_NICHES: CnaeNicheOption[] = [
   {
-    id: 'compradores_pallets',
-    name: 'Empresas que Compram Pallets',
-    cnaeCode: '4639-6/99',
-    cnaeDescription: 'Comércio atacadista de embalagens, indústrias e centros de distribuição que consomem pallets',
-    icon: '📦',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Fornecimento de pallets de madeira, plástico e compensado com entrega por CEP',
-    recommendedPitchHint: 'Empresas com armazém e expedição compram pallets continuamente. Abordar compras/logística com preço por lote, prazo e ficha técnica.',
-  },
-  {
     id: 'logistica',
     name: 'Logística, Armazenagem e Transportadoras',
     cnaeCode: '5212-5/00',
@@ -53,36 +43,7 @@ export const CNAE_NICHES: CnaeNicheOption[] = [
     serviceToOffer: 'Fornecimento de pallets de madeira, plástico e compensado com entrega por CEP',
     recommendedPitchHint: 'Empresas com armazém e expedição compram pallets continuamente. Abordar compras/logística com preço por lote, prazo e ficha técnica.',
   },
-  {
-    id: 'logistica',
-    name: 'Logística, Armazenagem e Transportadoras',
-    cnaeCode: '5212-5/00',
-    cnaeDescription: 'Armazenagem, centros de distribuição e transporte rodoviário de cargas',
-    icon: '🚚',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Pallets para movimentação e armazenagem, com reposição programada',
-    recommendedPitchHint: 'CDs e transportadoras descartam pallets danificados toda semana. Oferecer reposição programada e lotes mistos.',
-  },
-  {
-    id: 'industria',
-    name: 'Indústrias e Fábricas',
-    cnaeCode: '1623-4/00',
-    cnaeDescription: 'Fabricação de embalagens de madeira, paletes e estrados para carga; indústria em geral',
-    icon: '🏭',
-    category: 'Indústria & Logística',
-    serviceToOffer: 'Pallets para expedição industrial e embarque, novos e recondicionados',
-    recommendedPitchHint: 'Indústrias com expedição própria precisam de pallets padronizados. Levar ficha de carga, medida e disponibilidade por lote.',
-  },
-  {
-    id: 'todos',
-    name: 'Todos os Nichos & Empresas',
-    cnaeCode: 'MULTISSETORIAL',
-    cnaeDescription: 'Varredura ampla multissetorial em todos os comércios locais',
-    icon: '🌐',
-    category: 'Geral',
-    serviceToOffer: 'Criação de Presença Digital & Modernização Web',
-    recommendedPitchHint: 'Identificar se não tem site (construir do zero) ou se tem site antigo lento (modernizar e acelerar).',
-  },
+
   {
     id: 'saude',
     name: 'Clínicas Médicas & Odontologia',
