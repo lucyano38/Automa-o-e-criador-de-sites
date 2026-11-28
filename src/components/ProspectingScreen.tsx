@@ -24,6 +24,7 @@ import { CNAE_NICHES, ITUPEVA_PROSPECT_LEADS, generateDynamicProspects } from '.
 import { ProspectLead, GeoLocationPoint } from '../types';
 import { geocodeLocation } from '../lib/geoService';
 import { buildWhatsAppSearchUrl, formatWhatsAppLink } from '../lib/phone';
+import { fetchCnpjBrasilApi, convertBrasilApiToLead } from '../lib/brasilApi';
 
 interface ProspectingScreenProps {
   onOpenWhatsAppWithMessage?: (msg: string) => void;
@@ -49,6 +50,9 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
   const [copiedPitchId, setCopiedPitchId] = useState<string | null>(null);
   const [whatsappNotice, setWhatsappNotice] = useState<string | null>(null);
   const [searchLeadQuery, setSearchLeadQuery] = useState<string>('');
+  const [directCnpjInput, setDirectCnpjInput] = useState<string>('');
+  const [isSearchingCnpj, setIsSearchingCnpj] = useState<boolean>(false);
+  const [cnpjSearchResult, setCnpjSearchResult] = useState<string | null>(null);
 
   // Center Coordinates
   const [centerGeo, setCenterGeo] = useState<GeoLocationPoint>({
@@ -62,6 +66,24 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
 
   // Leads state
   const [leads, setLeads] = useState<ProspectLead[]>(ITUPEVA_PROSPECT_LEADS);
+
+  const handleDirectCnpjSearch = async () => {
+    if (!directCnpjInput.trim()) return;
+    setIsSearchingCnpj(true);
+    setCnpjSearchResult(null);
+    try {
+      const data = await fetchCnpjBrasilApi(directCnpjInput);
+      const targetNiche = selectedNiche === 'todos' ? 'pallets' : selectedNiche;
+      const newLead = convertBrasilApiToLead(data, targetNiche);
+      setLeads(prev => [newLead, ...prev.filter(l => l.cnpj !== newLead.cnpj)]);
+      setCnpjSearchResult(`✅ Empresa "${newLead.tradeName}" localizada na Receita Federal (CNPJ: ${newLead.cnpj}) e inserida na prospecção com dados 100% reais!`);
+      setDirectCnpjInput('');
+    } catch (err: any) {
+      setCnpjSearchResult(`❌ ${err.message || 'Erro ao consultar CNPJ na Receita Federal.'}`);
+    } finally {
+      setIsSearchingCnpj(false);
+    }
+  };
 
   const approachOptions = [
     'Website de Alta Conversão',
@@ -419,6 +441,46 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
 
       {/* Results Header & Leads Display */}
       <div className="rounded-3xl bg-[#121517] border border-white/10 p-6 sm:p-8 space-y-6 shadow-2xl">
+        {/* Live BrasilAPI CNPJ Consultation Box */}
+        <div className="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-3 shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span>Consultar CNPJ em Tempo Real (BrasilAPI / Receita Federal)</span>
+            </div>
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+              Dados 100% Reais & Oficiais
+            </span>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <div className="relative flex-1 w-full">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={directCnpjInput}
+                onChange={(e) => setDirectCnpjInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleDirectCnpjSearch(); }}
+                placeholder="Digite o CNPJ da empresa (ex: 01.373.187/0009-87)..."
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleDirectCnpjSearch}
+              disabled={isSearchingCnpj || !directCnpjInput.trim()}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 text-xs font-bold font-mono inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-cyan-500/20"
+            >
+              {isSearchingCnpj ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+              <span>{isSearchingCnpj ? 'Buscando na Receita...' : 'Consultar & Adicionar Lead'}</span>
+            </button>
+          </div>
+          {cnpjSearchResult && (
+            <div className="text-xs font-mono text-slate-200 bg-slate-950/80 p-2.5 rounded-xl border border-white/10">
+              {cnpjSearchResult}
+            </div>
+          )}
+        </div>
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-white uppercase tracking-tight font-sans flex items-center gap-2">
@@ -476,15 +538,36 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
                         Sem Site
                       </span>
                     )}
-                    <span className="text-[10px] font-mono text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30">
-                      Design
-                    </span>
+                    {lead.situacaoCadastral && (
+                      <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30">
+                        {lead.situacaoCadastral}
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 <h4 className="text-base font-bold text-white font-sans truncate">{lead.tradeName}</h4>
                 <div className="text-xs text-slate-400 font-mono">
                   {lead.neighborhood}, {lead.city} · CNAE: {lead.cnae}
+                </div>
+
+                <div className="text-[11px] font-mono text-slate-300 space-y-0.5">
+                  <div className="text-slate-400">
+                    CNPJ: <strong className="text-cyan-300">{lead.cnpj}</strong>
+                  </div>
+                  {lead.responsiblePerson && (
+                    <div className="text-slate-300">
+                      Contato: <strong className="text-white">{lead.responsiblePerson}</strong>
+                    </div>
+                  )}
+                  {lead.department && (
+                    <div className="text-emerald-400 text-[10px]">
+                      Área: <strong>{lead.department}</strong>
+                    </div>
+                  )}
+                  <div className="text-slate-300">
+                    Telefone: <strong className="text-white">{lead.phone}</strong>
+                  </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5 text-xs text-slate-300 space-y-1">
