@@ -179,7 +179,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
                   Planos & Preços
                 </button>
               </li>
-</ul>
+            </ul>
           </div>
 
           {/* Coluna 3 (Centro-Direita - 2 cols): Seção LEGAL */}
