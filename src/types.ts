@@ -180,6 +180,13 @@ export interface ProspectLead {
   reviewCount?: number;
   lat?: number;
   lng?: number;
+  responsiblePerson?: string;
+  department?: string;
+  socios?: string[];
+  capitalSocial?: number;
+  situacaoCadastral?: string;
+  email?: string;
+  verifiedSource?: 'brasilapi' | 'receita_federal' | 'google_maps' | 'presencial';
 }
 
 export interface GeoLocationPoint {
