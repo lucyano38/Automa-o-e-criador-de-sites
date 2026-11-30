@@ -20,7 +20,7 @@ import {
   ExternalLink,
   Layers
 } from 'lucide-react';
-import { CNAE_NICHES, ITUPEVA_PROSPECT_LEADS, generateDynamicProspects } from '../data/prospectingData';
+import { CNAE_NICHES, ITUPEVA_PROSPECT_LEADS } from '../data/prospectingData';
 import { ProspectLead, GeoLocationPoint } from '../types';
 import { geocodeLocation } from '../lib/geoService';
 import { buildWhatsAppSearchUrl, formatWhatsAppLink } from '../lib/phone';
@@ -102,20 +102,17 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
       const geo = await geocodeLocation(cityInput);
       setCenterGeo(geo);
       setScanProgress(40);
-      setScanMessage('Consultando Google Places API e base de dados do CNPJ público...');
+      setScanMessage('Carregando apenas empresas com dados verificados na base local...');
 
       setTimeout(() => {
         setScanProgress(75);
         setScanMessage(`Auditando presença web e calculando perdas em R$ para o foco: "${approachFocus}"...`);
 
         setTimeout(() => {
-          // Generate or filter dynamic leads
-          let fresh = generateDynamicProspects(geo, radiusKm, selectedNiche);
-          if (geo.city.toLowerCase().includes('itupeva')) {
-            const verifiedIds = new Set(ITUPEVA_PROSPECT_LEADS.map(l => l.id));
-            const extra = fresh.filter(l => !verifiedIds.has(l.id));
-            fresh = [...ITUPEVA_PROSPECT_LEADS, ...extra];
-          }
+          // Only verified records; synthetic leads are never shown as real.
+          let fresh: ProspectLead[] = geo.city.toLowerCase().includes('itupeva')
+            ? [...ITUPEVA_PROSPECT_LEADS]
+            : [];
 
           // Adjust custom pitch to include the chosen approach
           const adjusted = fresh.map(l => ({
@@ -395,7 +392,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
         {/* Big Action Button: Iniciar Prospecção Multi-Fonte */}
         <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-slate-400 font-mono">
-            Varredura ativa sincronizada com Google Places, Receita Federal e auditoria DNS.
+            Varredura ativa sobre a base verificada. Para uma empresa específica, consulte o CNPJ na BrasilAPI/Receita Federal.
           </div>
 
           <button
