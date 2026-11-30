@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ofertas do Luciano | Foco em Dados</title>
+  <meta name="description" content="Página com links diretos para os produtos indicados por Luciano Tavares: prateleira organizadora e curso de Reels que vendem." />
+  <meta name="theme-color" content="#0d0f10" />
+  <style>
+    :root { color-scheme: dark; --bg:#0d0f10; --card:#15191b; --line:#2a3134; --text:#e9eef2; --muted:#9fb0ba; --cyan:#22d3ee; --green:#34d399; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); }
+    body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; min-height:100vh; display:flex; justify-content:center; padding:28px 16px 48px; background:radial-gradient(circle at 20% -10%,rgba(34,211,238,.12),transparent 45%),radial-gradient(circle at 90% 10%,rgba(52,211,153,.08),transparent 40%),var(--bg); }
+    .wrap { width:100%; max-width:520px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:22px; }
+    .brand .dot { width:9px; height:9px; border-radius:50%; background:var(--cyan); box-shadow:0 0 14px var(--cyan); }
+    h1 { font-size:clamp(26px,7vw,34px); line-height:1.15; margin:0 0 10px; }
+    .sub { color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 26px; }
+    .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:14px; transition:transform .15s ease,border-color .15s ease,background .15s ease; }
+    .card:hover,.card:focus-visible { transform:translateY(-2px); border-color:var(--cyan); background:#1a2023; outline:none; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--cyan); margin-bottom:10px; }
+    .card.green .tag { color:var(--green); }
+    .title { font-size:19px; font-weight:700; margin:0 0 6px; }
+    .desc { color:var(--muted); font-size:14px; line-height:1.45; margin:0 0 16px; }
+    .cta { display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; border-radius:12px; background:var(--cyan); color:#04252b; font-weight:800; font-size:16px; }
+    .card.green .cta { background:var(--green); color:#05281d; }
+    .cta .arrow { font-size:20px; line-height:1; }
+    .note { color:var(--muted); font-size:12px; line-height:1.5; margin-top:22px; text-align:center; }
+    a.back { display:inline-block; margin-top:18px; color:var(--muted); font-size:13px; text-decoration:none; border-bottom:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><span class="dot"></span> Foco em Dados</div>
+    <h1>Escolha sua oferta</h1>
+    <p class="sub">Toque no botão abaixo. Você sai desta página e vai direto para a compra.</p>
+    <a class="card" href="https://www.mercadolivre.com.br/prateleira-organizadora-multiuso-3-andares-plastica-vazada/up/MLBU4511271421?matt_word=silu2633328&amp;matt_tool=12046102" target="_blank" rel="noopener noreferrer">
+      <span class="tag">Para sua casa</span>
+      <p class="title">Prateleira Organizadora 3 Andares</p>
+      <p class="desc">Preta, 58x27 cm, monta sem furos. Ideal para potes, temperos e garrafas.</p>
+      <span class="cta">Comprar no Mercado Livre <span class="arrow">&rarr;</span></span>
+    </a>
+    <a class="card green" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener noreferrer">
+      <span class="tag">Para seu negócio</span>
+      <p class="title">IA que Vende: Reels em 15 Minutos</p>
+      <p class="desc">Método, prompts e modelos para criar Reels de produto. Acesso imediato por R$ 27.</p>
+      <span class="cta">Ver na Hotmart <span class="arrow">&rarr;</span></span>
+    </a>
+    <p class="note">Os itens de decoração das fotos são demonstrativos e não acompanham o produto. Compras fechadas no Mercado Livre ou na Hotmart; o link pode gerar comissão para o Luciano.</p>
+    <a class="back" href="https://focoemdados.com.br/">Voltar ao site</a>
+  </main>
+</body>
+</html>
