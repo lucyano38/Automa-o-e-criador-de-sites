@@ -1,15 +1,23 @@
 import React, { useRef, useState } from 'react';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
-import { Upload, Play, Download, Loader2, Scissors, Captions, Palette, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Upload, Play, Download, Loader2, Scissors, Palette, CheckCircle2, AlertCircle, Eye, Volume2 } from 'lucide-react';
 
 type Preset = 'reels' | 'square' | 'horizontal';
 type Fit = 'crop' | 'pad';
+type BannerStyle = 'none' | 'gradient' | 'dark' | 'outline';
 
 const PRESETS: Record<Preset, { w: number; h: number; label: string }> = {
   reels: { w: 1080, h: 1920, label: 'Reels / Stories 9:16' },
   square: { w: 1080, h: 1080, label: 'Feed quadrado 1:1' },
   horizontal: { w: 1920, h: 1080, label: 'Horizontal 16:9' }
+};
+
+const BANNER_STYLES: Record<BannerStyle, string> = {
+  none: 'Sem banner',
+  gradient: 'Degradê colorido',
+  dark: 'Fundo preto',
+  outline: 'Contorno'
 };
 
 const GRADES: Record<string, string> = {
@@ -20,27 +28,58 @@ const GRADES: Record<string, string> = {
   bw: 'hue=s=0:eq=contrast=1.1'
 };
 
-function makeBanner(title: string, subtitle: string, width: number, height: number): string | null {
-  if (!title && !subtitle) return null;
+type Subtitle = { start: number; end: number; text: string };
+
+function parseSrt(raw: string): Subtitle[] {
+  const blocks = raw.replace(/\r/g, '').trim().split(/\n\s*\n/);
+  const out: Subtitle[] = [];
+  for (const block of blocks) {
+    const lines = block.split('\n').filter(Boolean);
+    const time = lines.find(l => l.includes('-->'));
+    if (!time) continue;
+    const [a, b] = time.split('-->').map(s => s.trim());
+    const toSec = (v: string) => {
+      const [h, m, rest] = v.split(':');
+      const [sec, ms] = rest.split(',');
+      return Number(h) * 3600 + Number(m) * 60 + Number(sec) + Number(ms) / 1000;
+    };
+    const text = lines.filter(l => l !== time && !/^\d+$/.test(l)).join(' ');
+    if (text.trim()) out.push({ start: toSec(a), end: toSec(b), text: text.trim() });
+  }
+  return out;
+}
+
+function makeBanner(title: string, subtitle: string, width: number, style: BannerStyle): string | null {
+  if (style === 'none' || (!title && !subtitle)) return null;
+  const height = 220;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  const g = ctx.createLinearGradient(0, 0, width, height);
-  g.addColorStop(0, '#7c3aed');
-  g.addColorStop(0.5, '#e11d48');
-  g.addColorStop(1, '#f59e0b');
-  ctx.fillStyle = g;
+  if (style === 'gradient') {
+    const g = ctx.createLinearGradient(0, 0, width, height);
+    g.addColorStop(0, '#7c3aed');
+    g.addColorStop(0.5, '#e11d48');
+    g.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = '#000000';
+  }
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
   if (title) {
     ctx.font = '900 78px Arial, sans-serif';
+    if (style === 'outline') {
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(title.toUpperCase(), width / 2, subtitle ? 100 : 130, width - 80);
+    }
+    ctx.fillStyle = '#ffffff';
     ctx.fillText(title.toUpperCase(), width / 2, subtitle ? 100 : 130, width - 80);
   }
   if (subtitle) {
-    ctx.fillStyle = '#fef08a';
+    ctx.fillStyle = style === 'gradient' ? '#fef08a' : '#22d3ee';
     ctx.font = '700 46px Arial, sans-serif';
     ctx.fillText(subtitle, width / 2, 180, width - 80);
   }
@@ -50,6 +89,9 @@ function makeBanner(title: string, subtitle: string, width: number, height: numb
 export const BrowserEditor: React.FC = () => {
   const ffmpegRef = useRef<FFmpeg | null>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [duration, setDuration] = useState(0);
+  const [srtFile, setSrtFile] = useState<File | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -62,6 +104,8 @@ export const BrowserEditor: React.FC = () => {
   const [end, setEnd] = useState(0);
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
+  const [bannerStyle, setBannerStyle] = useState<BannerStyle>('gradient');
+  const [mute, setMute] = useState(false);
 
   const load = async () => {
     if (loaded) return true;
@@ -85,6 +129,21 @@ export const BrowserEditor: React.FC = () => {
     }
   };
 
+  const chooseFile = (f: File | undefined) => {
+    if (!f) return;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    const url = URL.createObjectURL(f);
+    setFile(f);
+    setPreviewUrl(url);
+    setOutput(null);
+    setStart(0);
+    setEnd(0);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => setDuration(Number.isFinite(video.duration) ? video.duration : 0);
+    video.src = url;
+  };
+
   const render = async () => {
     if (!file) return;
     if (!(await load())) return;
@@ -105,7 +164,24 @@ export const BrowserEditor: React.FC = () => {
         filters.push(`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:black`);
       }
       if (GRADES[grade]) filters.push(GRADES[grade]);
-      const banner = makeBanner(title, subtitle, w, 220);
+      if (srtFile) {
+        const raw = await srtFile.text();
+        const subs = parseSrt(raw);
+        if (subs.length) {
+          await ffmpeg.writeFile('legendas.srt', new Uint8Array(new TextEncoder().encode(raw)));
+          const from = start > 0 ? start : 0;
+          const to = end > from ? end : null;
+          const usable = subs.filter(s => (!to || s.start < to) && s.end > from);
+          if (usable.length) {
+            const fontsize = preset === 'horizontal' ? 42 : 36;
+            filters.push(`subtitles=legendas.srt:force_style='Fontname=Arial,Fontsize=${fontsize},PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=140'`);
+          } else {
+            setMessage('Atenção: o SRT não tem legendas dentro do trecho escolhido.');
+          }
+        }
+      }
+
+      const banner = makeBanner(title, subtitle, w, bannerStyle);
       if (banner) {
         await ffmpeg.writeFile('banner.png', await fetchFile(banner));
         filters.push('overlay=(W-w)/2:40');
@@ -118,7 +194,12 @@ export const BrowserEditor: React.FC = () => {
       if (end > start) args.push('-t', String(end - start));
       args.push('-vf', filters.join(','));
       args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p');
-      args.push('-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'output.mp4');
+      if (mute) {
+        args.push('-an');
+      } else {
+        args.push('-c:a', 'aac', '-b:a', '128k');
+      }
+      args.push('-movflags', '+faststart', 'output.mp4');
 
       try { await ffmpeg.deleteFile('output.mp4'); } catch { /* primeira renderizacao */ }
       await ffmpeg.exec(args);
@@ -145,24 +226,42 @@ export const BrowserEditor: React.FC = () => {
       </div>
 
       <div className="border-2 border-dashed border-white/15 rounded-xl p-5 text-center">
-        <input type="file" accept="video/*" id="be-file" className="hidden" onChange={e => { setFile(e.target.files?.[0] || null); setOutput(null); }} />
+        <input type="file" accept="video/*" id="be-file" className="hidden" onChange={e => chooseFile(e.target.files?.[0])} />
         <label htmlFor="be-file" className="cursor-pointer inline-flex items-center gap-2 text-xs font-mono text-cyan-300">
           <Upload className="w-4 h-4" /> {file ? file.name : 'Escolher vídeo (mp4, mov, webm)'}
         </label>
       </div>
 
+      {previewUrl && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 uppercase"><Eye className="w-3 h-3" /> Prévia do arquivo original</div>
+          <video src={previewUrl} controls className="w-full max-h-[300px] rounded-xl bg-black" />
+          {duration > 0 && <p className="text-[10px] font-mono text-slate-500">Duração: {duration.toFixed(1)} s</p>}
+        </div>
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div><label className={label}>Formato</label><select className={field} value={preset} onChange={e => setPreset(e.target.value as Preset)}>{Object.entries(PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
         <div><label className={label}>Enquadramento</label><select className={field} value={fit} onChange={e => setFit(e.target.value as Fit)}><option value="crop">Preencher (crop)</option><option value="pad">Barras pretas</option></select></div>
         <div><label className={label}>Cor</label><select className={field} value={grade} onChange={e => setGrade(e.target.value)}>{Object.keys(GRADES).map(k => <option key={k} value={k}>{k}</option>)}</select></div>
-        <div><label className={label}>Início (s)</label><input className={field} type="number" min="0" value={start} onChange={e => setStart(Number(e.target.value) || 0)} /></div>
+        <div><label className={label}>Início (s)</label><input className={field} type="number" min="0" step="0.5" value={start} onChange={e => setStart(Number(e.target.value) || 0)} /></div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div><label className={label}>Fim (s · 0 = até o fim)</label><input className={field} type="number" min="0" value={end} onChange={e => setEnd(Number(e.target.value) || 0)} /></div>
+        <div><label className={label}>Fim (s · 0 = até o fim)</label><input className={field} type="number" min="0" step="0.5" value={end} onChange={e => setEnd(Number(e.target.value) || 0)} /></div>
+        <div><label className={label}>Estilo do banner</label><select className={field} value={bannerStyle} onChange={e => setBannerStyle(e.target.value as BannerStyle)}>{Object.entries(BANNER_STYLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+        <div><label className={label}>Legendas (arquivo .srt)</label><input className={field} type="file" accept=".srt,text/plain" onChange={e => setSrtFile(e.target.files?.[0] || null)} /></div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div><label className={label}>Título do banner</label><input className={field} value={title} onChange={e => setTitle(e.target.value)} placeholder="SEU TÍTULO" /></div>
         <div><label className={label}>Subtítulo</label><input className={field} value={subtitle} onChange={e => setSubtitle(e.target.value)} placeholder="Assista até o final" /></div>
       </div>
+
+      <label className="flex items-center gap-2 text-[11px] font-mono text-slate-300 cursor-pointer">
+        <input type="checkbox" checked={mute} onChange={e => setMute(e.target.checked)} className="accent-cyan-400" />
+        <Volume2 className="w-3 h-3" /> Remover áudio do vídeo final
+      </label>
 
       <button onClick={render} disabled={!file || busy} className="w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs font-mono uppercase cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2">
         {busy ? <><Loader2 className="w-4 h-4 animate-spin" /> {progress ? `${progress}%` : 'Carregando...'}</> : <><Play className="w-4 h-4" /> Gerar vídeo</>}
@@ -172,6 +271,7 @@ export const BrowserEditor: React.FC = () => {
 
       {output && (
         <div className="space-y-2">
+          <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 uppercase"><CheckCircle2 className="w-3 h-3" /> Prévia do vídeo renderizado</div>
           <video src={output} controls className="w-full max-h-[420px] rounded-xl bg-black" />
           <a href={output} download="video-editado.mp4" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs cursor-pointer"><Download className="w-4 h-4" /> Baixar MP4</a>
         </div>
