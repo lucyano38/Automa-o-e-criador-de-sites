@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Radar, 
   MapPin, 
@@ -18,13 +18,22 @@ import {
   Navigation,
   RefreshCw,
   ExternalLink,
-  Layers
+  Layers,
+  KeyRound,
+  ShieldCheck
 } from 'lucide-react';
 import { CNAE_NICHES, ITUPEVA_PROSPECT_LEADS } from '../data/prospectingData';
 import { ProspectLead, GeoLocationPoint } from '../types';
-import { geocodeLocation } from '../lib/geoService';
+import { calculateHaversineDistanceKm, geocodeLocation } from '../lib/geoService';
 import { buildWhatsAppSearchUrl, formatWhatsAppLink } from '../lib/phone';
 import { fetchCnpjBrasilApi, convertBrasilApiToLead } from '../lib/brasilApi';
+import {
+  capturePlacesKeyFromUrl,
+  clearPlacesApiKey,
+  fetchPlacesLeads,
+  getPlacesApiKey,
+  savePlacesApiKey
+} from '../lib/placesService';
 
 interface ProspectingScreenProps {
   onOpenWhatsAppWithMessage?: (msg: string) => void;
@@ -53,6 +62,20 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
   const [directCnpjInput, setDirectCnpjInput] = useState<string>('');
   const [isSearchingCnpj, setIsSearchingCnpj] = useState<boolean>(false);
   const [cnpjSearchResult, setCnpjSearchResult] = useState<string | null>(null);
+
+  // Google Places configuration (kept in localStorage, never in the bundle)
+  const [hasPlacesKey, setHasPlacesKey] = useState<boolean>(false);
+  const [placesKeyDraft, setPlacesKeyDraft] = useState<string>('');
+  const [showPlacesConfig, setShowPlacesConfig] = useState<boolean>(false);
+  const [placesNotice, setPlacesNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fromUrl = capturePlacesKeyFromUrl();
+    setHasPlacesKey(Boolean(getPlacesApiKey()));
+    if (fromUrl) {
+      setPlacesNotice('Chave do Google Places configurada com sucesso. Agora a varredura usa dados reais do Google.');
+    }
+  }, []);
 
   // Center Coordinates
   const [centerGeo, setCenterGeo] = useState<GeoLocationPoint>({
@@ -93,50 +116,114 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
     'Ecossistema Completo (Site + Redes + Bot)'
   ];
 
+  const handleSavePlacesKey = () => {
+    const clean = placesKeyDraft.trim();
+    if (!clean) return;
+    savePlacesApiKey(clean);
+    setHasPlacesKey(true);
+    setPlacesKeyDraft('');
+    setShowPlacesConfig(false);
+    setPlacesNotice('Chave do Google Places salva neste navegador. A próxima varredura usará dados reais do Google.');
+  };
+
+  const handleRemovePlacesKey = () => {
+    clearPlacesApiKey();
+    setHasPlacesKey(false);
+    setPlacesKeyDraft('');
+    setPlacesNotice('Chave removida. A busca voltou a usar apenas a base verificada local.');
+  };
+
   const handleStartMultiSourceProspecting = async () => {
     setIsScanning(true);
-    setScanProgress(10);
+    setScanProgress(5);
+    setPlacesNotice(null);
     setScanMessage(`Geocodificando coordenadas de ${cityInput} e traçando raio de ${radiusKm}km...`);
 
     try {
       const geo = await geocodeLocation(cityInput);
       setCenterGeo(geo);
-      setScanProgress(40);
-      setScanMessage('Carregando apenas empresas com dados verificados na base local...');
+      setScanProgress(30);
 
-      setTimeout(() => {
-        setScanProgress(75);
-        setScanMessage(`Auditando presença web e calculando perdas em R$ para o foco: "${approachFocus}"...`);
+      let fresh: ProspectLead[] = [];
+      let usedGoogle = false;
 
-        setTimeout(() => {
-          // Only verified records; synthetic leads are never shown as real.
-          let fresh: ProspectLead[] = geo.city.toLowerCase().includes('itupeva')
-            ? [...ITUPEVA_PROSPECT_LEADS]
-            : [];
+      // 1) Real businesses from Google Places (when the owner configured a key).
+      if (getPlacesApiKey()) {
+        setScanMessage(`Varrendo empresas reais no Google Places dentro de ${radiusKm}km de ${geo.city}...`);
+        try {
+          fresh = await fetchPlacesLeads({ center: geo, radiusKm, nicheId: selectedNiche });
+          usedGoogle = true;
+        } catch (err: any) {
+          setPlacesNotice(`O Google Places não respondeu (${err?.message || 'erro desconhecido'}). Mostrando a base verificada local.`);
+        }
+      }
 
-          // Adjust custom pitch to include the chosen approach
-          const adjusted = fresh.map(l => ({
-            ...l,
-            customPitch: `Olá equipe ${l.tradeName}! Notei que sua empresa atende em ${l.city} e identifiquei uma excelente oportunidade comercial focada em ${approachFocus}. Gostaria de apresentar uma demonstração sem compromisso pelo WhatsApp!`
-          }));
+      // 2) Verified local base fallback, with distances recalculated from the
+      //    selected center so the radius really filters the list.
+      if (fresh.length === 0) {
+        setScanProgress(65);
+        setScanMessage('Carregando empresas verificadas da base local e recalculando distâncias...');
+        fresh = ITUPEVA_PROSPECT_LEADS
+          .map((lead) => ({
+            ...lead,
+            distanceKm:
+              typeof lead.lat === 'number' && typeof lead.lng === 'number'
+                ? calculateHaversineDistanceKm(geo.lat, geo.lng, lead.lat, lead.lng)
+                : lead.distanceKm,
+          }))
+          .filter((lead) => lead.distanceKm <= radiusKm)
+          .filter((lead) => {
+            if (selectedNiche === 'todos') return true;
+            if (selectedNiche.startsWith('pallet') && lead.niche.startsWith('pallet')) return true;
+            return lead.niche === selectedNiche;
+          });
+      }
 
-          setLeads(adjusted);
-          setScanProgress(100);
-          setIsScanning(false);
-          setScanMessage('');
-        }, 800);
-      }, 700);
+      setScanProgress(90);
+      setScanMessage(`Auditando presença web e calculando perdas em R$ para o foco: "${approachFocus}"...`);
 
+      const adjusted = fresh
+        .sort((a, b) => a.distanceKm - b.distanceKm)
+        .map((lead) => ({
+          ...lead,
+          customPitch: `Olá equipe ${lead.tradeName}! Notei que sua empresa atende em ${lead.city} e identifiquei uma excelente oportunidade comercial focada em ${approachFocus}. Gostaria de apresentar uma demonstração sem compromisso pelo WhatsApp!`,
+        }));
+
+      setLeads(adjusted);
+      setScanProgress(100);
+      setIsScanning(false);
+      setScanMessage('');
+
+      if (!getPlacesApiKey()) {
+        setPlacesNotice(
+          'Para varrer qualquer cidade e raio com dados reais do Google, configure a chave do Google Places. Sem ela, a busca usa apenas a base verificada de Itupeva.'
+        );
+      } else if (usedGoogle && adjusted.length === 0) {
+        setPlacesNotice(
+          `Nenhuma empresa encontrada em ${radiusKm}km de ${geo.city} para este nicho. Tente ampliar o raio ou trocar o nicho.`
+        );
+      } else if (usedGoogle) {
+        setPlacesNotice(
+          `${adjusted.length} empresas reais localizadas no Google Places dentro de ${radiusKm}km de ${geo.city}.`
+        );
+      }
     } catch (e) {
       console.error(e);
       setIsScanning(false);
+      setScanMessage('');
+      setPlacesNotice('Não foi possível concluir a varredura. Confira a cidade informada e tente novamente.');
     }
   };
 
   const filteredLeads = useMemo(() => {
+    const nicheMatches = (leadNiche: string) => {
+      if (selectedNiche === 'todos') return true;
+      if (selectedNiche.startsWith('pallet') && leadNiche.startsWith('pallet')) return true;
+      return leadNiche === selectedNiche;
+    };
     return leads.filter(l => {
-      if (selectedNiche !== 'todos' && l.niche !== selectedNiche) return false;
-      if (l.calculatedDistanceKm > radiusKm) return false;
+      if (!nicheMatches(l.niche)) return false;
+      if (l.distanceKm > radiusKm) return false;
       if (searchLeadQuery.trim()) {
         const q = searchLeadQuery.toLowerCase();
         return l.tradeName.toLowerCase().includes(q) ||
@@ -144,7 +231,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
                l.cnae.toLowerCase().includes(q);
       }
       return true;
-    }).sort((a, b) => a.calculatedDistanceKm - b.calculatedDistanceKm);
+    }).sort((a, b) => a.distanceKm - b.distanceKm);
   }, [leads, selectedNiche, radiusKm, searchLeadQuery]);
 
   const handleCopyPitch = (lead: ProspectLead) => {
@@ -180,7 +267,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
       `"${l.tradeName}"`,
       `"${l.cnpj}"`,
       `"${l.cnae}"`,
-      l.calculatedDistanceKm,
+      l.distanceKm,
       `"${l.neighborhood}"`,
       `"${l.city}"`,
       `"${l.phone}"`,
@@ -392,7 +479,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
         {/* Big Action Button: Iniciar Prospecção Multi-Fonte */}
         <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-slate-400 font-mono">
-            Varredura ativa sobre a base verificada. Para uma empresa específica, consulte o CNPJ na BrasilAPI/Receita Federal.
+            Varredura ativa no Google Places e na base verificada local. Para uma empresa específica, consulte o CNPJ na BrasilAPI/Receita Federal.
           </div>
 
           <button
@@ -416,6 +503,77 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
               </>
             )}
           </button>
+        </div>
+
+        {/* Google Places configuration: real businesses for any city/radius */}
+        <div className={`p-4 rounded-xl border space-y-3 ${hasPlacesKey ? 'bg-emerald-500/5 border-emerald-500/25' : 'bg-amber-500/10 border-amber-500/30'}`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider">
+              {hasPlacesKey ? (
+                <>
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span className="text-emerald-300">Google Places ativo — dados reais do Google</span>
+                </>
+              ) : (
+                <>
+                  <KeyRound className="w-4 h-4 text-amber-400" />
+                  <span className="text-amber-300">Ative a varredura real do Google Places</span>
+                </>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowPlacesConfig((v) => !v)}
+                className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-[11px] font-mono transition-all cursor-pointer"
+              >
+                {hasPlacesKey ? 'Trocar chave' : 'Configurar chave'}
+              </button>
+              {hasPlacesKey && (
+                <button
+                  type="button"
+                  onClick={handleRemovePlacesKey}
+                  className="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 text-[11px] font-mono transition-all cursor-pointer"
+                >
+                  Remover
+                </button>
+              )}
+            </div>
+          </div>
+
+          {!hasPlacesKey && (
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              Sem a chave, a prospecção usa apenas a base verificada de Itupeva. Com a chave, ela varre
+              empresas reais em qualquer cidade e raio (5 a 50 km) usando a API oficial do Google Places.
+            </p>
+          )}
+
+          {showPlacesConfig && (
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input
+                type="password"
+                value={placesKeyDraft}
+                onChange={(e) => setPlacesKeyDraft(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleSavePlacesKey(); }}
+                placeholder="Cole aqui a chave da API Google Places (AIza...)"
+                className="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono"
+              />
+              <button
+                type="button"
+                onClick={handleSavePlacesKey}
+                disabled={!placesKeyDraft.trim()}
+                className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 text-xs font-bold font-mono transition-all cursor-pointer"
+              >
+                Salvar chave
+              </button>
+            </div>
+          )}
+
+          {placesNotice && (
+            <div className="text-[11px] font-mono text-slate-200 bg-slate-950/70 p-2.5 rounded-lg border border-white/10">
+              {placesNotice}
+            </div>
+          )}
         </div>
 
         {/* Scan Progress Bar */}
@@ -525,7 +683,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-                    {lead.calculatedDistanceKm} km de distância
+                    {lead.distanceKm.toFixed(1)} km de distância
                   </span>
                   <div className="flex gap-1 whitespace-nowrap">
                     {lead.hasWebsite ? (
@@ -549,9 +707,15 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
                 </div>
 
                 <div className="text-[11px] font-mono text-slate-300 space-y-0.5">
-                  <div className="text-slate-400">
-                    CNPJ: <strong className="text-cyan-300">{lead.cnpj}</strong>
-                  </div>
+                  {lead.cnpj ? (
+                    <div className="text-slate-400">
+                      CNPJ: <strong className="text-cyan-300">{lead.cnpj}</strong>
+                    </div>
+                  ) : (
+                    <div className="text-slate-500">
+                      CNPJ: consulte na Receita Federal
+                    </div>
+                  )}
                   {lead.responsiblePerson && (
                     <div className="text-slate-300">
                       Contato: <strong className="text-white">{lead.responsiblePerson}</strong>
@@ -563,7 +727,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
                     </div>
                   )}
                   <div className="text-slate-300">
-                    Telefone: <strong className="text-white">{lead.phone}</strong>
+                    Telefone: <strong className="text-white">{lead.phone || 'não informado'}</strong>
                   </div>
                 </div>
 
