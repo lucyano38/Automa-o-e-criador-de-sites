@@ -87,9 +87,13 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
     { id: 'websites', label: 'Websites & Pages' },
     { id: 'social', label: 'Instagram & Facebook' },
     { id: 'automacao', label: 'Automação WhatsApp' },
-    { id: 'video', label: 'Edição de Vídeos' },
+    // 'video' fora do escopo do novo site (vitrine de servicos sem edicao de video).
+    // A oferta continua declarada em `offerings` e a rota /editor-pro segue no codigo.
     { id: 'dados', label: 'Métricas & BI' }
   ];
+
+  // Categorias ocultadas da vitrine publica.
+  const hiddenCategories = ['video'];
 
   const offerings: OfferingItem[] = [
     {
@@ -232,9 +236,11 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
     }
   ];
 
+  const visibleOfferings = offerings.filter((item) => !hiddenCategories.includes(item.category));
+
   const filteredOfferings = selectedCategory === 'todos' 
-    ? offerings 
-    : offerings.filter(o => o.category === selectedCategory);
+    ? visibleOfferings 
+    : visibleOfferings.filter(o => o.category === selectedCategory);
 
   // Input Formatters
   const formatCardNumber = (val: string) => {

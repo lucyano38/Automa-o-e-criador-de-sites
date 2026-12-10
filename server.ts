@@ -1255,6 +1255,9 @@ Retorne APENAS um objeto JSON válido (sem marcadores de markdown \`\`\`json) co
   app.post('/api/create-checkout-session', async (req, res) => {
     try {
       const { serviceId, title, priceInCents, customerEmail, customerName, customerPhone, customerCpfCnpj } = req.body;
+      // 'payment' (usa padrao) para servicos pontuais | 'subscription' para planos mensais (Motor de BI PRO R$ 19,90/mes).
+      const billingMode = req.body.mode === 'subscription' ? 'subscription' : 'payment';
+      const billingInterval = ['day', 'week', 'month', 'year'].includes(req.body.interval) ? req.body.interval : 'month';
       const stripeSecret = process.env.STRIPE_SECRET_KEY;
       const origin = req.headers.origin || 'http://localhost:3000';
 
@@ -1270,13 +1273,14 @@ Retorne APENAS um objeto JSON válido (sem marcadores de markdown \`\`\`json) co
                   description: 'Contratação com valor promocional de entrada - Foco em Dados (focoemdados.com.br)',
                 },
                 unit_amount: priceInCents || 49700,
+                ...(billingMode === 'subscription' ? { recurring: { interval: billingInterval } } : {}),
               },
               quantity: 1,
             },
           ],
-          mode: 'payment',
-          success_url: `${origin}/?checkout_status=success&session_id={CHECKOUT_SESSION_ID}&service=${encodeURIComponent(serviceId || '')}`,
-          cancel_url: `${origin}/?checkout_status=cancelled&service=${encodeURIComponent(serviceId || '')}`,
+          mode: billingMode,
+          success_url: `${origin}${billingMode === 'subscription' ? '/vitrine' : '/'}?checkout_status=success&session_id={CHECKOUT_SESSION_ID}&service=${encodeURIComponent(serviceId || '')}`,
+          cancel_url: `${origin}${billingMode === 'subscription' ? '/vitrine' : '/'}?checkout_status=cancelled&service=${encodeURIComponent(serviceId || '')}`,
           customer_email: customerEmail || undefined,
           client_reference_id: req.body.userId || 'guest',
           metadata: {

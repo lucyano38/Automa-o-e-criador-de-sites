@@ -56,13 +56,14 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'sobre', label: 'SOBRE O TITULAR' },
     { id: 'faq', label: 'FAQ' },
     { id: 'contato', label: 'CONTATO' },
-    { id: 'editor-pro', label: 'EDITOR PRO' },
+    { id: 'vitrine', label: 'VITRINE DE SERVIÇOS' },
   ];
 
   const handleNavClick = (tabId: string) => {
-    // Rota aditiva do Editor Pro (nao altera o comportamento das abas antigas).
-    if (tabId === 'editor-pro') {
-      onNavigate('/editor-pro');
+    // Rota publica da vitrine de servicos. O Editor Pro (edicao de video) saiu da navegacao
+    // publica e nao faz mais parte do escopo do site; a rota /editor-pro continua no codigo.
+    if (tabId === 'vitrine') {
+      onNavigate('/vitrine');
       setMobileMenuOpen(false);
       return;
     }

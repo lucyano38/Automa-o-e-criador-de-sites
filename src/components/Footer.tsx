@@ -51,6 +51,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
       }
       return;
     }
+    if (target === 'vitrine') {
+      if (onNavigate) {
+        onNavigate('/vitrine');
+      } else {
+        window.location.href = '/vitrine';
+      }
+      return;
+    }
     if (target === 'growth') {
       if (onNavigate) {
         onNavigate('/prospecting');
@@ -156,11 +164,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavLink('crm')}
+                  onClick={() => handleNavLink('vitrine')}
                   className="hover:text-cyan-400 transition-colors cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>CRM</span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">ATIVO</span>
+                  <span>Vitrine de Serviços</span>
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">PÚBLICO</span>
                 </button>
               </li>
               <li>

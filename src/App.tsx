@@ -27,6 +27,7 @@ import { AiContentGeneratorScreen } from './components/AiContentGeneratorScreen'
 import { SpreadsheetDataAnalysisScreen } from './components/SpreadsheetDataAnalysisScreen';
 import { AiSiteBuilderScreen } from './components/AiSiteBuilderScreen';
 import { ProductivityShowcaseScreen } from './components/ProductivityShowcaseScreen';
+import { ServiceVitrineScreen } from './components/ServiceVitrineScreen';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { VideoEditorPro } from './components/VideoEditorPro';
 import { CreatorStudio } from './components/CreatorStudio';
@@ -93,7 +94,9 @@ export default function App() {
   };
 
   // Route Authentication Guard (Middleware)
-  const isPrivateRoute = ['/dashboard', '/prospecting', '/crm', '/content', '/data-analysis', '/site-builder', '/vitrine', '/produtividade'].includes(currentPath);
+  // '/vitrine' agora e publica (vitrine comercial de servicos). O showcase interno de produtividade
+  // continua em '/produtividade', restrito ao proprietario. Nada foi apagado do projeto.
+  const isPrivateRoute = ['/dashboard', '/prospecting', '/crm', '/content', '/data-analysis', '/site-builder', '/produtividade'].includes(currentPath);
 
   useEffect(() => {
     if (isPrivateRoute && !isOwner) {
@@ -138,6 +141,16 @@ export default function App() {
     );
   }
 
+  // View: Vitrine publica de oferta de servicos (/vitrine) — sem login
+  if (currentPath === '/vitrine') {
+    return (
+      <ServiceVitrineScreen
+        onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage}
+        onNavigate={navigate}
+      />
+    );
+  }
+
   // View: Private Ecosystem (when authenticated as owner)
   if (isPrivateRoute && isOwner) {
     return (
@@ -161,7 +174,7 @@ export default function App() {
             />
           )}
 
-          {(currentPath === '/vitrine' || currentPath === '/produtividade') && (
+          {(currentPath === '/produtividade') && (
             <ProductivityShowcaseScreen 
               onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage}
             />

@@ -1,19 +1,17 @@
 import React from 'react';
 import { 
-  BarChart2, 
-  Radar, 
-  Layers, 
-  Sparkles, 
-  FileSpreadsheet, 
-  LogOut, 
-  Globe, 
-  ShieldCheck, 
-  Menu, 
+  BarChart2,
+  Radar,
+  Sparkles,
+  FileSpreadsheet,
+  LogOut,
+  Globe,
+  ShieldCheck,
+  Menu,
   X,
   ExternalLink,
   Layout,
-  ShoppingBag,
-  Film
+  ShoppingBag
 } from 'lucide-react';
 import { useFirebase, OWNER_EMAIL } from '../contexts/FirebaseContext';
 
@@ -42,7 +40,7 @@ export const PrivateNavbar: React.FC<PrivateNavbarProps> = ({ currentPath, onNav
       badge: 'NOVO'
     },
     {
-      id: '/vitrine',
+      id: '/produtividade',
       label: 'Kit Produtividade',
       subtitle: 'Setup & Shopee',
       icon: ShoppingBag,
@@ -55,13 +53,8 @@ export const PrivateNavbar: React.FC<PrivateNavbarProps> = ({ currentPath, onNav
       icon: Radar,
       badge: 'RADAR'
     },
-    {
-      id: '/crm',
-      label: 'Pipeline CRM',
-      subtitle: '6 Etapas de Vendas',
-      icon: Layers,
-      badge: 'VENDAS'
-    },
+    // Fora do escopo do novo site: CRM/pipeline e edicao de video saem da navegacao.
+    // As rotas /crm e /editor-pro continuam vivas no codigo para acesso direto.
     {
       id: '/content',
       label: 'Gerador de Conteúdo',
@@ -75,13 +68,6 @@ export const PrivateNavbar: React.FC<PrivateNavbarProps> = ({ currentPath, onNav
       subtitle: 'Pergunte aos Dados',
       icon: FileSpreadsheet,
       badge: 'AI BI'
-    },
-    {
-      id: '/editor-pro',
-      label: 'Editor Pro de Vídeos',
-      subtitle: 'Cortes, banners e efeitos IA',
-      icon: Film,
-      badge: 'NOVO'
     }
   ];
 
