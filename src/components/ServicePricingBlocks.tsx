@@ -32,7 +32,56 @@ import { Skeleton } from './Skeleton';
 
 interface ServicePricingBlocksProps {
   onOpenWhatsAppWithMessage: (message: string) => void;
+  /** Abre a vitrine publica (/vitrine), onde fica o checkout do plano PRO do motor de BI. */
+  onNavigateToVitrine?: () => void;
 }
+
+/** Planos do motor de BI por planilha: os mesmos tres niveis da vitrine publica. */
+const biPlans: Array<{
+  code: string;
+  tag: string;
+  price: string;
+  period: string;
+  summary: string;
+  features: string[];
+  cta: string;
+  action: 'vitrine' | 'whatsapp';
+  message?: string;
+  highlight?: boolean;
+}> = [
+  {
+    code: 'GRÁTIS',
+    tag: 'SEM CARTÃO',
+    price: 'R$ 0',
+    period: '/ para sempre',
+    summary: 'Suba a planilha no navegador e veja o painel pronto, sem instalar nada.',
+    features: ['Até 100 linhas por planilha', 'Gráficos e relatórios básicos', 'Upload .xlsx e .csv sem cartão'],
+    cta: 'Testar grátis',
+    action: 'vitrine'
+  },
+  {
+    code: 'PRO',
+    tag: 'STRIPE / PIX',
+    price: 'R$ 29,90',
+    period: '/ mês',
+    summary: 'Uso completo para acompanhar vendas, financeiro e estoque todo dia.',
+    features: ['Planilhas ilimitadas (.xlsx e .csv)', 'Filtros cruzados e todos os gráficos', 'Cobrança mensal em até 12x ou PIX'],
+    cta: 'Assinar PRO',
+    action: 'vitrine',
+    highlight: true
+  },
+  {
+    code: 'SOB MEDIDA',
+    tag: 'DEDICADO',
+    price: 'Sob consulta',
+    period: '',
+    summary: 'Painel conectado ao seu banco de dados, ERP e mensagens automáticas.',
+    features: ['Integração com ERP e planilhas em nuvem', 'Alertas automáticos no WhatsApp', 'Painel dedicado para a sua operação'],
+    cta: 'Pedir orçamento',
+    action: 'whatsapp',
+    message: 'Olá Luciano! Preciso de um painel de BI sob medida integrado ao meu ERP/banco de dados.'
+  }
+];
 
 interface OfferingItem {
   id: string;
@@ -52,7 +101,7 @@ interface OfferingItem {
   popular: boolean;
 }
 
-export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOpenWhatsAppWithMessage }) => {
+export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOpenWhatsAppWithMessage, onNavigateToVitrine }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
   const [selectedCheckoutItem, setSelectedCheckoutItem] = useState<OfferingItem | null>(null);
   const [isProcessingStripe, setIsProcessingStripe] = useState<boolean>(false);
@@ -510,6 +559,87 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
           <p className="text-ink-2 text-sm sm:text-base leading-relaxed">
             Como estou iniciando o posicionamento da agência, todos os valores foram definidos <strong>abaixo da média de mercado</strong> para entregar resultados rápidos e construir parcerias duradouras. Pagamento seguro via <strong>Stripe</strong> com Cartão em até 12x ou PIX.
           </p>
+        </motion.div>
+
+        {/* ---- Planos do motor de BI: mesma oferta da vitrine publica (/vitrine) ---- */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          id="planos-motor-bi"
+          className="mb-14"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-paper-2 border border-[#E4E0D5] text-muted text-[10px] font-mono uppercase tracking-[0.16em]">
+                <BarChart3 className="w-3.5 h-3.5 text-crimson" />
+                <span>Motor de BI por planilha · grátis, PRO e sob medida</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight uppercase font-display">
+                Planos do <span className="text-crimson">motor de BI</span>
+              </h3>
+            </div>
+            <p className="text-[11px] font-mono text-muted uppercase tracking-[0.16em] max-w-xs leading-relaxed">
+              Suba .xlsx ou .csv no navegador e receba o painel com os seus indicadores.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#E4E0D5] border border-[#E4E0D5]">
+            {biPlans.map((plan) => (
+              <div key={plan.code} className={`flex flex-col p-6 sm:p-7 ${plan.highlight ? 'bg-ink text-paper' : 'bg-card text-ink'}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className={`text-[10px] font-mono font-bold uppercase tracking-[0.16em] ${plan.highlight ? 'text-paper' : 'text-ink'}`}>
+                    {plan.code}
+                  </span>
+                  <span className={`text-[10px] font-mono uppercase tracking-[0.16em] ${plan.highlight ? 'text-[#E4E0D5]' : 'text-crimson'}`}>
+                    {plan.tag}
+                  </span>
+                </div>
+
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="text-[30px] leading-none font-display font-bold tracking-tight">{plan.price}</span>
+                  {plan.period && (
+                    <span className={`text-[11px] font-mono ${plan.highlight ? 'text-[#C7C7BF]' : 'text-muted'}`}>{plan.period}</span>
+                  )}
+                </div>
+
+                <p className={`mt-4 text-xs leading-relaxed ${plan.highlight ? 'text-[#E4E0D5]' : 'text-ink-2'}`}>
+                  {plan.summary}
+                </p>
+
+                <ul className="mt-5 space-y-2.5 flex-1">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2 text-xs">
+                      <Check className="w-3.5 h-3.5 text-crimson mt-0.5 shrink-0" />
+                      <span className="leading-snug">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  onClick={() => (plan.action === 'vitrine' ? (onNavigateToVitrine ? onNavigateToVitrine() : onOpenWhatsAppWithMessage(plan.message || 'Olá Luciano! Quero falar sobre o motor de BI por planilha.')) : onOpenWhatsAppWithMessage(plan.message || ''))}
+                  className={`mt-6 w-full flex items-center justify-center gap-2 cursor-pointer ${plan.highlight ? 'btn-crimson' : 'btn-hairline'}`}
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{plan.cta}</span>
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[11px] font-mono text-muted uppercase tracking-[0.16em]">
+              Pagamento recorrente via Stripe em até 12x ou PIX · cancele quando quiser
+            </p>
+            <button
+              onClick={() => onNavigateToVitrine && onNavigateToVitrine()}
+              className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-crimson cursor-pointer hover:text-ink transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>Ver a vitrine completa</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">

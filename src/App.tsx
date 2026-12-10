@@ -239,7 +239,7 @@ export default function App() {
 
               {/* High-Converting Services & Transparent Pricing Blocks */}
               <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
-                <ServicePricingBlocks onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage} />
+                <ServicePricingBlocks onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage} onNavigateToVitrine={() => navigate('/vitrine')} />
               </motion.div>
 
               {/* Portfolio & Case Studies Showcase */}
