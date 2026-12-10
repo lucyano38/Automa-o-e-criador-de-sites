@@ -17,7 +17,7 @@ interface ServiceVitrineScreenProps {
 const WHATSAPP_DISPLAY = '(11) 99441-1307';
 const SUPPORT_EMAIL = 'atendimento@focoemdados.com.br';
 const FREE_ROW_LIMIT = 100;
-const PRO_PRICE_CENTS = 1990;
+const PRO_PRICE_CENTS = 2990;
 
 const INK = '#060605';
 const ACCENT = '#B62419';
@@ -71,7 +71,7 @@ const PLANS: Array<{
   {
     code: 'PRO',
     tag: 'STRIPE / PIX',
-    price: 'R$ 19,90',
+    price: 'R$ 29,90',
     period: '/ mês',
     summary: 'Uso completo para análise diária de vendas, financeiro e estoque sem limite de linhas.',
     features: [
@@ -79,8 +79,8 @@ const PLANS: Array<{
       'Filtros cruzados e todos os gráficos',
       'Exportação completa e cobrança recorrente via Stripe em até 12x ou PIX',
     ],
-    cta: 'Assinar PRO · R$ 19,90/mês',
-    message: 'Olá Luciano! Quero assinar o plano PRO do motor de BI por planilha (R$ 19,90/mês).',
+    cta: 'Assinar PRO · R$ 29,90/mês',
+    message: 'Olá Luciano! Quero assinar o plano PRO do motor de BI por planilha (R$ 29,90/mês).',
     highlight: true,
     subscribe: true,
   },

@@ -42,22 +42,29 @@ export default async function handler(req: any, res: any) {
     });
   }
 
+  // Preço recorrente já criado no Stripe (evita duplicar o plano de R$ 29,90 já em produção).
+  const existingPriceId = req.body?.priceId
+    || (serviceId === 'bi-pro-mensal' ? process.env.STRIPE_BI_PRO_PRICE_ID : null)
+    || (serviceId === 'editor-pro' ? process.env.STRIPE_EDITOR_PRO_PRICE_ID : null);
+
+  const lineItem = existingPriceId
+    ? { price: existingPriceId, quantity: 1 }
+    : {
+        price_data: {
+          currency: 'brl',
+          product_data: {
+            name: title || 'Servico Foco em Dados',
+            description: 'Contratacao com valor promocional de entrada - Foco em Dados (focoemdados.com.br)'
+          },
+          unit_amount: amount,
+          ...(billingMode === 'subscription' ? { recurring: { interval: billingInterval } } : {})
+        },
+        quantity: 1
+      };
+
   try {
     const session = await stripe.checkout.sessions.create({
-      line_items: [
-        {
-          price_data: {
-            currency: 'brl',
-            product_data: {
-              name: title || 'Servico Foco em Dados',
-              description: 'Contratacao com valor promocional de entrada - Foco em Dados (focoemdados.com.br)'
-            },
-            unit_amount: amount,
-            ...(billingMode === 'subscription' ? { recurring: { interval: billingInterval } } : {})
-          },
-          quantity: 1
-        }
-      ],
+      line_items: [lineItem],
       mode: billingMode,
       success_url: `${origin}${returnPath}?checkout_status=success&session_id={CHECKOUT_SESSION_ID}&service=${encodeURIComponent(serviceId || '')}`,
       cancel_url: `${origin}${returnPath}?checkout_status=cancelled&service=${encodeURIComponent(serviceId || '')}`,
