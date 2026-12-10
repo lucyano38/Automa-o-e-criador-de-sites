@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown } from 'lucide-react';
 
+const INK = '#060605';
+const INK_2 = '#2A2823';
+const ACCENT = '#B62419';
+const PAPER = '#FBF9F4';
+const RULE = '#C7C7BF';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
+/** Fio de 1px #C7C7BF — separa linhas em vez de sombra. */
+function wire(style: React.CSSProperties = {}): React.CSSProperties {
+  return { borderColor: RULE, borderStyle: 'solid', ...style };
+}
+
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -45,46 +60,72 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 bg-slate-900/40 relative border-t border-slate-800">
+    <section
+      id="faq"
+      className="relative py-16 sm:py-20"
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1, borderBottomWidth: 1 }), backgroundColor: PAPER, color: INK }}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-emerald-400 text-xs font-mono">
-            <HelpCircle className="w-3.5 h-3.5" />
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-0">
+
+        {/* Coluna de título (estilo ficha editorial) */}
+        <div
+          className="pb-8 lg:col-span-4 lg:border-r-0 lg:pb-0 lg:pr-12 xl:pr-16"
+          style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
+        >
+          <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: ACCENT }}>
+            <HelpCircle className="h-3.5 w-3.5" />
             <span>Perguntas Frequentes</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          </p>
+          <h2 className="mt-5 text-[28px] leading-[1.1] font-bold sm:text-[34px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
             Tire Suas Dúvidas Frequentes
           </h2>
-          <p className="text-slate-400 text-sm">
+          <p className="mt-4 max-w-[46ch] text-[13px] leading-[1.65]" style={{ ...DISPLAY, color: MUTED }}>
             Respostas para as principais perguntas sobre os serviços do Luciano.
+          </p>
+          <p className="mt-6 text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+            Nº {String(faqs.length).padStart(2, '0')} itens · resposta direta
           </p>
         </div>
 
-        {/* Accordions List */}
-        <div className="space-y-3">
+        {/* Lista de acordeões separada por fios */}
+        <div className="lg:col-span-8 lg:pl-12 xl:pl-16">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className="glass-card rounded-2xl border border-slate-800/80 overflow-hidden transition-all"
+                style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-100 hover:text-emerald-300 transition-colors cursor-pointer"
+                  className="flex w-full min-h-[52px] cursor-pointer items-center justify-between gap-5 py-4 text-left transition-colors"
                 >
-                  <span>{faq.q}</span>
-                  <ChevronDown className={`w-5 h-5 text-emerald-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                  <span className="flex items-baseline gap-4">
+                    <span className="text-[11px] tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className="text-[14px] leading-snug font-bold sm:text-[15px]"
+                      style={{ ...DISPLAY, color: isOpen ? INK : INK_2, letterSpacing: '-0.01em' }}
+                    >
+                      {faq.q}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    style={{ color: isOpen ? ACCENT : MUTED }}
+                  />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 animate-fade-in">
+                  <div
+                    className="pb-5 pl-0 text-[13px] leading-[1.75] sm:pl-[44px]"
+                    style={{ ...DISPLAY, color: MUTED }}
+                  >
                     {faq.a}
                   </div>
                 )}

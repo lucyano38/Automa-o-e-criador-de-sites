@@ -42,7 +42,7 @@ async function ensureFirebase() {
 
 export async function getStripeAsync(): Promise<any | null> {
   const key = process.env.STRIPE_SECRET_KEY;
-  if (!key || !key.startsWith('sk_')) return null;
+  if (!key || !/^(sk_|rk_)/.test(key)) return null;
   if (!stripeCtor) {
     const mod = await import('stripe');
     stripeCtor = (mod as any).default || mod;

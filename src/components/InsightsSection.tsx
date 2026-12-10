@@ -19,6 +19,15 @@ interface InsightsSectionProps {
   onOpenWhatsAppWithMessage: (msg: string) => void;
 }
 
+const INK = '#060605';
+const INK_2 = '#2A2823';
+const ACCENT = '#B62419';
+const RULE = '#C7C7BF';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
 export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsAppWithMessage }) => {
   const [insights, setInsights] = useState<InsightItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -101,51 +110,51 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
   const getCategoryBadgeStyle = (category: string) => {
     switch (category) {
       case 'automacao':
-        return 'bg-emerald-950/80 text-emerald-400 border-emerald-800/80';
+        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
       case 'conversao':
-        return 'bg-teal-950/80 text-teal-300 border-teal-800/80';
+        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
       case 'instagram':
-        return 'bg-purple-950/80 text-purple-300 border-purple-800/80';
+        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
       case 'projeto':
-        return 'bg-cyan-950/80 text-cyan-300 border-cyan-800/80';
+        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
       case 'dados':
-        return 'bg-blue-950/80 text-blue-300 border-blue-800/80';
+        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
       default:
-        return 'bg-slate-900 text-slate-300 border-slate-800';
+        return 'bg-card text-muted border-[#E4E0D5]';
     }
   };
 
   return (
-    <section id="insights" className="py-20 bg-slate-950 relative border-t border-slate-900">
+    <section id="insights" className="py-16 sm:py-20 bg-paper relative border-t border-[#E4E0D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
-            <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
-            <span>Dicas & Atualizações por Luciano Tavares Silva</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Insights Práticos de{' '}
-            <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-              Tecnologia & Conversão
-            </span>
+        <div className="max-w-3xl mx-auto mb-12">
+          <p className="text-[11px] uppercase tracking-[0.22em]" style={{ ...MONO, color: ACCENT }}>
+            FIG. 02 · Insights
+          </p>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.18em]" style={{ ...MONO, color: MUTED }}>
+            Dicas & Atualizações por Luciano Tavares Silva
+          </p>
+
+          <h2 className="mt-6 text-[28px] leading-[1.1] font-bold text-ink sm:text-[36px]" style={DISPLAY}>
+            Insights Práticos de Tecnologia & Conversão
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
+          <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.65]" style={{ color: INK_2 }}>
             Conhecimento aplicado sobre automações de WhatsApp/Telegram, otimização de websites, estratégias para Instagram e gestão dos portais soscuidadores.com e focoemdados.com.br.
           </p>
         </div>
 
         {/* Category Pills Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center gap-2 mb-10 border-t border-[#E4E0D5] pt-6">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+              className={`px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-none text-[11px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer border ${
                 selectedCategory === cat.id
-                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20'
-                  : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
+                  ? 'bg-ink text-paper border-ink'
+                  : 'bg-card text-muted border-[#E4E0D5] hover:text-ink hover:border-[#B62419]'
               }`}
             >
               {cat.label}
@@ -157,20 +166,21 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="glass-card rounded-2xl p-6 space-y-4 border border-slate-800/80 animate-pulse">
-                <div className="h-4 bg-slate-800 rounded w-1/3"></div>
-                <div className="h-6 bg-slate-800 rounded w-3/4"></div>
-                <div className="h-16 bg-slate-900 rounded"></div>
-                <div className="h-10 bg-slate-800 rounded"></div>
+              <div key={n} className="rounded-none p-6 space-y-4 bg-card paper-hairline animate-pulse">
+                <div className="h-3 bg-paper-2 w-1/3"></div>
+                <div className="h-5 bg-paper-2 w-3/4"></div>
+                <div className="h-16 bg-paper-2"></div>
+                <div className="h-10 bg-paper-2"></div>
               </div>
             ))}
           </div>
         ) : insights.length === 0 ? (
-          <div className="text-center py-12 glass-card rounded-2xl border border-slate-800 max-w-lg mx-auto">
-            <p className="text-slate-400 text-sm">Nenhum insight encontrado para esta categoria.</p>
+          <div className="text-center py-12 rounded-none bg-card paper-hairline max-w-lg mx-auto">
+            <p className="text-[13px]" style={{ color: MUTED }}>Nenhum insight encontrado para esta categoria.</p>
             <button
               onClick={() => setSelectedCategory('all')}
-              className="mt-3 text-xs text-emerald-400 underline font-mono cursor-pointer"
+              className="mt-3 text-[11px] uppercase tracking-[0.16em] underline font-mono cursor-pointer"
+              style={{ color: ACCENT }}
             >
               Ver todos os insights
             </button>
@@ -180,48 +190,48 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
             {insights.map((item) => (
               <div
                 key={item.id}
-                className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-5 border border-slate-800/90 hover:border-emerald-500/40 relative group"
+                className="rounded-none p-6 flex flex-col justify-between space-y-5 bg-card border border-[#E4E0D5] hover:border-[#B62419] transition-colors relative group"
               >
                 <div className="space-y-3">
                   {/* Category Badge & Meta */}
-                  <div className="flex items-center justify-between">
-                    <span className={`text-[10px] font-mono px-2.5 py-1 rounded-full border ${getCategoryBadgeStyle(item.category)}`}>
+                  <div className="flex items-center justify-between gap-3 border-b border-[#E4E0D5] pb-3">
+                    <span className={`text-[10px] font-mono px-2.5 py-1 rounded-none border uppercase tracking-[0.14em] ${getCategoryBadgeStyle(item.category)}`}>
                       {item.categoryLabel}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-500" />
+                    <span className="text-[10px] font-mono flex items-center gap-1" style={{ color: MUTED }}>
+                      <Clock className="w-3 h-3" />
                       {item.readTime}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                  <h3 className="text-[15px] sm:text-base font-bold group-hover:text-crimson transition-colors leading-snug text-ink" style={DISPLAY}>
                     {item.title}
                   </h3>
 
                   {/* Summary */}
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-[13px] leading-[1.65]" style={{ color: INK_2 }}>
                     {item.summary}
                   </p>
 
                   {/* Key Takeaway Box */}
-                  <div className="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-[11px] font-mono text-emerald-400 uppercase tracking-wider">
+                  <div className="p-4 rounded-none bg-paper-2 border-l-2 border-[#B62419] text-xs leading-[1.65] space-y-1">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: MUTED }}>
                       <Sparkles className="w-3 h-3" />
                       <span>Sacada Prática:</span>
                     </div>
-                    <p className="italic text-[11px] font-medium text-slate-200">
+                    <p className="italic text-[12px] font-medium" style={{ color: INK }}>
                       "{item.keyTakeaway}"
                     </p>
                   </div>
                 </div>
 
                 {/* Bottom Actions Row */}
-                <div className="pt-3 border-t border-slate-800/80 space-y-3">
+                <div className="pt-3 border-t border-[#E4E0D5] space-y-3">
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1">
                     {item.tags.map((tag) => (
-                      <span key={tag} className="text-[9px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
+                      <span key={tag} className="text-[9px] font-mono px-2 py-1 rounded-none bg-card text-muted border border-[#E4E0D5]">
                         #{tag}
                       </span>
                     ))}
@@ -231,11 +241,12 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                     {/* Copy Button */}
                     <button
                       onClick={() => handleCopyInsight(item)}
-                      className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-all cursor-pointer"
+                      className="p-2.5 rounded-none bg-card hover:bg-paper-2 border border-[#E4E0D5] hover:border-[#B62419] transition-colors cursor-pointer"
+                      style={{ color: MUTED }}
                       title="Copiar resumo e sacada"
                     >
                       {copiedId === item.id ? (
-                        <Check className="w-4 h-4 text-emerald-400" />
+                        <Check className="w-4 h-4" style={{ color: ACCENT }} />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -244,7 +255,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                     {/* Discuss on WhatsApp Button */}
                     <button
                       onClick={() => handleDiscussInsight(item)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950/60 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 border border-emerald-800 hover:border-emerald-400 transition-all cursor-pointer"
+                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-none text-[11px] font-mono uppercase tracking-[0.16em] bg-ink text-paper hover:bg-crimson transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Aplicar no Meu Negócio</span>
@@ -258,21 +269,21 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
         )}
 
         {/* Footer Callout */}
-        <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-12 p-6 rounded-none bg-card paper-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-1">
-            <h4 className="text-sm font-bold text-white flex items-center justify-center sm:justify-start gap-2">
-              <BookOpen className="w-4 h-4 text-emerald-400" />
+            <h4 className="text-sm font-bold text-ink flex items-center justify-center sm:justify-start gap-2" style={DISPLAY}>
+              <BookOpen className="w-4 h-4" style={{ color: MUTED }} />
               <span>Precisa de uma solução sob medida para seu projeto?</span>
             </h4>
-            <p className="text-xs text-slate-400">
+            <p className="text-[13px] leading-[1.65]" style={{ color: MUTED }}>
               Converse diretamente com Luciano Tavares Silva para alinhar arquitetura, prazos e orçamento.
             </p>
           </div>
           <button
             onClick={() => onOpenWhatsAppWithMessage('Olá Luciano! Gostaria de uma consultoria rápida para implementar automações e melhorar meu website.')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all cursor-pointer shrink-0 shadow-md shadow-emerald-500/20"
+            className="btn-ink min-h-[44px] inline-flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <MessageSquare className="w-4 h-4 fill-slate-950" />
+            <MessageSquare className="w-3.5 h-3.5" />
             <span>Chamar no WhatsApp</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>

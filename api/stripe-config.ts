@@ -5,8 +5,8 @@
  */
 export default function handler(_req: any, res: any) {
   const secretKey = process.env.STRIPE_SECRET_KEY || '';
-  const isConfigured = secretKey.startsWith('sk_');
-  const mode = isConfigured ? (secretKey.startsWith('sk_live') ? 'live' : 'test') : 'sandbox';
+  const isConfigured = /^(sk_|rk_)/.test(secretKey);
+  const mode = isConfigured ? (secretKey.includes('_test_') ? 'test' : 'live') : 'sandbox';
 
   return res.status(200).json({
     isConfigured,

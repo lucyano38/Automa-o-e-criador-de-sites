@@ -16,6 +16,29 @@ import {
   Cpu
 } from 'lucide-react';
 
+const INK = '#060605';
+const INK_2 = '#2A2823';
+const ACCENT = '#B62419';
+const PAPER = '#FBF9F4';
+const PAPER_2 = '#F3F0E8';
+const CARD = '#FFFFFF';
+const RULE = '#C7C7BF';
+const HAIR = '#E4E0D5';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
+function wire(style: React.CSSProperties = {}): React.CSSProperties {
+  return { borderColor: RULE, borderStyle: 'solid', ...style };
+}
+
+const cardStyle: React.CSSProperties = {
+  border: `1px solid ${HAIR}`,
+  borderRadius: 0,
+  backgroundColor: CARD,
+};
+
 interface AboutOwnerSectionProps {
   onOpenWhatsAppWithMessage: (message: string) => void;
 }
@@ -27,172 +50,198 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.0, ease: 'easeOut' }}
       id="sobre" 
-      className="py-20 md:py-28 bg-[#101214] relative border-t border-white/10"
+      className="relative py-16 sm:py-20 md:py-24"
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: PAPER, color: INK }}
     >
-      {/* Background ambient glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+      <div className="relative z-10 mx-auto max-w-[1280px] space-y-12 px-6">
         
-        {/* Section Header */}
+        {/* Cabeçalho editorial */}
         <motion.div 
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="text-center max-w-3xl mx-auto space-y-4"
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-10"
+          style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>ENGENHARIA & PROPÓSITO · FOCO EM DADOS</span>
+          <div className="pb-8 lg:col-span-7 lg:pb-0">
+            <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: ACCENT }}>
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>ENGENHARIA & PROPÓSITO · FOCO EM DADOS</span>
+            </p>
+            <h2 className="mt-5 text-[30px] leading-[1.06] font-bold sm:text-[42px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
+              DISCIPLINA, ENGENHARIA & ALTA PERFORMANCE
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase font-sans">
-            DISCIPLINA, ENGENHARIA & <span className="bg-gradient-to-r from-cyan-400 via-emerald-300 to-amber-300 bg-clip-text text-transparent">ALTA PERFORMANCE</span>
-          </h2>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+          <p className="max-w-[54ch] pb-8 text-[13px] leading-[1.7] lg:col-span-5 lg:pb-0" style={{ ...DISPLAY, color: MUTED }}>
             Inteligência de dados, automações de atendimento 24/7 e arquiteturas digitais desenhadas para escala e conversão comercial contínua.
           </p>
         </motion.div>
 
-        {/* Narrative & Authority Layout (Clean Tech Without Photos) */}
+        {/* Ficha de autoridade (sem foto, sem gradiente) */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-          className="rounded-3xl p-8 sm:p-12 bg-[#15181b] border border-white/10 shadow-2xl space-y-8 relative overflow-hidden"
+          className="relative overflow-hidden"
+          style={{ ...cardStyle, backgroundColor: PAPER }}
         >
-          {/* Top Quote Callout */}
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/10 to-amber-500/15 border border-cyan-500/30">
-            <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold uppercase mb-2">
-              <Terminal className="w-4 h-4 text-cyan-400" />
+          {/* Citação de princípio */}
+          <div
+            className="px-6 py-8 sm:px-10 sm:py-10"
+            style={{ ...wire({ borderWidth: 0, borderBottomWidth: 1, borderLeftWidth: 2, borderColor: ACCENT }) }}
+          >
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+              <Terminal className="h-3.5 w-3.5" />
               <span>Princípio de Trabalho & Determinação</span>
             </div>
-            <p className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
+            <p className="mt-4 max-w-[46ch] text-[19px] leading-[1.4] font-bold sm:text-[26px]" style={{ ...DISPLAY, letterSpacing: '-0.02em', color: INK }}>
               "Não existem limites quando há foco, disciplina inabalável e a tecnologia certa."
             </p>
           </div>
 
-          {/* Narrative Paragraphs */}
-          <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            <p>
-              O ecossistema <strong>Foco em Dados (focoemdados.com.br)</strong> é fruto de uma disciplina extrema, atenção cirúrgica aos detalhes e uma dedicação profunda à engenharia de software e análise de dados para o crescimento de negócios.
+          {/* Parágrafos de narrativa */}
+          <div
+            className="grid grid-cols-1 gap-6 px-6 py-8 sm:px-10 md:grid-cols-2 md:gap-10"
+            style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
+          >
+            <p className="text-[14px] leading-[1.7]" style={{ ...DISPLAY, color: INK_2 }}>
+              O ecossistema <strong style={{ color: INK }}>Foco em Dados (focoemdados.com.br)</strong> é fruto de uma disciplina extrema, atenção cirúrgica aos detalhes e uma dedicação profunda à engenharia de software e análise de dados para o crescimento de negócios.
             </p>
-            <p>
+            <p className="text-[14px] leading-[1.7]" style={{ ...DISPLAY, color: INK_2 }}>
               Desenvolvemos websites de alta velocidade, robôs de atendimento automático 24h para WhatsApp e Telegram, gestão estratégica de conteúdo e sistemas de inteligência comercial. Tudo é conduzido com transparência total, comunicação ágil e foco absoluto em gerar retorno mensurável para cada cliente.
             </p>
           </div>
 
-          {/* Managed Portals Card */}
-          <div className="p-6 rounded-2xl bg-[#0e1011] border border-cyan-500/20 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-cyan-400" />
+          {/* Tabela de portais oficiais */}
+          <div
+            className="px-6 py-8 sm:px-10"
+            style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
+          >
+            <div className="flex flex-col gap-2 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+                <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Portais Oficiais do Ecossistema:</span>
               </div>
-              <div className="text-xs font-mono text-slate-400">
-                Contato Oficial: <span className="text-white font-bold">atendimento@focoemdados.com.br</span>
+              <div className="text-[11px]" style={{ ...MONO, color: MUTED }}>
+                Contato Oficial: <span style={{ color: INK }}>atendimento@focoemdados.com.br</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2">
               <a 
                 href="https://focoemdados.com.br" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-4 rounded-xl bg-slate-900/90 border border-purple-500/30 hover:border-purple-400 transition-all flex items-center justify-between group"
+                className="group flex items-center justify-between gap-4 border-b border-[#C7C7BF] py-4 transition-colors hover:bg-[#F3F0E8] sm:border-r sm:pr-6"
+                style={{ borderRadius: 0 }}
               >
-                <div className="flex items-center gap-2.5">
-                  <BarChart3 className="w-4 h-4 text-purple-400" />
+                <div className="flex items-center gap-3">
+                  <BarChart3 className="h-4 w-4 shrink-0" style={{ color: INK }} />
                   <div>
-                    <div className="text-xs font-mono font-bold text-slate-200 group-hover:text-purple-300">focoemdados.com.br</div>
-                    <div className="text-[10px] text-slate-500">Inteligência de Dados, Prospecção & Automação B2B</div>
+                    <div className="text-[12px]" style={{ ...MONO, color: INK }}>focoemdados.com.br</div>
+                    <div className="mt-1 text-[11px] leading-snug" style={{ ...DISPLAY, color: MUTED }}>
+                      Inteligência de Dados, Prospecção & Automação B2B
+                    </div>
                   </div>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-purple-400" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" style={{ color: MUTED }} />
               </a>
 
               <a 
                 href="https://soscuidadores.com" 
                 target="_blank" 
                 rel="noreferrer"
-                className="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-between group"
+                className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-[#F3F0E8] sm:pl-6"
+                style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
               >
-                <div className="flex items-center gap-2.5">
-                  <Globe className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-3">
+                  <Globe className="h-4 w-4 shrink-0" style={{ color: INK }} />
                   <div>
-                    <div className="text-xs font-mono font-bold text-slate-200 group-hover:text-amber-300">soscuidadores.com</div>
-                    <div className="text-[10px] text-slate-500">Portal Nacional de Cuidadores & Saúde</div>
+                    <div className="text-[12px]" style={{ ...MONO, color: INK }}>soscuidadores.com</div>
+                    <div className="mt-1 text-[11px] leading-snug" style={{ ...DISPLAY, color: MUTED }}>
+                      Portal Nacional de Cuidadores & Saúde
+                    </div>
                   </div>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-amber-400" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" style={{ color: MUTED }} />
               </a>
             </div>
           </div>
 
-          {/* Clear Commitments Checklist */}
-          <div className="space-y-4 pt-2">
-            <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">
+          {/* Checklist de compromissos */}
+          <div className="px-6 py-8 sm:px-10">
+            <h4 className="text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
               Nossos Compromissos de Engenharia & Entrega:
             </h4>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-200">
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block mb-0.5">Comunicação e Atendimento Direto:</strong>
-                  <span>Sem intermediários ou atendentes genéricos. Você fala diretamente com quem programa e implementa.</span>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2">
+              {[
+                {
+                  icon: CheckCircle2,
+                  title: 'Comunicação e Atendimento Direto:',
+                  body: 'Sem intermediários ou atendentes genéricos. Você fala diretamente com quem programa e implementa.',
+                },
+                {
+                  icon: Zap,
+                  title: 'Velocidade & Performance Extrema:',
+                  body: 'Websites com tempo de abertura inferior a 1 segundo e carregamento instantâneo.',
+                },
+                {
+                  icon: MessageSquare,
+                  title: 'Automações que Vendem 24h:',
+                  body: 'Robôs de WhatsApp que qualificam leads e enviam propostas no piloto automático enquanto você dorme.',
+                },
+                {
+                  icon: Code2,
+                  title: 'Transparência e Suporte Contínuo:',
+                  body: 'Código limpo, seguro, entrega no prazo combinado e acompanhamento próximo.',
+                },
+              ].map((item, idx) => (
+                <div
+                  key={item.title}
+                  className={`flex items-start gap-3 border-b border-[#C7C7BF] py-5 ${idx % 2 === 0 ? 'sm:pr-8 sm:border-r' : 'sm:pl-8'}`}
+                  style={{ borderRadius: 0 }}
+                >
+                  <item.icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: INK }} />
+                  <div>
+                    <strong className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>
+                      {item.title}
+                    </strong>
+                    <span className="mt-1 block text-[12px] leading-[1.65]" style={{ ...DISPLAY, color: MUTED }}>
+                      {item.body}
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block mb-0.5">Velocidade & Performance Extrema:</strong>
-                  <span>Websites com tempo de abertura inferior a 1 segundo e carregamento instantâneo.</span>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block mb-0.5">Automações que Vendem 24h:</strong>
-                  <span>Robôs de WhatsApp que qualificam leads e enviam propostas no piloto automático enquanto você dorme.</span>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block mb-0.5">Transparência e Suporte Contínuo:</strong>
-                  <span>Código limpo, seguro, entrega no prazo combinado e acompanhamento próximo.</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Action CTAs */}
-          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <a
-                href="https://www.linkedin.com/in/luciano-tavares41"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-mono font-bold transition-all"
-              >
-                <Linkedin className="w-4 h-4 fill-blue-400" />
-                <span>LinkedIn Oficial</span>
-              </a>
-            </div>
+          {/* Ações */}
+          <div
+            className="flex flex-col items-stretch justify-between gap-4 px-6 py-6 sm:flex-row sm:items-center sm:px-10"
+            style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: PAPER_2 }}
+          >
+            <a
+              href="https://www.linkedin.com/in/luciano-tavares41"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 px-5 py-3 text-[10px] uppercase tracking-[0.16em]"
+              style={{ ...MONO, ...wire({ borderWidth: 1 }), backgroundColor: 'transparent', color: INK, borderRadius: 0 }}
+            >
+              <Linkedin className="h-4 w-4" />
+              <span>LinkedIn Oficial</span>
+            </a>
 
             <button
               onClick={() => onOpenWhatsAppWithMessage('Olá! Conheci a plataforma Foco em Dados e gostaria de solicitar um orçamento para meu projeto.')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-extrabold text-xs bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all shadow-lg shadow-emerald-500/20 cursor-pointer uppercase tracking-wider"
+              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 px-6 py-3.5 text-[10px] uppercase tracking-[0.16em] sm:w-auto"
+              style={{ ...MONO, backgroundColor: INK, color: PAPER, borderRadius: 0 }}
             >
-              <MessageSquare className="w-4 h-4 fill-slate-950" />
+              <MessageSquare className="h-4 w-4" />
               <span>Solicitar Orçamento no WhatsApp</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 

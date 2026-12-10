@@ -34,6 +34,8 @@ interface ExecutionDashboardProps {
   onOpenWhatsAppWithMessage?: (msg: string) => void;
 }
 
+const SHOW_CRM_LINKS = false; // CRM/pipeline fora do escopo do novo site; rota /crm segue no codigo.
+
 export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
   onNavigateToCrm,
   onNavigateToProspecting,
@@ -110,8 +112,8 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
     },
     {
       step: 4,
-      title: '4. Salvar no CRM',
-      badge: 'Pipeline Automático',
+      title: '4. Registrar contato',
+      badge: 'Execução automática',
       desc: 'Criação de proposta personalizada pronta e alocação do lead diretamente na coluna de abordagem.',
       status: 'Pronto',
       color: 'border-purple-500/40 bg-purple-500/10 text-purple-300'
@@ -167,10 +169,10 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
               <span>PAINEL GERAL DE EXECUÇÃO · FOCO EM DADOS</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-sans">
-              Pipeline de Execução & Fontes de Dados Consultadas
+              Execução & fontes de dados consultadas
             </h1>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Mapeamento contínuo de oportunidades locais através de geoprocessamento em tempo real, auditoria técnica automatizada e alimentação direta do CRM.
+              Mapeamento contínuo de oportunidades locais através de geoprocessamento em tempo real, auditoria técnica automatizada e registro automático dos contatos.
             </p>
           </div>
 
@@ -202,6 +204,7 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
               <Search className="w-4 h-4" />
               <span>Configurar Nova Prospecção</span>
             </button>
+            {SHOW_CRM_LINKS && (
             <button
               onClick={onNavigateToCrm}
               className="px-5 py-3 rounded-xl font-bold text-xs bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-all flex items-center gap-2 cursor-pointer uppercase tracking-wider"
@@ -209,6 +212,7 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
               <Layers className="w-4 h-4 text-amber-400" />
               <span>Ver Pipeline de Vendas</span>
             </button>
+            )}
           </div>
         </div>
       </div>
@@ -218,7 +222,7 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-wider font-sans">
             <Cpu className="w-4 h-4 text-cyan-400" />
-            <span>Etapas do Pipeline de Execução Automatizado</span>
+            <span>Etapas da execução automatizada</span>
           </div>
           <span className="text-xs font-mono text-cyan-400">Fluxo Contínuo 24/7</span>
         </div>
@@ -427,6 +431,7 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
         {/* Footer info inside table */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-400 pt-3 border-t border-white/10">
           <div>Mostrando {filteredLeads.length} leads qualificados em {leads[0]?.city || 'Itupeva'} e região</div>
+          {SHOW_CRM_LINKS && (
           <button
             onClick={onNavigateToCrm}
             className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-bold pt-2 sm:pt-0"
@@ -434,6 +439,7 @@ export const ExecutionDashboard: React.FC<ExecutionDashboardProps> = ({
             <span>Gerenciar todas as oportunidades no CRM</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
+          )}
         </div>
 
       </div>

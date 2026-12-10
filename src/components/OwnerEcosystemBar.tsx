@@ -28,7 +28,7 @@ export const OwnerEcosystemBar: React.FC<OwnerEcosystemBarProps> = ({
     { id: 'landing', label: 'Landpage Pública', icon: Eye, color: 'text-slate-300' },
     { id: 'prospeccao', label: 'Radar B2B (15km)', icon: Radar, color: 'text-emerald-400' },
     { id: 'postagens', label: 'Postagens Insta & Face', icon: Instagram, color: 'text-pink-400' },
-    { id: 'crm', label: 'Painel Foco em Dados', icon: BarChart2, color: 'text-amber-400' },
+    // Fora do escopo do novo site: o atalho de CRM/pipeline saiu da barra do ecossistema.
     { id: 'automacao', label: 'Automações 24h', icon: Workflow, color: 'text-cyan-400' },
   ];
 

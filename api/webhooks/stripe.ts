@@ -1,10 +1,64 @@
-import { getStripeAsync, safeDbSave } from '../_lib';
+/**
+ * Webhook do Stripe (funcao serverless da Vercel).
+ *
+ * Autocontida de proposito: a Vercel ignora arquivos com "_" no nome e empacota as
+ * funcoes em ESM, entao qualquer import de '../_lib' devolve 500 no produção.
+ * Firebase Admin so e carregado quando existe FIREBASE_SERVICE_ACCOUNT no ambiente;
+ * sem ela o evento e confirmado e fica registrado no proprio dashboard da Stripe.
+ */
+const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'appcuidador-23628';
+const OWNER_EMAIL = 'lucyano.pci@gmail.com';
 
-export const config = { api: { bodyParser: false } };
+let stripeCtor: any = null;
+let firestoreClient: any = null;
+
+async function getStripe(): Promise<any | null> {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  if (!/^(sk_|rk_)/.test(key)) return null;
+  if (!stripeCtor) {
+    const mod: any = await import('stripe');
+    stripeCtor = mod?.default || mod;
+  }
+  return new stripeCtor(key);
+}
+
+async function getDb(): Promise<any | null> {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!raw) return null;
+  if (firestoreClient) return firestoreClient;
+  try {
+    const { initializeApp, cert, getApps } = await import('firebase-admin/app');
+    const { getFirestore } = await import('firebase-admin/firestore');
+    if (!getApps().length) {
+      const sa = JSON.parse(raw);
+      initializeApp({ credential: cert(sa), projectId: sa.project_id || PROJECT_ID });
+    }
+    firestoreClient = getFirestore();
+    return firestoreClient;
+  } catch (err: any) {
+    console.warn('[Webhook] Firebase indisponivel:', err?.message || err);
+    return null;
+  }
+}
+
+async function save(collection: string, docId: string, data: any) {
+  if (!docId) return;
+  const db = await getDb();
+  if (!db) return;
+  try {
+    await db.collection(collection).doc(String(docId)).set(data, { merge: true });
+  } catch (err: any) {
+    console.warn(`[Webhook] Falha ao salvar ${collection}/${docId}:`, err?.message || err);
+  }
+}
 
 async function readRaw(req: any): Promise<Buffer> {
   if (Buffer.isBuffer(req.body)) return req.body;
   if (typeof req.body === 'string') return Buffer.from(req.body);
+  if (req.body && typeof req.body === 'object' && Object.keys(req.body).length === 0) {
+    // Alguns runtimes ja consomem o corpo: recria a partir do objeto vazio nao e possivel.
+    return Buffer.from('');
+  }
   const chunks: Buffer[] = [];
   for await (const chunk of req) chunks.push(Buffer.from(chunk as any));
   return Buffer.concat(chunks);
@@ -15,15 +69,15 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Metodo nao permitido' });
   }
 
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  const stripe = await getStripeAsync();
+  const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
+  const stripe = await getStripe();
   if (!stripe || !secret) {
     console.error('[Webhook] STRIPE_SECRET_KEY ou STRIPE_WEBHOOK_SECRET nao configurado');
-    return res.status(500).json({ error: 'Webhook do Stripe nao configurado' });
+    return res.status(503).json({ error: 'Webhook do Stripe nao configurado' });
   }
 
   const raw = await readRaw(req);
-  const sig = req.headers['stripe-signature'] as string | undefined;
+  const sig = req.headers?.['stripe-signature'] as string | undefined;
   let event: any;
   try {
     event = stripe.webhooks.constructEvent(raw, sig || '', secret);
@@ -33,56 +87,59 @@ export default async function handler(req: any, res: any) {
   }
 
   const obj: any = event.data?.object || {};
+  const now = new Date().toISOString();
 
   try {
     if (event.type === 'checkout.session.completed') {
-      const session: any = obj;
-      const userId = session.client_reference_id;
-      const serviceId = session.metadata?.serviceId || 'servico-direto';
-      const customerEmail = session.customer_details?.email || session.metadata?.customerEmail || '';
-      const customerName = session.customer_details?.name || session.metadata?.customerName || '';
-      const amountTotal = session.amount_total ? session.amount_total / 100 : 0;
-      const orderId = `STRIPE-${(session.id || Date.now().toString()).slice(-8).toUpperCase()}`;
+      const userId = obj.client_reference_id || 'guest';
+      const serviceId = obj.metadata?.serviceId || 'servico-direto';
+      const customerEmail = obj.customer_details?.email || obj.metadata?.customerEmail || '';
+      const customerName = obj.customer_details?.name || obj.metadata?.customerName || '';
+      const amountTotal = obj.amount_total ? obj.amount_total / 100 : 0;
+      const orderId = `STRIPE-${String(obj.id || Date.now()).slice(-8).toUpperCase()}`;
 
-      await safeDbSave('orders', session.id || orderId, {
+      await save('orders', obj.id || orderId, {
         orderId,
-        stripeSessionId: session.id,
-        stripeCustomerId: session.customer || null,
+        stripeSessionId: obj.id,
+        stripeCustomerId: obj.customer || null,
         customerEmail,
         customerName,
+        customerPhone: obj.customer_details?.phone || obj.metadata?.customerPhone || '',
         serviceId,
-        serviceTitle: session.metadata?.serviceTitle || 'Servico Foco em Dados',
+        serviceTitle: obj.metadata?.serviceTitle || 'Servico Foco em Dados',
+        billingMode: obj.mode || 'payment',
         amountTotal,
-        currency: session.currency || 'brl',
-        paymentStatus: 'paid',
+        currency: obj.currency || 'brl',
+        paymentStatus: obj.payment_status || 'paid',
         status: 'paid',
         source: 'stripe_checkout_session',
-        paidAt: new Date().toISOString()
+        paidAt: now,
+        ownerNotified: !customerEmail
       });
 
       if (userId && userId !== 'guest') {
-        await safeDbSave('subscriptions', session.id, {
+        await save('subscriptions', obj.id, {
           userId,
-          stripeCustomerId: session.customer,
+          stripeCustomerId: obj.customer,
           status: 'active',
           plan: serviceId,
-          updatedAt: new Date().toISOString()
+          updatedAt: now
         });
       }
 
-      if (serviceId === 'editor-pro' || session.metadata?.plan === 'editor-pro') {
-        await safeDbSave('editorProAccess', userId, {
+      if (serviceId === 'editor-pro' || obj.metadata?.plan === 'editor-pro') {
+        await save('editorProAccess', userId, {
           userId,
           email: customerEmail,
           plan: 'editor-pro',
           status: 'active',
-          stripeCustomerId: session.customer || null,
-          stripeSubscriptionId: session.subscription || null,
+          stripeCustomerId: obj.customer || null,
+          stripeSubscriptionId: obj.subscription || null,
           currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-          monthKey: new Date().toISOString().slice(0, 7),
+          monthKey: now.slice(0, 7),
           videosUsed: 0,
-          activatedAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
+          activatedAt: now,
+          updatedAt: now
         });
       }
 
@@ -90,57 +147,67 @@ export default async function handler(req: any, res: any) {
     }
 
     if (event.type === 'customer.subscription.created' || event.type === 'customer.subscription.updated') {
-      await safeDbSave('subscriptions', obj.id, {
+      await save('subscriptions', obj.id, {
         stripeSubscriptionId: obj.id,
         stripeCustomerId: obj.customer,
+        plan: obj.metadata?.serviceId || obj.metadata?.plan || null,
         status: obj.status,
         currentPeriodEnd: obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString() : null,
-        updatedAt: new Date().toISOString()
+        updatedAt: now
       });
 
       const proUserId = obj.metadata?.userId || obj.metadata?.client_reference_id;
-      if (obj.metadata?.plan === 'editor-pro' && proUserId) {
-        await safeDbSave('editorProAccess', proUserId, {
+      if ((obj.metadata?.plan === 'editor-pro' || obj.metadata?.serviceId === 'editor-pro') && proUserId) {
+        await save('editorProAccess', proUserId, {
           userId: proUserId,
           plan: 'editor-pro',
           status: obj.status === 'active' || obj.status === 'trialing' ? 'active' : obj.status,
           stripeSubscriptionId: obj.id,
           stripeCustomerId: obj.customer,
           currentPeriodEnd: obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString() : null,
-          updatedAt: new Date().toISOString()
+          updatedAt: now
         });
       }
       return res.status(200).json({ received: true, subscriptionId: obj.id, status: obj.status });
     }
 
     if (event.type === 'customer.subscription.deleted') {
-      await safeDbSave('subscriptions', obj.id, {
-        status: 'canceled',
-        canceledAt: new Date().toISOString()
-      });
+      await save('subscriptions', obj.id, { status: 'canceled', canceledAt: now });
       const proUserId = obj.metadata?.userId || obj.metadata?.client_reference_id;
-      if (obj.metadata?.plan === 'editor-pro' && proUserId) {
-        await safeDbSave('editorProAccess', proUserId, {
+      if ((obj.metadata?.plan === 'editor-pro' || obj.metadata?.serviceId === 'editor-pro') && proUserId) {
+        await save('editorProAccess', proUserId, {
           userId: proUserId,
           plan: 'editor-pro',
           status: 'canceled',
           stripeSubscriptionId: obj.id,
-          canceledAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
+          canceledAt: now,
+          updatedAt: now
         });
       }
       return res.status(200).json({ received: true, subscriptionId: obj.id, status: 'canceled' });
     }
 
+    if (event.type === 'invoice.paid' || event.type === 'invoice.payment_failed') {
+      await save('subscriptions', obj.subscription || obj.id, {
+        stripeSubscriptionId: obj.subscription || null,
+        stripeCustomerId: obj.customer,
+        status: event.type === 'invoice.paid' ? 'active' : 'past_due',
+        lastInvoice: obj.id,
+        amountPaid: obj.amount_paid ? obj.amount_paid / 100 : 0,
+        updatedAt: now
+      });
+      return res.status(200).json({ received: true, invoiceId: obj.id });
+    }
+
     if (event.type === 'payment_intent.succeeded') {
-      await safeDbSave('orders', obj.id, {
+      await save('orders', obj.id, {
         paymentIntentId: obj.id,
         amountTotal: (obj.amount || 0) / 100,
         currency: obj.currency || 'brl',
         paymentStatus: 'paid',
         status: 'paid',
         source: 'stripe_payment_intent',
-        paidAt: new Date().toISOString()
+        paidAt: now
       });
       return res.status(200).json({ received: true, status: 'processed' });
     }

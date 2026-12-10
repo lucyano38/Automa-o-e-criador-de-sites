@@ -73,21 +73,17 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
 
   return (
     <div 
-      className="relative rounded-3xl bg-white/5 border border-amber-500/30 p-4 sm:p-6 lg:p-8 backdrop-blur-md shadow-2xl my-8 overflow-hidden"
+      className="relative bg-card border border-[#E4E0D5] p-4 sm:p-6 lg:p-8 my-8 overflow-hidden"
       onMouseEnter={() => setIsAutoplay(false)}
       onMouseLeave={() => setIsAutoplay(true)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Background Glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
       {/* Header Bar inside Carousel */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10 relative z-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E4E0D5] relative z-10">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 bg-ink animate-pulse"></span>
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-muted flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             Carrossel de Projetos em Destaque
           </span>
@@ -96,31 +92,31 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
         {/* Controls & Slide Counter */}
         <div className="flex items-center gap-3">
           {/* Slide Indicator Text */}
-          <span className="text-xs font-mono text-slate-400 bg-[#0e1010] px-3 py-1 rounded-full border border-white/10">
-            <span className="text-amber-400 font-bold">{currentIndex + 1}</span> / {total}
+          <span className="text-xs font-mono text-muted bg-paper-2 px-3 py-1 border border-[#E4E0D5]">
+            <span className="text-crimson font-bold">{currentIndex + 1}</span> / {total}
           </span>
 
           {/* Autoplay Toggle */}
           <button
             onClick={() => setIsAutoplay(!isAutoplay)}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs flex items-center gap-1 transition-all cursor-pointer"
+            className="p-2 bg-card hover:bg-paper-2 text-ink border border-[#E4E0D5] text-xs flex items-center gap-1 transition-colors cursor-pointer"
             title={isAutoplay ? 'Pausar rotação automática' : 'Ativar rotação automática'}
           >
-            {isAutoplay ? <Pause className="w-3.5 h-3.5 text-amber-400" /> : <Play className="w-3.5 h-3.5 text-slate-400" />}
+            {isAutoplay ? <Pause className="w-3.5 h-3.5 text-ink" /> : <Play className="w-3.5 h-3.5 text-muted" />}
           </button>
 
           {/* Nav Buttons */}
           <div className="flex items-center gap-1">
             <button
               onClick={handlePrev}
-              className="p-2 rounded-xl bg-[#0e1010] hover:bg-amber-500 hover:text-slate-950 text-slate-200 border border-white/10 transition-all cursor-pointer shadow-md"
+              className="h-11 w-11 flex items-center justify-center bg-card hover:bg-paper-2 hover:border-ink text-ink border border-[#E4E0D5] transition-colors cursor-pointer"
               aria-label="Projeto anterior"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              className="p-2 rounded-xl bg-[#0e1010] hover:bg-amber-500 hover:text-slate-950 text-slate-200 border border-white/10 transition-all cursor-pointer shadow-md"
+              className="h-11 w-11 flex items-center justify-center bg-card hover:bg-paper-2 hover:border-ink text-ink border border-[#E4E0D5] transition-colors cursor-pointer"
               aria-label="Próximo projeto"
             >
               <ChevronRight className="w-4 h-4" />
@@ -134,17 +130,16 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
         
         {/* Left Aspect Image Showcase */}
         <div className="lg:col-span-5 relative group">
-          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-950 border border-white/10 shadow-2xl">
+          <div className="relative overflow-hidden aspect-[16/10] bg-paper-2 border border-[#E4E0D5]">
             <img
               src={currentProject.imageUrl}
               alt={currentProject.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               referrerPolicy="no-referrer"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0e1010] via-transparent to-transparent opacity-80"></div>
-            
+
             {/* Category / Platform Badge */}
-            <span className="absolute top-3 left-3 text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#0e1010]/90 text-amber-400 border border-amber-500/40 backdrop-blur-md shadow-lg">
+            <span className="absolute top-0 left-0 text-[10px] font-mono font-bold px-3 py-1 uppercase tracking-[0.16em] bg-ink text-paper">
               {currentProject.platform}
             </span>
 
@@ -154,7 +149,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                 href={currentProject.projectUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute top-3 right-3 text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all flex items-center gap-1 shadow-md"
+                className="absolute top-3 right-3 text-[10px] font-mono font-bold px-2.5 py-1 bg-card border border-[#E4E0D5] text-ink hover:text-crimson hover:border-crimson transition-colors flex items-center gap-1"
               >
                 <Globe className="w-3 h-3" />
                 <span>Ao Vivo</span>
@@ -162,9 +157,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
               </a>
             )}
 
-            <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#0e1010]/90 border border-white/10 backdrop-blur-md">
-              <span className="text-[10px] font-mono text-amber-400 font-semibold block">{currentProject.client}</span>
-              <h4 className="text-sm font-bold text-white truncate">{currentProject.title}</h4>
+            <div className="absolute bottom-0 left-0 right-0 p-3 bg-paper border-t border-[#E4E0D5]">
+              <span className="text-[10px] font-mono text-muted uppercase tracking-[0.16em] block">{currentProject.client}</span>
+              <h4 className="text-sm font-bold text-ink truncate font-display">{currentProject.title}</h4>
             </div>
           </div>
         </div>
@@ -173,24 +168,24 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
         <div className="lg:col-span-7 space-y-4 text-left">
           
           <div>
-            <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider block mb-1">
+            <span className="text-[11px] font-mono text-muted font-bold uppercase tracking-[0.16em] block mb-1">
               {currentProject.client}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight leading-tight font-display">
               {currentProject.title}
             </h3>
           </div>
 
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-ink-2 text-sm leading-relaxed">
             {currentProject.description}
           </p>
 
           {/* Key Metrics Highlight Row */}
-          <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#0e1010] border border-white/10 text-center">
+          <div className="grid grid-cols-3 gap-2 p-3 bg-paper-2 border border-[#E4E0D5] text-center">
             {currentProject.metrics.map((m, idx) => (
               <div key={idx} className="space-y-0.5">
-                <div className="text-base font-extrabold font-mono text-amber-400">{m.value}</div>
-                <div className="text-[10px] text-slate-400 truncate">{m.label}</div>
+                <div className="text-base font-bold font-mono text-ink">{m.value}</div>
+                <div className="text-[10px] text-muted uppercase tracking-[0.1em] truncate">{m.label}</div>
               </div>
             ))}
           </div>
@@ -199,16 +194,16 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             
             {/* Tecnologia Usada */}
-            <div className="p-3 rounded-xl bg-[#0e1010] border border-amber-500/20 space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-amber-400">
-                <Code2 className="w-4 h-4 text-amber-400" />
+            <div className="p-3 bg-card border border-[#E4E0D5] space-y-2">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-muted uppercase tracking-[0.16em]">
+                <Code2 className="w-4 h-4" />
                 <span>Tecnologia Usada:</span>
               </div>
               <div className="flex flex-wrap gap-1">
                 {currentProject.tags.map((tag) => (
                   <span 
                     key={tag}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 text-slate-200 border border-white/10"
+                    className="px-2 py-0.5 text-[10px] font-mono bg-paper-2 text-muted border border-[#E4E0D5]"
                   >
                     {tag}
                   </span>
@@ -217,9 +212,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
             </div>
 
             {/* Link de Demonstração */}
-            <div className="p-3 rounded-xl bg-[#0e1010] border border-emerald-500/20 space-y-2 flex flex-col justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400">
-                <ExternalLink className="w-4 h-4 text-emerald-400" />
+            <div className="p-3 bg-card border border-[#E4E0D5] space-y-2 flex flex-col justify-between">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-muted uppercase tracking-[0.16em]">
+                <ExternalLink className="w-4 h-4" />
                 <span>Link de Demonstração:</span>
               </div>
 
@@ -228,13 +223,13 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   href={currentProject.projectUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold transition-all group"
+                  className="inline-flex items-center justify-between px-3 py-1.5 bg-paper-2 hover:bg-card border border-[#E4E0D5] hover:border-ink text-ink text-xs font-mono font-bold transition-colors group"
                 >
                   <span className="truncate">{currentProject.projectUrl.replace('https://', '')}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                 </a>
               ) : (
-                <div className="text-[11px] font-mono text-slate-400 italic py-1">
+                <div className="text-[11px] font-mono text-muted italic py-1">
                   Demonstração disponível mediante solicitação direta.
                 </div>
               )}
@@ -246,7 +241,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               onClick={() => onSelectProject(currentProject)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shadow-md cursor-pointer"
+              className="btn-ink inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Ver Case Completo</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -254,9 +249,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
 
             <button
               onClick={() => onOpenWhatsAppWithMessage(`Olá Luciano! Vi o projeto "${currentProject.title}" no seu carrossel e gostaria de um orçamento similar.`)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-md cursor-pointer"
+              className="btn-hairline inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <MessageSquare className="w-3.5 h-3.5 fill-slate-950" />
+              <MessageSquare className="w-3.5 h-3.5" />
               <span>Solicitar Projeto Similar</span>
             </button>
           </div>
@@ -266,15 +261,15 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
       </div>
 
       {/* Pagination Dots Nav */}
-      <div className="flex items-center justify-center gap-2 mt-6 pt-4 border-t border-white/10">
+      <div className="flex items-center justify-center gap-2 mt-6 pt-4 border-t border-[#E4E0D5]">
         {featuredProjects.map((proj, idx) => (
           <button
             key={proj.id}
             onClick={() => setCurrentIndex(idx)}
-            className={`h-2.5 rounded-full transition-all cursor-pointer ${
+            className={`h-2.5 transition-colors cursor-pointer ${
               idx === currentIndex
-                ? 'w-8 bg-amber-400 shadow-md shadow-amber-500/30'
-                : 'w-2.5 bg-white/20 hover:bg-white/40'
+                ? 'w-8 bg-crimson'
+                : 'w-2.5 bg-rule hover:bg-muted'
             }`}
             aria-label={`Ir para o slide ${idx + 1}: ${proj.title}`}
           />

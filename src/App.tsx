@@ -205,7 +205,7 @@ export default function App() {
 
   // View: Public Visitor Landing Page (focoemdados.com.br)
   return (
-    <div className="min-h-screen bg-[#0d0f10] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-300">
+    <div className="site-paper min-h-screen bg-paper text-ink font-sans selection:bg-crimson/15 selection:text-ink">
       
       {/* Header Navbar */}
       <Header 
@@ -366,11 +366,12 @@ export default function App() {
 
       {/* Stripe Cancelled Toast Notification */}
       {checkoutCancelledNotice && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-white/20 text-slate-200 text-xs font-mono shadow-2xl flex items-center gap-3 animate-fade-in">
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 border px-5 py-3 text-[11px] animate-fade-in" style={{ backgroundColor: '#060605', color: '#FBF9F4', borderColor: '#060605', borderRadius: 0, fontFamily: '"Geist Mono", monospace', letterSpacing: '0.04em' }}>
           <span>O checkout Stripe foi cancelado. Seus dados estão seguros e você pode retomar a qualquer momento.</span>
           <button 
             onClick={() => setCheckoutCancelledNotice(false)} 
-            className="text-cyan-400 font-bold hover:underline cursor-pointer"
+            className="font-bold cursor-pointer"
+            style={{ color: '#FBF9F4', textDecoration: 'underline' }}
           >
             OK
           </button>

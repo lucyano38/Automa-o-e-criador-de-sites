@@ -9,7 +9,7 @@ const SUGGESTIONS = [
   'Quero um orçamento',
   'Preciso de uma automação',
   'Como funciona o painel?',
-  'Quero editar vídeos com IA'
+  'Quero um motor de BI para minhas planilhas'
 ];
 
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWhatsAppWithMessage }) => {

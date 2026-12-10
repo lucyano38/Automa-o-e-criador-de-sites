@@ -40,6 +40,8 @@ interface ProspectingScreenProps {
   onNavigateToCrm?: () => void;
 }
 
+const SHOW_CRM_LINKS = false; // CRM fora do escopo do novo site; a rota /crm continua no codigo.
+
 export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
   onOpenWhatsAppWithMessage,
   onNavigateToCrm
@@ -112,7 +114,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
     'Website de Alta Conversão',
     'Postagens & Gestão Instagram e Facebook',
     'Automação de Atendimento WhatsApp / Chatbot 24h',
-    'Edição Profissional de Vídeos & Reels',
+    'Motor de BI por Planilha',
     'Ecossistema Completo (Site + Redes + Bot)'
   ];
 
@@ -315,6 +317,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
               <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
               <span>Exportar CSV</span>
             </button>
+            {SHOW_CRM_LINKS && (
             <button
               onClick={onNavigateToCrm}
               className="px-4 py-3 rounded-xl font-bold text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 flex items-center gap-2 transition-all cursor-pointer"
@@ -322,6 +325,7 @@ export const ProspectingScreen: React.FC<ProspectingScreenProps> = ({
               <Layers className="w-4 h-4 text-amber-400" />
               <span>Abrir no CRM</span>
             </button>
+            )}
           </div>
         </div>
       </div>

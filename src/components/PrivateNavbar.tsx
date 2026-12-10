@@ -28,7 +28,7 @@ export const PrivateNavbar: React.FC<PrivateNavbarProps> = ({ currentPath, onNav
     {
       id: '/dashboard',
       label: 'Dashboard',
-      subtitle: 'Pipeline & Fontes',
+      subtitle: 'Leads & Fontes',
       icon: BarChart2,
       badge: 'BI'
     },

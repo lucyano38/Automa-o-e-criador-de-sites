@@ -102,8 +102,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'LANDING PAGE DE ALTA CONVERSÃO',
       badge: 'Carregamento Instantâneo & Foco em Vendas',
       icon: Rocket,
-      accentColor: 'border-cyan-400 hover:border-cyan-300 shadow-cyan-500/10',
-      badgeBg: 'bg-cyan-500 text-slate-950 font-extrabold',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Página de vendas estruturada com copywriting persuasivo, carregamento ultrarrápido (< 1s) e botões diretos de conversão para o seu WhatsApp.',
       deliverables: [
         'Layout 100% Responsivo e exclusivo para celular e computador',
@@ -125,8 +125,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'WEBSITE INSTITUCIONAL COMPLETO',
       badge: 'Autoridade & Presença Comercial',
       icon: Globe,
-      accentColor: 'border-cyan-500/30 hover:border-cyan-400',
-      badgeBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Estrutura multi-páginas para empresas, clínicas e prestadores que precisam apresentar seus serviços, história, depoimentos e localização com credibilidade.',
       deliverables: [
         'Páginas completas (Início, Quem Somos, Serviços, Portfólio, Localização, Contato)',
@@ -147,8 +147,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'POSTAGENS & GESTÃO INSTAGRAM E FACEBOOK',
       badge: 'Criação Visual & Agendamento Automatizado',
       icon: Instagram,
-      accentColor: 'border-pink-500/30 hover:border-pink-400',
-      badgeBg: 'bg-pink-500/10 text-pink-300 border-pink-500/30',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Criação de artes profissionais para Feed (1:1 / 4:5), Carrosséis educativos de alto valor e Stories, legendas magnéticas e postagens agendadas automaticamente.',
       deliverables: [
         'Criação de artes de alto padrão para Feed, Carrosséis explicativos e Stories',
@@ -170,8 +170,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'AUTOMAÇÃO DE ATENDIMENTO 24H (WHATSAPP & TELEGRAM)',
       badge: 'Atendimento Instantâneo sem Mensalidades Abusivas',
       icon: Bot,
-      accentColor: 'border-emerald-500/30 hover:border-emerald-400',
-      badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Atendimento automático no seu WhatsApp para responder dúvidas frequentes, enviar catálogo ou tabela de preços, qualificar clientes e agendar horários no piloto automático.',
       deliverables: [
         'Menu interativo e respostas automáticas em menos de 5 segundos no WhatsApp',
@@ -193,8 +193,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'EDIÇÃO PROFISSIONAL DE VÍDEO & REELS',
       badge: 'Plano Mensal · Até 5 Vídeos/mês',
       icon: Video,
-      accentColor: 'border-amber-500/30 hover:border-amber-400',
-      badgeBg: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Plano mensal para edição de até 5 vídeos por mês. Transforme gravações brutas em vídeos magnéticos com cortes precisos de silêncios, legendas dinâmicas palavra por palavra no estilo Hormozi e zooms de retenção máxima.',
       deliverables: [
         'Plano mensal incluindo a edição de até 5 vídeos por mês (Reels, Shorts ou TikTok)',
@@ -217,8 +217,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       title: 'ANÁLISE DE DADOS & DASHBOARDS VISUAIS',
       badge: 'Especialidade focoemdados.com.br',
       icon: BarChart3,
-      accentColor: 'border-purple-500/30 hover:border-purple-400',
-      badgeBg: 'bg-purple-500/10 text-purple-300 border-purple-500/30',
+      accentColor: 'border-[#E4E0D5]',
+      badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
       description: 'Construção de painéis visuais interativos em tempo real para acompanhar indicadores de desempenho, leads, faturamento e tomadas de decisão sem trabalho manual.',
       deliverables: [
         'Dashboards visuais interativos para acompanhamento de vendas e leads',
@@ -489,7 +489,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.0, ease: 'easeOut' }}
       id="servicos-precos" 
-      className="py-16 md:py-24 bg-[#0d0f10] relative border-t border-white/10"
+      className="py-16 md:py-24 bg-paper relative border-t border-[#E4E0D5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -500,14 +500,14 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="text-center max-w-3xl mx-auto space-y-3 mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-paper-2 border border-[#E4E0D5] text-muted text-[10px] font-mono uppercase tracking-[0.16em]">
+            <Sparkles className="w-3.5 h-3.5 text-muted" />
             <span>VALORES PROMOCIONAIS DE ENTRADA · INTEGRAÇÃO STRIPE</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase font-sans">
-            SERVIÇOS, PACOTES & <span className="bg-gradient-to-r from-cyan-400 via-emerald-300 to-amber-300 bg-clip-text text-transparent">PREÇOS DIRETOS</span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-ink tracking-tight uppercase font-display">
+            SERVIÇOS, PACOTES & <span className="text-crimson">PREÇOS DIRETOS</span>
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="text-ink-2 text-sm sm:text-base leading-relaxed">
             Como estou iniciando o posicionamento da agência, todos os valores foram definidos <strong>abaixo da média de mercado</strong> para entregar resultados rápidos e construir parcerias duradouras. Pagamento seguro via <strong>Stripe</strong> com Cartão em até 12x ou PIX.
           </p>
         </motion.div>
@@ -517,10 +517,10 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer font-mono ${
+              className={`px-4 py-2 text-[11px] font-bold transition-colors cursor-pointer font-mono uppercase tracking-[0.14em] border ${
                 selectedCategory === cat.id
-                  ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20 scale-105'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  ? 'bg-ink text-paper border-ink'
+                  : 'bg-card text-muted border-[#E4E0D5] hover:bg-paper-2 hover:text-ink'
               }`}
             >
               {cat.label}
@@ -531,7 +531,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {isLoading ? (
             Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="relative rounded-3xl p-7 sm:p-8 bg-[#15181a] border border-slate-800 h-[500px]">
+              <div key={i} className="relative p-7 sm:p-8 bg-card border border-[#E4E0D5] h-[500px]">
                 <Skeleton className="h-10 w-3/4 mb-4" />
                 <Skeleton className="h-4 w-full mb-6" />
                 <Skeleton className="h-40 w-full mb-6" />
@@ -548,11 +548,11 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
-                  className={`relative rounded-3xl p-7 sm:p-8 bg-[#15181a] border ${item.accentColor} transition-all duration-300 shadow-2xl flex flex-col justify-between group`}
+                  className={`relative p-7 sm:p-8 bg-card border ${item.accentColor} transition-colors duration-300 flex flex-col justify-between group`}
                 >
                   {item.popular && (
-                    <div className="absolute -top-3 right-6 px-3.5 py-1 rounded-full bg-cyan-400 text-slate-950 font-mono font-extrabold text-[10px] uppercase tracking-wider shadow-md flex items-center gap-1">
-                      <Zap className="w-3 h-3 fill-slate-950" />
+                    <div className="absolute -top-3 right-6 px-3.5 py-1 bg-ink text-paper font-mono font-bold text-[10px] uppercase tracking-[0.16em] flex items-center gap-1">
+                      <Zap className="w-3 h-3" />
                       <span>Destaque / Mais Solicitado</span>
                     </div>
                   )}
@@ -560,31 +560,29 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-5">
                       <div className="space-y-1.5 flex-1">
-                        <span className={`inline-block px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider border ${item.badgeBg}`}>
+                        <span className={`inline-block px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] border ${item.badgeBg}`}>
                           {item.badge}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight pt-1 uppercase font-sans">
+                        <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight pt-1 uppercase font-display">
                           {item.title}
                         </h3>
                       </div>
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-white/10 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-110 transition-transform">
-                        <IconComponent className="w-7 h-7 text-cyan-400" />
+                      <div className="w-14 h-14 bg-paper-2 border border-[#E4E0D5] flex items-center justify-center shrink-0">
+                        <IconComponent className="w-7 h-7 text-ink" />
                       </div>
                     </div>
 
-                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+                    <p className="text-muted text-xs sm:text-sm leading-relaxed mb-6">
                       {item.description}
                     </p>
 
-                    <div className="space-y-3 py-4 border-t border-white/10 mb-4">
-                      <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest block">
+                    <div className="space-y-3 py-4 border-t border-[#E4E0D5] mb-4">
+                      <span className="text-[10px] font-mono font-bold text-muted uppercase tracking-[0.16em] block">
                         O Que Está Incluso:
                       </span>
                       {item.deliverables.map((del, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-200">
-                          <div className="w-4 h-4 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center mt-0.5 shrink-0">
-                            <Check className="w-2.5 h-2.5 text-cyan-400" />
-                          </div>
+                        <div key={idx} className="flex items-start gap-2.5 text-xs text-ink-2">
+                          <Check className="w-3.5 h-3.5 text-crimson mt-0.5 shrink-0" />
                           <span className="leading-snug">{del}</span>
                         </div>
                       ))}
@@ -592,30 +590,30 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
                     <div className="pt-2 pb-4 flex flex-wrap gap-1.5">
                       {item.technologies.map((tech, tIdx) => (
-                        <span key={tIdx} className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-slate-400">
+                        <span key={tIdx} className="px-2 py-0.5 bg-paper-2 border border-[#E4E0D5] text-[10px] font-mono text-muted">
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 space-y-4">
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-[#0f1112] border border-white/10">
+                  <div className="pt-4 border-t border-[#E4E0D5] space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-paper-2 border border-[#E4E0D5]">
                       <div className="space-y-0.5">
-                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Média de mercado</div>
-                        <div className="text-xs font-mono font-bold text-slate-500 line-through">{item.marketPrice}</div>
+                        <div className="text-[10px] font-mono text-muted uppercase tracking-[0.16em]">Média de mercado</div>
+                        <div className="text-xs font-mono font-bold text-muted line-through">{item.marketPrice}</div>
                       </div>
                       <div className="text-right space-y-0.5">
-                        <div className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider">Nosso valor</div>
-                        <div className="text-lg font-mono font-extrabold text-cyan-300">{item.promotionalPrice}</div>
-                        <div className="text-[10px] font-mono text-slate-400">{item.installmentText}</div>
+                        <div className="text-[10px] font-mono text-muted font-bold uppercase tracking-[0.16em]">Nosso valor</div>
+                        <div className="text-[26px] leading-none font-display font-bold text-ink tracking-tight">{item.promotionalPrice}</div>
+                        <div className="text-[10px] font-mono text-muted">{item.installmentText}</div>
                       </div>
                     </div>
 
                     <div className="space-y-2">
                       <button
                         onClick={() => openCheckoutModal(item)}
-                        className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition-all shadow-md cursor-pointer uppercase tracking-wider"
+                        className="btn-ink w-full flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <CreditCard className="w-3.5 h-3.5" />
                         <span>Contratar (Pagamento Seguro)</span>
@@ -623,9 +621,9 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
                       <button
                         onClick={() => onOpenWhatsAppWithMessage(`Olá! Gostaria de saber mais sobre "${item.title}".`)}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-all cursor-pointer font-mono"
+                        className="btn-hairline w-full flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
+                        <MessageSquare className="w-3.5 h-3.5" />
                         <span>Dúvidas? Falar no WhatsApp</span>
                       </button>
                     </div>
@@ -641,18 +639,18 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-          className="mt-12 rounded-3xl p-7 sm:p-9 bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-purple-600/15 border border-cyan-500/40 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl"
+          className="mt-12 p-7 sm:p-9 bg-paper-2 border border-[#E4E0D5] flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider">
-              <Zap className="w-3.5 h-3.5 text-cyan-400 fill-cyan-400" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-card border border-[#E4E0D5] text-muted text-[10px] font-mono font-bold uppercase tracking-[0.16em]">
+              <Zap className="w-3.5 h-3.5 text-ink" />
               <span>COMBO ECOSSISTEMA COMPLETO · SUPER DESCONTO</span>
             </div>
-            <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight uppercase font-sans">
+            <h3 className="text-xl sm:text-3xl font-bold text-ink tracking-tight uppercase font-display">
               LANDING PAGE + BOT WHATSAPP 24H + GESTÃO DE REDES
             </h3>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
-              De R$ 3.800 por apenas <strong>R$ 1.190,00</strong>. Tenha uma página veloz trazendo visitantes, um bot atendendo e qualificando contatos 24 horas por dia e postagens no Instagram e Facebook.
+            <p className="text-ink-2 text-xs sm:text-sm max-w-xl leading-relaxed">
+              De R$ 3.800 por apenas <strong className="text-crimson">R$ 1.190,00</strong>. Tenha uma página veloz trazendo visitantes, um bot atendendo e qualificando contatos 24 horas por dia e postagens no Instagram e Facebook.
             </p>
           </div>
 
@@ -664,8 +662,8 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                 title: 'COMBO ECOSSISTEMA COMPLETO (SITE + BOT + REDES)',
                 badge: 'Super Combo de Expansão',
                 icon: Zap,
-                accentColor: 'border-emerald-500',
-                badgeBg: 'bg-emerald-500/20 text-emerald-300',
+                accentColor: 'border-[#E4E0D5]',
+                badgeBg: 'bg-[#F3F0E8] text-[#5E615A] border-[#E4E0D5]',
                 description: 'Pacote completo de presença, automação e redes sociais.',
                 deliverables: ['Landing Page', 'Bot WhatsApp 24h', 'Gestão Instagram e Facebook'],
                 technologies: ['React', 'WhatsApp API', 'Meta API', 'Stripe'],
@@ -675,18 +673,18 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                 priceInCents: 119000,
                 popular: true
               })}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-black text-xs bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition-all shadow-xl shadow-cyan-500/20 cursor-pointer uppercase tracking-wider"
+              className="btn-crimson inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <CreditCard className="w-4 h-4 fill-slate-950" />
+              <CreditCard className="w-4 h-4" />
               <span>Contratar Combo (Stripe)</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
               onClick={() => onOpenWhatsAppWithMessage('Olá Luciano! Gostaria de fechar o Combo Ecossistema Completo (Site + Bot + Redes) pelo valor especial de R$ 1.190.')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full font-bold text-xs bg-white/10 hover:bg-white/15 text-white border border-white/20 transition-all cursor-pointer font-mono"
+              className="btn-hairline inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <MessageSquare className="w-4 h-4 text-emerald-400" />
+              <MessageSquare className="w-4 h-4" />
               <span>Chamar no WhatsApp</span>
             </button>
           </div>
@@ -694,27 +692,27 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
       </div>
 
       {selectedCheckoutItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-          <div className="relative w-full max-w-xl my-8 rounded-3xl bg-[#121518] border border-cyan-500/40 p-5 sm:p-7 space-y-5 shadow-2xl text-slate-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[rgba(6,6,5,0.55)] animate-fade-in overflow-y-auto">
+          <div className="relative w-full max-w-xl my-8 bg-card border border-[#E4E0D5] p-5 sm:p-7 space-y-5 text-ink">
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E4E0D5]">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 font-bold shrink-0">
+                <div className="w-10 h-10 bg-paper-2 border border-[#E4E0D5] flex items-center justify-center text-ink font-bold shrink-0">
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white uppercase font-sans">
+                  <h3 className="text-base sm:text-lg font-bold text-ink uppercase font-display tracking-tight">
                     Checkout Seguro · Stripe
                   </h3>
-                  <p className="text-[10px] text-cyan-400 font-mono">
+                  <p className="text-[10px] text-muted font-mono uppercase tracking-[0.16em]">
                     Barreira Financeira Criptografada SSL 256 bits · Foco em Dados
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedCheckoutItem(null)}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer transition-colors"
+                className="p-2 bg-card border border-[#E4E0D5] text-muted hover:text-ink hover:border-ink cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -722,36 +720,36 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
             {/* View 1: Confirmed Order Receipt */}
             {confirmedOrder ? (
-              <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-4 animate-fade-in">
-                <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+              <div className="p-6 bg-paper-2 border border-[#E4E0D5] text-center space-y-4 animate-fade-in">
+                <div className="w-14 h-14 bg-card border border-[#E4E0D5] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8 text-[#15803D]" />
                 </div>
-                <h4 className="text-xl font-bold text-white uppercase font-sans">
+                <h4 className="text-xl font-bold text-ink uppercase font-display tracking-tight">
                   Pagamento Confirmado via Stripe!
                 </h4>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-ink-2 leading-relaxed">
                   Obrigado por contratar <strong>{confirmedOrder.serviceTitle}</strong>! Sua compra foi autenticada e automatizada com sucesso no sistema.
                 </p>
 
-                <div className="p-4 rounded-xl bg-[#090b0d] border border-white/10 text-left font-mono text-xs space-y-2">
-                  <div className="flex justify-between border-b border-white/10 pb-1.5">
-                    <span className="text-slate-400">Protocolo:</span>
-                    <span className="font-bold text-cyan-400">{confirmedOrder.orderId}</span>
+                <div className="p-4 bg-card border border-[#E4E0D5] text-left font-mono text-xs space-y-2">
+                  <div className="flex justify-between border-b border-[#E4E0D5] pb-1.5">
+                    <span className="text-muted">Protocolo:</span>
+                    <span className="font-bold text-ink">{confirmedOrder.orderId}</span>
                   </div>
-                  <div className="flex justify-between border-b border-white/10 pb-1.5">
-                    <span className="text-slate-400">Titular:</span>
-                    <span className="font-bold text-white">{confirmedOrder.customerName}</span>
+                  <div className="flex justify-between border-b border-[#E4E0D5] pb-1.5">
+                    <span className="text-muted">Titular:</span>
+                    <span className="font-bold text-ink">{confirmedOrder.customerName}</span>
                   </div>
-                  <div className="flex justify-between border-b border-white/10 pb-1.5">
-                    <span className="text-slate-400">Valor Total:</span>
-                    <span className="font-bold text-emerald-400">
+                  <div className="flex justify-between border-b border-[#E4E0D5] pb-1.5">
+                    <span className="text-muted">Valor Total:</span>
+                    <span className="font-bold text-ink">
                       R$ {confirmedOrder.amount?.toFixed(2)} {confirmedOrder.installments > 1 ? `(${confirmedOrder.installments}x de R$ ${confirmedOrder.installmentValue?.toFixed(2)})` : '(À vista)'}
                     </span>
                   </div>
                   {confirmedOrder.cardLast4 && (
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Cartão:</span>
-                      <span className="text-slate-300">Final •••• {confirmedOrder.cardLast4}</span>
+                      <span className="text-muted">Cartão:</span>
+                      <span className="text-ink-2">Final •••• {confirmedOrder.cardLast4}</span>
                     </div>
                   )}
                 </div>
@@ -763,15 +761,15 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                       const msg = `Olá Luciano! Acabei de concluir a contratação de "${confirmedOrder.serviceTitle}" via Stripe!\n\n📋 *Protocolo:* ${confirmedOrder.orderId}\n💰 *Valor:* R$ ${confirmedOrder.amount?.toFixed(2)}\n👤 *Titular:* ${confirmedOrder.customerName}\n\nPodemos iniciar o projeto imediatamente?`;
                       onOpenWhatsAppWithMessage(msg);
                     }}
-                    className="w-full py-3.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/25 transition-transform hover:scale-101"
+                    className="btn-ink w-full inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <MessageSquare className="w-4 h-4 fill-slate-950" />
+                    <MessageSquare className="w-4 h-4" />
                     <span>Abrir Conversa de Início no WhatsApp</span>
                   </button>
 
                   <button
                     onClick={() => setSelectedCheckoutItem(null)}
-                    className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-mono text-xs cursor-pointer"
+                    className="btn-hairline w-full cursor-pointer"
                   >
                     Fechar Recibo
                   </button>
@@ -782,28 +780,28 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
               <div className="space-y-4">
                 
                 {/* Service Summary Card */}
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-[#090b0d] border border-white/10 flex items-center justify-between">
+                <div className="p-3.5 sm:p-4 bg-paper-2 border border-[#E4E0D5] flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Serviço Selecionado:</span>
-                    <h4 className="text-xs sm:text-sm font-bold text-white font-sans uppercase">{selectedCheckoutItem.title}</h4>
-                    <span className="text-[10px] text-cyan-400 font-mono">{selectedCheckoutItem.installmentText}</span>
+                    <span className="text-[10px] font-mono text-muted uppercase tracking-[0.16em] block">Serviço Selecionado:</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-ink font-display uppercase tracking-tight">{selectedCheckoutItem.title}</h4>
+                    <span className="text-[10px] text-muted font-mono">{selectedCheckoutItem.installmentText}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs text-slate-400 line-through block font-mono">{selectedCheckoutItem.marketPrice}</span>
-                    <span className="text-base sm:text-xl font-extrabold text-cyan-300 font-mono">{selectedCheckoutItem.promotionalPrice}</span>
+                    <span className="text-xs text-muted line-through block font-mono">{selectedCheckoutItem.marketPrice}</span>
+                    <span className="text-base sm:text-xl font-bold text-ink font-display">{selectedCheckoutItem.promotionalPrice}</span>
                   </div>
                 </div>
 
                 {/* Section: Customer Details (Mandatory for invoice & contract) */}
-                <div className="space-y-3 p-4 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-wider block">
+                <div className="space-y-3 p-4 bg-card border border-[#E4E0D5]">
+                  <span className="text-[10px] font-mono uppercase text-muted font-bold tracking-[0.16em] block">
                     1. Dados Cadastrais do Comprador (Nota Fiscal e Contrato)
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
                     <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300 flex items-center gap-1">
-                        <User className="w-3 h-3 text-cyan-400" />
+                      <label className="text-[11px] text-ink-2 flex items-center gap-1">
+                        <User className="w-3 h-3 text-muted" />
                         <span>Nome Completo / Razão Social:</span>
                       </label>
                       <input
@@ -811,13 +809,13 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Ex: Carlos Silva ou Empresa Ltda"
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"
+                        className="w-full px-3 py-2 bg-paper border border-rule text-ink text-xs font-mono focus:outline-none focus:border-crimson"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300 flex items-center gap-1">
-                        <Mail className="w-3 h-3 text-cyan-400" />
+                      <label className="text-[11px] text-ink-2 flex items-center gap-1">
+                        <Mail className="w-3 h-3 text-muted" />
                         <span>E-mail para Recibo & NF:</span>
                       </label>
                       <input
@@ -825,13 +823,13 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="seuemail@empresa.com.br"
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"
+                        className="w-full px-3 py-2 bg-paper border border-rule text-ink text-xs font-mono focus:outline-none focus:border-crimson"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300 flex items-center gap-1">
-                        <Phone className="w-3 h-3 text-cyan-400" />
+                      <label className="text-[11px] text-ink-2 flex items-center gap-1">
+                        <Phone className="w-3 h-3 text-muted" />
                         <span>WhatsApp / Telefone com DDD:</span>
                       </label>
                       <input
@@ -839,13 +837,13 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(formatPhone(e.target.value))}
                         placeholder="(11) 99441-1307"
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"
+                        className="w-full px-3 py-2 bg-paper border border-rule text-ink text-xs font-mono focus:outline-none focus:border-crimson"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] text-slate-300 flex items-center gap-1">
-                        <FileText className="w-3 h-3 text-cyan-400" />
+                      <label className="text-[11px] text-ink-2 flex items-center gap-1">
+                        <FileText className="w-3 h-3 text-muted" />
                         <span>CPF ou CNPJ:</span>
                       </label>
                       <input
@@ -853,7 +851,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                         value={customerCpfCnpj}
                         onChange={(e) => setCustomerCpfCnpj(formatCpfCnpj(e.target.value))}
                         placeholder="000.000.000-00 ou CNPJ"
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"
+                        className="w-full px-3 py-2 bg-paper border border-rule text-ink text-xs font-mono focus:outline-none focus:border-crimson"
                       />
                     </div>
                   </div>
@@ -862,10 +860,10 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                 {/* Section: Payment Method Selector Tabs */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold tracking-wider">
+                    <span className="text-[10px] font-mono uppercase text-muted font-bold tracking-[0.16em]">
                       2. Escolha a Modalidade de Pagamento Stripe
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-muted uppercase tracking-[0.16em]">
                       SSL Criptografado
                     </span>
                   </div>
@@ -874,17 +872,17 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                     <button
                       type="button"
                       onClick={() => { setPaymentTab('hosted'); setErrorMessage(null); }}
-                      className={`p-3 rounded-2xl border text-xs font-mono font-bold transition-all text-left flex flex-col gap-1 cursor-pointer ${
+                      className={`p-3 border text-xs font-mono font-bold transition-colors text-left flex flex-col gap-1 cursor-pointer ${
                         paymentTab === 'hosted'
-                          ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/10'
-                          : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'
+                          ? 'bg-card border-ink text-ink'
+                          : 'bg-paper border-[#E4E0D5] text-muted hover:bg-paper-2 hover:text-ink'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-cyan-400">
+                      <div className="flex items-center gap-1.5 text-ink">
                         <Lock className="w-3.5 h-3.5" />
                         <span>Stripe Checkout</span>
                       </div>
-                      <span className="text-[10px] text-slate-300 font-normal">
+                      <span className="text-[10px] text-muted font-normal">
                         Redirecionamento para Cartão em até 12x, PIX e Boleto
                       </span>
                     </button>
@@ -892,17 +890,17 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                     <button
                       type="button"
                       onClick={() => { setPaymentTab('card'); setErrorMessage(null); }}
-                      className={`p-3 rounded-2xl border text-xs font-mono font-bold transition-all text-left flex flex-col gap-1 cursor-pointer ${
+                      className={`p-3 border text-xs font-mono font-bold transition-colors text-left flex flex-col gap-1 cursor-pointer ${
                         paymentTab === 'card'
-                          ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/10'
-                          : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'
+                          ? 'bg-card border-ink text-ink'
+                          : 'bg-paper border-[#E4E0D5] text-muted hover:bg-paper-2 hover:text-ink'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-purple-400">
+                      <div className="flex items-center gap-1.5 text-ink">
                         <CreditCard className="w-3.5 h-3.5" />
                         <span>Cartão Direto</span>
                       </div>
-                      <span className="text-[10px] text-slate-300 font-normal">
+                      <span className="text-[10px] text-muted font-normal">
                         Preenchimento no site via Gateway Seguro
                       </span>
                     </button>
@@ -910,21 +908,21 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
                   {/* Tab 1: Stripe Hosted Checkout */}
                   {paymentTab === 'hosted' && (
-                    <div className="p-4 rounded-2xl bg-[#090b0d] border border-white/10 space-y-3 animate-fade-in">
+                    <div className="p-4 bg-paper border border-[#E4E0D5] space-y-3 animate-fade-in">
                       <div className="flex items-center justify-between text-xs font-mono">
-                        <span className="text-slate-300 font-bold">Checkout Hospedado Stripe:</span>
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">
+                        <span className="text-ink font-bold">Checkout Hospedado Stripe:</span>
+                        <span className="px-2 py-0.5 bg-paper-2 border border-[#E4E0D5] text-muted text-[10px] uppercase tracking-[0.12em]">
                           Cartão · PIX · Boleto
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-400 leading-relaxed font-mono">
+                      <p className="text-[11px] text-muted leading-relaxed font-mono">
                         Ao clicar em prosseguir, você será direcionado para o ambiente oficial de pagamento do <strong>Stripe</strong>. A liberação do seu serviço é automatizada no sistema via Webhooks logo após a confirmação.
                       </p>
 
                       {stripeConfig && !stripeConfig.isConfigured && (
-                        <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-mono flex items-start gap-2">
-                          <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
+                        <div className="p-2.5 pl-4 bg-paper-2 border border-[#E4E0D5] border-l-2 border-l-crimson text-[11px] text-ink font-mono flex items-start gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0 text-crimson mt-0.5" />
                           <span>
                             Chave <code>STRIPE_SECRET_KEY</code> pendente nas variáveis de ambiente. Você pode usar a aba <strong>"Cartão Direto"</strong> para testar a validação do gateway e automação no sistema.
                           </span>
@@ -934,10 +932,10 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                       <button
                         onClick={handleInitiateStripeHostedCheckout}
                         disabled={isProcessingStripe}
-                        className={`w-full py-3.5 rounded-full font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                        className={`w-full py-3.5 font-mono font-bold text-[11px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors ${
                           isProcessingStripe
-                            ? 'bg-cyan-500/50 text-slate-950 cursor-wait'
-                            : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-500/25 hover:scale-101'
+                            ? 'bg-rule text-ink cursor-wait'
+                            : 'bg-ink text-paper hover:bg-crimson cursor-pointer'
                         }`}
                       >
                         {isProcessingStripe ? (
@@ -947,7 +945,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                           </>
                         ) : (
                           <>
-                            <Lock className="w-4 h-4 fill-slate-950" />
+                            <Lock className="w-4 h-4" />
                             <span>Ir para o Stripe Checkout Oficial</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
@@ -958,20 +956,20 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
                   {/* Tab 2: Direct Card Gateway */}
                   {paymentTab === 'card' && (
-                    <div className="p-4 rounded-2xl bg-[#090b0d] border border-white/10 space-y-3 animate-fade-in font-mono text-xs">
+                    <div className="p-4 bg-paper border border-[#E4E0D5] space-y-3 animate-fade-in font-mono text-xs">
                       
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-slate-300 font-bold uppercase">
+                        <span className="text-[11px] text-ink font-bold uppercase tracking-[0.16em]">
                           Dados do Cartão de Crédito
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 bg-paper-2 border border-[#E4E0D5] text-muted text-[10px] font-bold uppercase tracking-[0.12em]">
                           {getCardBrand(cardNumber)}
                         </span>
                       </div>
 
                       {/* Card Number Input */}
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-400">Número do Cartão:</label>
+                        <label className="text-[11px] text-muted">Número do Cartão:</label>
                         <div className="relative">
                           <input
                             type="text"
@@ -979,56 +977,56 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                             value={cardNumber}
                             onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
                             placeholder="0000 0000 0000 0000"
-                            className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white font-mono text-xs tracking-wider focus:outline-none focus:border-cyan-400 pl-9"
+                            className="w-full px-3 py-2.5 bg-card border border-rule text-ink font-mono text-xs tracking-wider focus:outline-none focus:border-crimson pl-9"
                           />
-                          <CreditCard className="w-4 h-4 text-cyan-400 absolute left-3 top-3 pointer-events-none" />
+                          <CreditCard className="w-4 h-4 text-muted absolute left-3 top-3 pointer-events-none" />
                         </div>
                       </div>
 
                       {/* Cardholder Name */}
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-400">Nome impresso no Cartão:</label>
+                        <label className="text-[11px] text-muted">Nome impresso no Cartão:</label>
                         <input
                           type="text"
                           value={cardHolder}
                           onChange={(e) => setCardHolder(e.target.value.toUpperCase())}
                           placeholder="EX: CARLOS E MENDES"
-                          className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-cyan-400"
+                          className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-crimson"
                         />
                       </div>
 
                       {/* Expiry, CVC & Installments Grid */}
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">Validade (MM/AA):</label>
+                          <label className="text-[11px] text-muted">Validade (MM/AA):</label>
                           <input
                             type="text"
                             maxLength={5}
                             value={cardExpiry}
                             onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
                             placeholder="12/28"
-                            className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-cyan-400 text-center"
+                            className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-crimson text-center"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">CVC / CVV:</label>
+                          <label className="text-[11px] text-muted">CVC / CVV:</label>
                           <input
                             type="password"
                             maxLength={4}
                             value={cardCvc}
                             onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
                             placeholder="123"
-                            className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-cyan-400 text-center tracking-widest"
+                            className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-crimson text-center tracking-widest"
                           />
                         </div>
 
                         <div className="space-y-1 col-span-2 sm:col-span-1">
-                          <label className="text-[11px] text-slate-400">Parcelas:</label>
+                          <label className="text-[11px] text-muted">Parcelas:</label>
                           <select
                             value={installments}
                             onChange={(e) => setInstallments(Number(e.target.value))}
-                            className="w-full px-2 py-2 rounded-xl bg-slate-900 border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-cyan-400 cursor-pointer"
+                            className="w-full px-2 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-crimson cursor-pointer"
                           >
                             <option value={1}>1x à vista (R$ {((selectedCheckoutItem.priceInCents) / 100).toFixed(2)})</option>
                             <option value={2}>2x de R$ {((selectedCheckoutItem.priceInCents) / 200).toFixed(2)}</option>
@@ -1041,18 +1039,18 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                       </div>
 
                       {/* Test credentials helper */}
-                      <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-400 flex items-center justify-between">
+                      <div className="p-2 bg-paper-2 border border-[#E4E0D5] text-[10px] text-muted flex items-center justify-between">
                         <span>Cartão de Validação / Testes Stripe:</span>
-                        <code className="text-cyan-400 font-bold">4242 4242 4242 4242</code>
+                        <code className="text-ink font-bold">4242 4242 4242 4242</code>
                       </div>
 
                       <button
                         onClick={handleProcessDirectCardPayment}
                         disabled={isProcessingStripe}
-                        className={`w-full py-3.5 rounded-full font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                        className={`w-full py-3.5 font-mono font-bold text-[11px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors ${
                           isProcessingStripe
-                            ? 'bg-cyan-500/50 text-slate-950 cursor-wait'
-                            : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-500/25 hover:scale-101'
+                            ? 'bg-rule text-ink cursor-wait'
+                            : 'bg-ink text-paper hover:bg-crimson cursor-pointer'
                         }`}
                       >
                         {isProcessingStripe ? (
@@ -1062,7 +1060,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                           </>
                         ) : (
                           <>
-                            <Lock className="w-4 h-4 fill-slate-950" />
+                            <Lock className="w-4 h-4" />
                             <span>
                               Pagar {selectedCheckoutItem.promotionalPrice} via Stripe
                             </span>
@@ -1075,23 +1073,23 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
                 {/* Error Banner */}
                 {errorMessage && (
-                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono flex items-start gap-2 animate-shake">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400 mt-0.5" />
+                  <div className="p-3 pl-4 bg-paper-2 border border-[#E4E0D5] border-l-2 border-l-crimson text-ink text-xs font-mono flex items-start gap-2 animate-shake">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-crimson mt-0.5" />
                     <span>{errorMessage}</span>
                   </div>
                 )}
 
                 {/* Guarantee & WhatsApp Helper */}
-                <div className="pt-2 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-slate-400">
+                <div className="pt-2 border-t border-[#E4E0D5] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-muted">
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-muted shrink-0" />
                     <span>Garantia de 7 dias com entrega técnica por Luciano Tavares Silva.</span>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => onOpenWhatsAppWithMessage(`Olá Luciano! Gostaria de tirar uma dúvida antes de concluir o pagamento de "${selectedCheckoutItem.title}" no Stripe.`)}
-                    className="hover:text-cyan-400 flex items-center gap-1 cursor-pointer shrink-0"
+                    className="hover:text-crimson flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Falar no WhatsApp</span>

@@ -43,7 +43,8 @@ export default async function handler(req: any, res: any) {
   const envPriceVar = FALLBACK_PRICE_ID[body.serviceId || ''];
   const existingPriceId = body.priceId || (envPriceVar ? process.env[envPriceVar] : '') || '';
 
-  if (!secretKey.startsWith('sk_')) {
+  // Aceita chave padrao (sk_) e chave restrita (rk_), que e a recomendada pela Stripe.
+  if (!/^(sk_|rk_)/.test(secretKey)) {
     return res.status(200).json({
       mode: 'gateway_ready',
       isStripeConfigured: false,

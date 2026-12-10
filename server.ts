@@ -1199,8 +1199,8 @@ Retorne APENAS um objeto JSON válido (sem marcadores de markdown \`\`\`json) co
   // API Route: Stripe Configuration & Webhook Status
   app.get('/api/stripe-config', (req, res) => {
     const stripeSecret = process.env.STRIPE_SECRET_KEY;
-    const isConfigured = Boolean(stripeSecret && stripeSecret.startsWith('sk_'));
-    const mode = isConfigured ? (stripeSecret!.startsWith('sk_live') ? 'live' : 'test') : 'sandbox';
+    const isConfigured = Boolean(stripeSecret && /^(sk_|rk_)/.test(stripeSecret));
+    const mode = isConfigured ? (stripeSecret!.includes('_test_') ? 'test' : 'live') : 'sandbox';
     const publishableKey = process.env.VITE_STRIPE_PUBLIC_KEY || process.env.STRIPE_PUBLISHABLE_KEY || null;
     const webhookSecret = STRIPE_WEBHOOK_SECRET;
 
@@ -1261,7 +1261,7 @@ Retorne APENAS um objeto JSON válido (sem marcadores de markdown \`\`\`json) co
       const stripeSecret = process.env.STRIPE_SECRET_KEY;
       const origin = req.headers.origin || 'http://localhost:3000';
 
-      if (stripeSecret && stripeSecret.startsWith('sk_')) {
+      if (stripeSecret && /^(sk_|rk_)/.test(stripeSecret)) {
         const stripe = new Stripe(stripeSecret);
         const session = await stripe.checkout.sessions.create({
           line_items: [
@@ -1474,7 +1474,7 @@ Retorne APENAS um objeto JSON válido (sem marcadores de markdown \`\`\`json) co
       const cleanSessionId = sessionId.trim();
       const stripeSecret = process.env.STRIPE_SECRET_KEY;
 
-      if (stripeSecret && stripeSecret.startsWith('sk_')) {
+      if (stripeSecret && /^(sk_|rk_)/.test(stripeSecret)) {
         const stripe = new Stripe(stripeSecret);
         const session = await stripe.checkout.sessions.retrieve(cleanSessionId, {
           expand: ['payment_intent', 'line_items']
@@ -1957,7 +1957,7 @@ Sua missão primordial é responder de forma COMPLETA, detalhada e com precisão
       const stripeSecret = process.env.STRIPE_SECRET_KEY;
       const origin = req.headers.origin || process.env.APP_URL || 'http://localhost:3000';
 
-      if (!stripeSecret || !stripeSecret.startsWith('sk_')) {
+      if (!stripeSecret || !/^(sk_|rk_)/.test(stripeSecret)) {
         return res.json({
           mode: 'gateway_ready',
           isStripeConfigured: false,

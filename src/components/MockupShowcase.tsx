@@ -1,6 +1,22 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Monitor, Smartphone, Layout, Zap, Target } from 'lucide-react';
+import { Monitor, Layout, Zap, Target } from 'lucide-react';
+
+const INK = '#060605';
+const ACCENT = '#B62419';
+const PAPER = '#FBF9F4';
+const PAPER_2 = '#F3F0E8';
+const CARD = '#FFFFFF';
+const RULE = '#C7C7BF';
+const HAIR = '#E4E0D5';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
+function wire(style: React.CSSProperties = {}): React.CSSProperties {
+  return { borderColor: RULE, borderStyle: 'solid', ...style };
+}
 
 interface MockupShowcaseProps {
   onOpenWhatsAppWithMessage: (msg: string) => void;
@@ -8,59 +24,90 @@ interface MockupShowcaseProps {
 
 export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWithMessage }) => {
   return (
-    <section className="py-16 md:py-24 bg-[#0a0c0e] relative overflow-hidden border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      className="relative overflow-hidden py-16 sm:py-20"
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1, borderBottomWidth: 1 }), backgroundColor: PAPER_2, color: INK }}
+    >
+      <div className="mx-auto max-w-[1280px] px-6">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10"
+          style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
         >
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-6">
-            Padrão de <span className="text-cyan-400">Excelência Digital</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: ACCENT }}>
+              Portfólio
+            </p>
+            <h2 className="mt-5 text-[30px] leading-[1.08] font-bold sm:text-[40px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
+              Padrão de Excelência Digital
+            </h2>
+          </div>
+          <p className="max-w-[54ch] text-[13px] leading-[1.65] lg:col-span-5" style={{ ...DISPLAY, color: MUTED }}>
             Veja um exemplo concreto do que entregamos: sites de alta conversão, responsivos e otimizados para velocidade, prontos para converter visitantes em clientes.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Mockup Display */}
-          <div className="lg:col-span-7 relative">
-            <div className="relative z-10 p-4 bg-[#121517] rounded-3xl border border-cyan-500/20 shadow-2xl">
-              <div className="flex gap-2 mb-4 border-b border-white/5 pb-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/50" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500/50" />
+        <div className="grid grid-cols-1 items-center gap-10 pt-10 lg:grid-cols-12 lg:gap-12">
+          {/* Janela de navegação em papel */}
+          <div className="relative lg:col-span-7">
+            <div
+              className="relative z-10"
+              style={{ border: `1px solid ${HAIR}`, borderRadius: 0, backgroundColor: CARD }}
+            >
+              <div
+                className="flex items-center gap-2 px-4 py-3"
+                style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
+              >
+                <span className="h-1.5 w-1.5" style={{ backgroundColor: RULE }} />
+                <span className="h-1.5 w-1.5" style={{ backgroundColor: RULE }} />
+                <span className="h-1.5 w-1.5" style={{ backgroundColor: ACCENT }} />
+                <span className="ml-3 text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+                  Exemplo de Site Profissional
+                </span>
               </div>
               <img
                 src="/src/assets/images/exemplo_landing_tech_1792676479800.jpg"
                 alt="Exemplo de Site Profissional"
                 referrerPolicy="no-referrer"
-                className="rounded-xl w-full h-auto"
+                className="block h-auto w-full"
+                style={{ borderRadius: 0 }}
               />
             </div>
-            {/* Mobile overlay decoration */}
-            <div className="absolute -bottom-10 -right-10 w-48 h-64 bg-[#1e2528] rounded-2xl border-4 border-white/10 shadow-2xl z-0 hidden lg:block p-2">
-              <div className="w-full h-full bg-[#0a0c0e] rounded-lg" />
+            {/* Decoração mobile — bloco chato, sem sombra */}
+            <div
+              className="absolute -bottom-8 -right-8 z-0 hidden w-40 p-2 lg:block"
+              style={{ border: `1px solid ${HAIR}`, borderRadius: 0, backgroundColor: CARD }}
+            >
+              <div className="h-56 w-full" style={{ borderRadius: 0, backgroundColor: PAPER_2 }} />
             </div>
           </div>
 
-          {/* Features Grid */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-6">
+          {/* Especificações da entrega */}
+          <div className="lg:col-span-5">
+            <div>
               {[
                 { icon: Layout, title: 'Design Responsivo', desc: 'Layout perfeito em desktops, tablets e celulares.' },
                 { icon: Zap, title: 'Alta Performance', desc: 'Carregamento instantâneo para não perder leads.' },
                 { icon: Target, title: 'Foco em Conversão', desc: 'CTAs estratégicos posicionados para gerar vendas.' }
               ].map((feat, i) => (
-                <div key={i} className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 self-start">
-                    <feat.icon className="w-6 h-6" />
-                  </div>
+                <div
+                  key={i}
+                  className="flex items-start gap-4 py-5"
+                  style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
+                >
+                  <span className="pt-0.5 text-[10px] tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <feat.icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: INK }} />
                   <div>
-                    <h4 className="font-bold text-white mb-1">{feat.title}</h4>
-                    <p className="text-sm text-slate-400">{feat.desc}</p>
+                    <h4 className="text-[14px] font-bold" style={{ ...DISPLAY, letterSpacing: '-0.01em' }}>
+                      {feat.title}
+                    </h4>
+                    <p className="mt-1 text-[12px] leading-[1.65]" style={{ ...DISPLAY, color: MUTED }}>
+                      {feat.desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -68,9 +115,10 @@ export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWi
 
             <button
               onClick={() => onOpenWhatsAppWithMessage('Olá! Gostei do exemplo de site profissional que vi no seu portfólio. Gostaria de saber como ter um projeto assim para o meu negócio.')}
-              className="w-full py-4 rounded-xl font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all flex items-center justify-center gap-2"
+              className="mt-8 flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em]"
+              style={{ ...MONO, backgroundColor: INK, color: PAPER, borderRadius: 0 }}
             >
-              <Monitor className="w-5 h-5" />
+              <Monitor className="h-4 w-4" />
               Quero um site profissional para mim
             </button>
           </div>

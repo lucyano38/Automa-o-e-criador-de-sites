@@ -2,6 +2,15 @@ import React from 'react';
 import { Testimonial } from '../types';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
 
+const INK = '#060605';
+const INK_2 = '#2A2823';
+const ACCENT = '#B62419';
+const RULE = '#C7C7BF';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
 export const TestimonialsSection: React.FC = () => {
   const testimonials: Testimonial[] = [
     {
@@ -40,64 +49,71 @@ export const TestimonialsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-slate-900/50 relative border-t border-slate-800">
+    <section className="py-16 sm:py-20 bg-paper relative border-t border-[#E4E0D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-emerald-400 text-xs font-mono">
-            <Quote className="w-3.5 h-3.5" />
-            <span>Depoimentos & Recomendação</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <div className="max-w-3xl mx-auto mb-14">
+          <p className="text-[11px] uppercase tracking-[0.22em]" style={{ ...MONO, color: ACCENT }}>
+            FIG. 03 · Depoimentos & Recomendação
+          </p>
+          <h2 className="mt-6 text-[28px] leading-[1.1] font-bold text-ink sm:text-[36px]" style={DISPLAY}>
             O Que Dizem Parceiros & Clientes
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base">
+          <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.65]" style={{ color: INK_2 }}>
             Histórias de quem confia no trabalho do Luciano em desenvolvimento web, automações de mensagens e estratégia visual.
           </p>
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {testimonials.map((item, idx) => (
             <div
               key={item.id}
-              className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between space-y-6 relative border border-slate-800/80"
+              className="rounded-none p-6 flex flex-col justify-between space-y-6 relative bg-card border border-[#E4E0D5] hover:border-[#B62419] transition-colors"
             >
               <div className="space-y-4">
-                {/* Rating Stars & Highlight Pill */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
-                    ))}
+                {/* Rating & Highlight */}
+                <div className="flex items-center justify-between gap-3 border-b border-[#E4E0D5] pb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
+                      Nº {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex items-center gap-1" style={{ color: INK }}>
+                      {[...Array(item.rating)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5" style={{ fill: INK }} />
+                      ))}
+                    </div>
                   </div>
-                  <span className="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-0.5 rounded-full">
-                    {item.highlightMetric}
-                  </span>
+                  <Quote className="w-4 h-4 shrink-0" style={{ color: RULE }} />
                 </div>
 
+                <span className="inline-block text-[10px] font-mono uppercase tracking-[0.14em] px-2.5 py-1 rounded-none bg-paper-2 border" style={{ color: ACCENT, borderColor: RULE }}>
+                  {item.highlightMetric}
+                </span>
+
                 {/* Quote Text */}
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed italic">
+                <p className="text-[13px] sm:text-sm leading-[1.65]" style={{ color: INK_2 }}>
                   "{item.text}"
                 </p>
               </div>
 
               {/* Author Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-800/80">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#E4E0D5]">
                 <img
                   src={item.avatar}
                   alt={item.name}
-                  className="w-10 h-10 rounded-full object-cover border border-emerald-500/30"
+                  className="w-10 h-10 rounded-none object-cover border"
+                  style={{ borderColor: RULE }}
                   referrerPolicy="no-referrer"
                 />
                 <div>
-                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <span>{item.name}</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5" style={{ color: MUTED }} />
                   </div>
-                  <div className="text-[11px] text-slate-400">
-                    {item.role} · <span className="text-slate-300 font-medium">{item.company}</span>
+                  <div className="text-[11px]" style={{ color: MUTED }}>
+                    {item.role} · <span style={{ color: INK_2 }}>{item.company}</span>
                   </div>
                 </div>
               </div>

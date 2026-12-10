@@ -1,11 +1,20 @@
 import React from 'react';
 import { Cpu, Code2, Server, Globe, MessageSquare, BarChart3, Instagram } from 'lucide-react';
 
+const INK = '#060605';
+const INK_2 = '#2A2823';
+const ACCENT = '#B62419';
+const RULE = '#C7C7BF';
+const MUTED = '#5E615A';
+
+const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
+const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
+
 export const TechStack: React.FC = () => {
   const stackCategories = [
     {
       category: 'Websites & Landing Pages',
-      icon: <Globe className="w-5 h-5 text-emerald-400" />,
+      icon: <Globe className="w-5 h-5" />,
       skills: [
         { name: 'React 19 & Vite', level: 'Interface Ultrarrápida' },
         { name: 'TypeScript & JavaScript', level: 'Código Limpo e Seguro' },
@@ -15,7 +24,7 @@ export const TechStack: React.FC = () => {
     },
     {
       category: 'Automação & Mensageria',
-      icon: <MessageSquare className="w-5 h-5 text-teal-400" />,
+      icon: <MessageSquare className="w-5 h-5" />,
       skills: [
         { name: 'WhatsApp API & Bots', level: 'Disparos e Atendimento' },
         { name: 'Telegram Bot API', level: 'Notificações e Alertas' },
@@ -25,7 +34,7 @@ export const TechStack: React.FC = () => {
     },
     {
       category: 'Design, Dados & Mídia',
-      icon: <BarChart3 className="w-5 h-5 text-purple-400" />,
+      icon: <BarChart3 className="w-5 h-5" />,
       skills: [
         { name: 'Design para Instagram', level: 'Posts e Carrosséis' },
         { name: 'Análise de Dados & BI', level: 'Foco em Dados' },
@@ -36,41 +45,56 @@ export const TechStack: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-slate-950 relative border-t border-slate-900">
+    <section className="py-16 sm:py-20 bg-paper-2 relative border-t border-[#E4E0D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-emerald-400 text-xs font-mono">
-            <Code2 className="w-3.5 h-3.5" />
-            <span>Ferramentas & Tecnologias</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <div className="max-w-3xl mx-auto mb-14">
+          <p className="text-[11px] uppercase tracking-[0.22em]" style={{ ...MONO, color: ACCENT }}>
+            FIG. 04 · Ferramentas & Tecnologias
+          </p>
+          <h2 className="mt-6 text-[28px] leading-[1.1] font-bold text-ink sm:text-[36px]" style={DISPLAY}>
             Tecnologias Utilizadas por Luciano
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
+          <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.65]" style={{ color: INK_2 }}>
             Ferramentas modernas para entregar sites rápidos, automações eficientes e artes visuais impactantes.
           </p>
         </div>
 
         {/* Stack Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {stackCategories.map((cat, idx) => (
-            <div key={idx} className="glass-card rounded-2xl p-6 space-y-6 border border-slate-800">
-              <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-                <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div key={idx} className="rounded-none p-6 bg-card border border-[#E4E0D5] hover:border-[#B62419] transition-colors">
+              <div className="flex items-center gap-3 border-b pb-5" style={{ borderColor: RULE }}>
+                <div className="p-2.5 rounded-none bg-paper border" style={{ borderColor: RULE, color: INK }}>
                   {cat.icon}
                 </div>
-                <h3 className="text-base font-bold text-white font-mono">
-                  {cat.category}
-                </h3>
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.16em]" style={{ color: MUTED }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mt-1 text-[15px] font-bold text-ink" style={DISPLAY}>
+                    {cat.category}
+                  </h3>
+                </div>
               </div>
 
-              <div className="space-y-3">
+              <div>
+                <div
+                  className="grid grid-cols-2 py-3 text-[10px] uppercase tracking-[0.16em] border-b"
+                  style={{ ...MONO, color: MUTED, borderColor: RULE }}
+                >
+                  <span>Tecnologia</span>
+                  <span className="text-right">Aplicação</span>
+                </div>
                 {cat.skills.map((skill, sIdx) => (
-                  <div key={sIdx} className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-200">{skill.name}</span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
+                  <div
+                    key={sIdx}
+                    className="py-3 text-[12px] flex items-center justify-between gap-3 border-b last:border-b-0"
+                    style={{ borderColor: RULE }}
+                  >
+                    <span className="font-medium" style={{ color: INK }}>{skill.name}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-right" style={{ color: MUTED }}>
                       {skill.level}
                     </span>
                   </div>

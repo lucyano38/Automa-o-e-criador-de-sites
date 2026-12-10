@@ -9,7 +9,7 @@ export default async function handler(_req: any, res: any) {
     node: process.version,
     hasRequire: typeof (globalThis as any).require === 'function',
     env: {
-      stripe: (process.env.STRIPE_SECRET_KEY || '').startsWith('sk_'),
+      stripe: /^(sk_|rk_)/.test(process.env.STRIPE_SECRET_KEY || ''),
       firebaseServiceAccount: Boolean(process.env.FIREBASE_SERVICE_ACCOUNT),
       firebaseProjectId: Boolean(process.env.FIREBASE_PROJECT_ID)
     },
