@@ -1,101 +1,96 @@
-import { getStripeAsync, safeDbSave } from './_lib';
-
 /**
- * Checkout da vitrine publica e dos blocos de servicos.
+ * Checkout da vitrine publica e dos blocos de servicos (funcao serverless da Vercel).
  * mode: 'payment' (padrao, servico pontual) | 'subscription' (plano mensal do Motor de BI).
- * A mesma logica vive em server.ts para o rodario local; na Vercel quem atende e esta funcao.
+ *
+ * IMPORTANTE: nao importa './_lib'. A Vercel ignora arquivos com "_" no nome e as
+ * funcoes sao empacotadas em ESM (sem require), entao o import comum devolve 500.
+ * Toda a logica de gateway fica aqui, com import dinamico do Stripe.
  */
+type Body = {
+  serviceId?: string;
+  title?: string;
+  priceInCents?: number;
+  mode?: string;
+  interval?: string;
+  priceId?: string;
+  userId?: string;
+  customerEmail?: string;
+  customerName?: string;
+  customerPhone?: string;
+  customerCpfCnpj?: string;
+};
+
+const FALLBACK_PRICE_ID: Record<string, string> = {
+  'bi-pro-mensal': 'STRIPE_BI_PRO_PRICE_ID',
+  'editor-pro': 'STRIPE_EDITOR_PRO_PRICE_ID'
+};
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Metodo nao permitido' });
   }
 
-  const {
-    serviceId,
-    title,
-    priceInCents,
-    customerEmail,
-    customerName,
-    customerPhone,
-    customerCpfCnpj
-  } = req.body || {};
-
-  const billingMode = req.body?.mode === 'subscription' ? 'subscription' : 'payment';
-  const billingInterval = ['day', 'week', 'month', 'year'].includes(req.body?.interval)
-    ? req.body.interval
+  const body: Body = req.body || {};
+  const billingMode = body.mode === 'subscription' ? 'subscription' : 'payment';
+  const billingInterval = ['day', 'week', 'month', 'year'].includes(String(body.interval))
+    ? String(body.interval)
     : 'month';
-  const amount = Number(priceInCents) > 0 ? Number(priceInCents) : 49700;
+  const amount = Number(body.priceInCents) > 0 ? Number(body.priceInCents) : 49700;
   const origin = req.headers?.origin || process.env.APP_URL || 'https://focoemdados.com.br';
   const returnPath = billingMode === 'subscription' ? '/vitrine' : '/';
+  const secretKey = process.env.STRIPE_SECRET_KEY || '';
 
-  const stripe = await getStripeAsync();
+  const envPriceVar = FALLBACK_PRICE_ID[body.serviceId || ''];
+  const existingPriceId = body.priceId || (envPriceVar ? process.env[envPriceVar] : '') || '';
 
-  if (!stripe) {
+  if (!secretKey.startsWith('sk_')) {
     return res.status(200).json({
       mode: 'gateway_ready',
       isStripeConfigured: false,
-      serviceId,
-      title,
+      serviceId: body.serviceId,
+      title: body.title,
       priceInCents: amount,
       priceFormatted: (amount / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
       message: 'Configure STRIPE_SECRET_KEY para receber pagamentos online. Use o WhatsApp para fechar agora.'
     });
   }
 
-  // Preço recorrente já criado no Stripe (evita duplicar o plano de R$ 29,90 já em produção).
-  const existingPriceId = req.body?.priceId
-    || (serviceId === 'bi-pro-mensal' ? process.env.STRIPE_BI_PRO_PRICE_ID : null)
-    || (serviceId === 'editor-pro' ? process.env.STRIPE_EDITOR_PRO_PRICE_ID : null);
-
-  const lineItem = existingPriceId
-    ? { price: existingPriceId, quantity: 1 }
-    : {
-        price_data: {
-          currency: 'brl',
-          product_data: {
-            name: title || 'Servico Foco em Dados',
-            description: 'Contratacao com valor promocional de entrada - Foco em Dados (focoemdados.com.br)'
-          },
-          unit_amount: amount,
-          ...(billingMode === 'subscription' ? { recurring: { interval: billingInterval } } : {})
-        },
-        quantity: 1
-      };
-
   try {
+    const mod: any = await import('stripe');
+    const StripeCtor = mod?.default || mod;
+    const stripe = new StripeCtor(secretKey);
+
+    const lineItem: any = existingPriceId
+      ? { price: existingPriceId, quantity: 1 }
+      : {
+          price_data: {
+            currency: 'brl',
+            product_data: {
+              name: body.title || 'Servico Foco em Dados',
+              description: 'Contratacao com valor promocional de entrada - Foco em Dados (focoemdados.com.br)'
+            },
+            unit_amount: amount,
+            ...(billingMode === 'subscription' ? { recurring: { interval: billingInterval } } : {})
+          },
+          quantity: 1
+        };
+
     const session = await stripe.checkout.sessions.create({
       line_items: [lineItem],
       mode: billingMode,
-      success_url: `${origin}${returnPath}?checkout_status=success&session_id={CHECKOUT_SESSION_ID}&service=${encodeURIComponent(serviceId || '')}`,
-      cancel_url: `${origin}${returnPath}?checkout_status=cancelled&service=${encodeURIComponent(serviceId || '')}`,
-      customer_email: customerEmail || undefined,
-      client_reference_id: req.body?.userId || 'guest',
+      success_url: `${origin}${returnPath}?checkout_status=success&session_id={CHECKOUT_SESSION_ID}&service=${encodeURIComponent(body.serviceId || '')}`,
+      cancel_url: `${origin}${returnPath}?checkout_status=cancelled&service=${encodeURIComponent(body.serviceId || '')}`,
+      customer_email: body.customerEmail || undefined,
+      client_reference_id: body.userId || 'guest',
       metadata: {
-        serviceId: serviceId || '',
-        serviceTitle: title || '',
+        serviceId: body.serviceId || '',
+        serviceTitle: body.title || '',
         billingMode,
-        customerEmail: customerEmail || '',
-        customerName: customerName || '',
-        customerPhone: customerPhone || '',
-        customerCpfCnpj: customerCpfCnpj || ''
+        customerEmail: body.customerEmail || '',
+        customerName: body.customerName || '',
+        customerPhone: body.customerPhone || '',
+        customerCpfCnpj: body.customerCpfCnpj || ''
       }
-    });
-
-    await safeDbSave('orders', session.id, {
-      orderId: `STRIPE-ORD-${session.id.slice(-8).toUpperCase()}`,
-      stripeSessionId: session.id,
-      customerEmail: customerEmail || '',
-      customerName: customerName || '',
-      customerPhone: customerPhone || '',
-      customerCpfCnpj: customerCpfCnpj || '',
-      serviceId: serviceId || '',
-      serviceTitle: title || '',
-      billingMode,
-      amountTotal: amount / 100,
-      currency: 'brl',
-      status: 'pending',
-      paymentStatus: 'pending',
-      createdAt: new Date().toISOString()
     });
 
     return res.status(200).json({ id: session.id, url: session.url, mode: 'live_stripe' });

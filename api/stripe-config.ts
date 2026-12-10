@@ -1,14 +1,12 @@
-import { getStripeAsync } from './_lib';
-
 /**
- * Diagnostico publico do gateway Stripe para o frontend (modo live/test/sandbox).
- * Nao expoe chaves: apenas a publishable key, que ja e publica por natureza.
+ * Diagnostico publico do gateway Stripe para o frontend (live/test/sandbox).
+ * Autocontida de proposito: a Vercel nao resolve o import de './_lib' (500).
+ * Nao expoe nenhuma chave secreta, apenas a publishable key, que ja e publica.
  */
-export default async function handler(_req: any, res: any) {
-  const stripe = await getStripeAsync();
-  const rawKey = process.env.STRIPE_SECRET_KEY || '';
-  const isConfigured = Boolean(stripe);
-  const mode = isConfigured ? (rawKey.startsWith('sk_live') ? 'live' : 'test') : 'sandbox';
+export default function handler(_req: any, res: any) {
+  const secretKey = process.env.STRIPE_SECRET_KEY || '';
+  const isConfigured = secretKey.startsWith('sk_');
+  const mode = isConfigured ? (secretKey.startsWith('sk_live') ? 'live' : 'test') : 'sandbox';
 
   return res.status(200).json({
     isConfigured,
