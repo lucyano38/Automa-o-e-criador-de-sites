@@ -52,16 +52,33 @@ async function save(collection: string, docId: string, data: any) {
   }
 }
 
+/**
+ * Le os bytes cruas do corpo ANTES de qualquer acesso a `req.body`.
+ * No runtime da Vercel, `req.body` e um getter que consome o stream quando lido:
+ * acessar antes deixa o payload vazio e a assinatura da Stripe nunca valida
+ * (sintoma: 400 "Assinatura de webhook invalida" mesmo com o segredo certo).
+ */
 async function readRaw(req: any): Promise<Buffer> {
-  if (Buffer.isBuffer(req.body)) return req.body;
-  if (typeof req.body === 'string') return Buffer.from(req.body);
-  if (req.body && typeof req.body === 'object' && Object.keys(req.body).length === 0) {
-    // Alguns runtimes ja consomem o corpo: recria a partir do objeto vazio nao e possivel.
-    return Buffer.from('');
+  const pronto = req?.rawBody;
+  if (Buffer.isBuffer(pronto)) return pronto;
+  if (typeof pronto === 'string') return Buffer.from(pronto);
+
+  const partes: Buffer[] = [];
+  try {
+    for await (const chunk of req) partes.push(Buffer.from(chunk as any));
+  } catch (err: any) {
+    console.warn('[Webhook] Stream do corpo indisponivel:', String(err?.message || err));
   }
-  const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(Buffer.from(chunk as any));
-  return Buffer.concat(chunks);
+  if (partes.length) return Buffer.concat(partes);
+
+  // Ultima alternativa: runtime que ja entregou o corpo parseado.
+  const corpo = req?.body;
+  if (typeof corpo === 'string') return Buffer.from(corpo);
+  if (corpo && typeof corpo === 'object' && Object.keys(corpo).length) {
+    console.warn('[Webhook] Corpo cru esgotado; reconstruido a partir do objeto parseado.');
+    return Buffer.from(JSON.stringify(corpo));
+  }
+  return Buffer.from('');
 }
 
 export default async function handler(req: any, res: any) {
@@ -82,7 +99,12 @@ export default async function handler(req: any, res: any) {
   try {
     event = stripe.webhooks.constructEvent(raw, sig || '', secret);
   } catch (err: any) {
-    console.error('[Webhook] Assinatura invalida:', err?.message || err);
+    console.error(
+      '[Webhook] Assinatura invalida:',
+      String(err?.message || err).slice(0, 160),
+      '| bytes=', raw.length,
+      '| cabecalio=', Boolean(sig)
+    );
     return res.status(400).json({ error: 'Assinatura de webhook invalida' });
   }
 
