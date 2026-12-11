@@ -21,6 +21,22 @@ pedindo contato por WhatsApp: nada quebra, mas nada cobra. Sem `FIREBASE_SERVICE
 o webhook confirma o evento e **não grava** o pedido: o pagamento aparece só no painel da
 Stripe.
 
+## Endpoint de webhook ativo
+
+`we_1UlcNkFP2uFvAXtTLknUt0ZE` → `https://focoemdados.com.br/api/webhooks/stripe`, ao vivo,
+com 7 eventos (`checkout.session.completed`, `customer.subscription.*`, `invoice.paid`,
+`invoice.payment_failed`, `payment_intent.succeeded`). O segredo desse endpoint é o valor de
+`STRIPE_WEBHOOK_SECRET`.
+
+O segredo do webhook **não aparece mais depois de criar** o endpoint no painel. Quando ele se
+perde, o caminho é criar um endpoint novo (a resposta de criação devolve o `whsec_...` uma vez)
+e atualizar a variável — nunca reaproveitar um valor de teste. Depois da troca, apague o endpoint
+velho: dois endpoints na mesma URL entregam cada evento duas vezes e o antigo passa a falstrar.
+
+Para testar a assinatura sem esperar um pagamento, assine um payload com o segredo em posse
+(`t=<unix>.<payload>`, HMAC-SHA256) e poste no endpoint. Se der 400, olhe os `bytes=` no log da
+função: bytes iguais ao payload = segredo errado; bytes `0` = corpo consumido antes da leitura.
+
 ## Regras que já pegaram
 
 - O endpoint do webhook na Stripe precisa do **caminho completo**
