@@ -175,9 +175,9 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
 
           {/* Checklist de compromissos */}
           <div className="px-6 py-8 sm:px-10">
-            <h4 className="text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+            <h3 className="text-[10px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
               Nossos Compromissos de Engenharia & Entrega:
-            </h4>
+            </h3>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2">
               {[

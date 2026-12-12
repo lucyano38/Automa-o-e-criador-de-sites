@@ -195,6 +195,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 </span>
               </div>
               <input
+                aria-label="Contatos captados por mês"
                 type="range"
                 min="50"
                 max="3000"

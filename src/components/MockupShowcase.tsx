@@ -105,9 +105,9 @@ export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWi
                   </span>
                   <feat.icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: INK }} />
                   <div>
-                    <h4 className="text-[14px] font-bold" style={{ ...DISPLAY, letterSpacing: '-0.01em' }}>
+                    <h3 className="text-[14px] font-bold" style={{ ...DISPLAY, letterSpacing: '-0.01em' }}>
                       {feat.title}
-                    </h4>
+                    </h3>
                     <p className="mt-1 text-[12px] leading-[1.65]" style={{ ...DISPLAY, color: MUTED }}>
                       {feat.desc}
                     </p>

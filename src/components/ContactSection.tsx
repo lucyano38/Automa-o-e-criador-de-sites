@@ -316,10 +316,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Nome */}
                     <div className="space-y-2">
-                      <label className={labelClass} style={{ ...MONO, color: MUTED }}>
+                      <label htmlFor="fd-nome" className={labelClass} style={{ ...MONO, color: MUTED }}>
                         Seu Nome <span style={{ color: ACCENT }}>*</span>
                       </label>
                       <input
+                        id="fd-nome"
                         type="text"
                         required
                         placeholder="Ex: Carlos Silva"
@@ -331,10 +332,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
 
                     {/* Contato */}
                     <div className="space-y-2">
-                      <label className={labelClass} style={{ ...MONO, color: MUTED }}>
+                      <label htmlFor="fd-contato" className={labelClass} style={{ ...MONO, color: MUTED }}>
                         WhatsApp ou E-mail <span style={{ color: ACCENT }}>*</span>
                       </label>
                       <input
+                        id="fd-contato"
                         type="text"
                         required
                         placeholder="Ex: (11) 99876-5432"
@@ -348,10 +350,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Tipo de serviço */}
                     <div className="space-y-2">
-                      <label className={labelClass} style={{ ...MONO, color: MUTED }}>
+                      <label htmlFor="fd-servico" className={labelClass} style={{ ...MONO, color: MUTED }}>
                         Tipo de Serviço
                       </label>
                       <select
+                        id="fd-servico"
                         value={formData.projectType}
                         onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                         className={fieldClass}
@@ -369,10 +372,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
 
                     {/* Orçamento */}
                     <div className="space-y-2">
-                      <label className={labelClass} style={{ ...MONO, color: MUTED }}>
+                      <label htmlFor="fd-orcamento" className={labelClass} style={{ ...MONO, color: MUTED }}>
                         Orçamento Estimado
                       </label>
                       <select
+                        id="fd-orcamento"
                         value={formData.budget}
                         onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                         className={fieldClass}
@@ -387,10 +391,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
 
                   {/* Mensagem */}
                   <div className="space-y-2">
-                    <label className={labelClass} style={{ ...MONO, color: MUTED }}>
+                    <label htmlFor="fd-mensagem" className={labelClass} style={{ ...MONO, color: MUTED }}>
                       Resumo do Projeto
                     </label>
                     <textarea
+                      id="fd-mensagem"
                       rows={3}
                       placeholder="Conte brevemente o que precisa..."
                       value={formData.message}

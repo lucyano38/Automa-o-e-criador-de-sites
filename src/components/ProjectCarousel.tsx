@@ -159,7 +159,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
 
             <div className="absolute bottom-0 left-0 right-0 p-3 bg-paper border-t border-[var(--color-hairline)]">
               <span className="text-[10px] font-mono text-muted uppercase tracking-[0.16em] block">{currentProject.client}</span>
-              <h4 className="text-sm font-bold text-ink truncate font-display">{currentProject.title}</h4>
+              <h3 className="text-sm font-bold text-ink truncate font-display">{currentProject.title}</h3>
             </div>
           </div>
         </div>

@@ -82,6 +82,18 @@ export const Header: React.FC<HeaderProps> = ({
       return;
     }
 
+    // As âncoras abaixo só existem na pagina inicial: vindo de outra rota (/editor-pro, /vitrine),
+    // volta para / e adia o scroll ate as secoes estarem montadas.
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      onNavigate('/');
+      setMobileMenuOpen(false);
+      window.setTimeout(() => {
+        const el = document.getElementById(tabId) || document.getElementById('contato');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 420);
+      return;
+    }
+
     setActiveTab(tabId);
 
     if (tabId === 'contato') {

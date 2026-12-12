@@ -205,7 +205,7 @@ export const Hero: React.FC<HeroProps> = ({
                   className="py-6"
                   y={14}
                 >
-                  <div
+                  <dl
                     className="h-full"
                     style={hairline({
                       borderWidth: 0,
@@ -225,7 +225,7 @@ export const Hero: React.FC<HeroProps> = ({
                       )}
                       {cell.t}
                     </dd>
-                  </div>
+                  </dl>
                 </StaggerItem>
               ))}
             </StaggerGroup>
@@ -297,9 +297,9 @@ export const Hero: React.FC<HeroProps> = ({
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-base font-bold sm:text-lg" style={{ ...DISPLAY, color: INK }}>
+                        <h2 className="text-base font-bold sm:text-lg" style={{ ...DISPLAY, color: INK }}>
                           {offer.title}
-                        </h3>
+                        </h2>
                         <p className="mt-1 text-[13px] leading-[1.65]" style={{ color: INK_2 }}>
                           {offer.blurb}
                         </p>
