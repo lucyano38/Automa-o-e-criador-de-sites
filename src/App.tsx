@@ -265,7 +265,7 @@ export default function App() {
 
               {/* Concrete Professional Mockup Showcase */}
               <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.6 }}>
-                <MockupShowcase onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage} />
+                <MockupShowcase />
               </motion.div>
 
               {/* Story & Biography of the Owner (Luciano Tavares Silva) */}

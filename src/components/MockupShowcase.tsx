@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Monitor, Layout, Zap, Target } from 'lucide-react';
+import { Layout, Zap, Target } from 'lucide-react';
 import { LineMaskTitle, ScrambleText } from '../motion';
 import exampleTech from '../assets/images/exemplo_landing_tech_1792676479800.jpg';
 
@@ -20,11 +20,7 @@ function wire(style: React.CSSProperties = {}): React.CSSProperties {
   return { borderColor: RULE, borderStyle: 'solid', ...style };
 }
 
-interface MockupShowcaseProps {
-  onOpenWhatsAppWithMessage: (msg: string) => void;
-}
-
-export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWithMessage }) => {
+export const MockupShowcase: React.FC = () => {
   return (
     <section
       className="relative overflow-hidden py-16 sm:py-20"
@@ -117,14 +113,6 @@ export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWi
               ))}
             </div>
 
-            <button
-              onClick={() => onOpenWhatsAppWithMessage('Olá! Gostei do exemplo de site profissional que vi no seu portfólio. Gostaria de saber como ter um projeto assim para o meu negócio.')}
-              className="mt-8 flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em]"
-              style={{ ...MONO, backgroundColor: INK, color: PAPER, borderRadius: 0 }}
-            >
-              <Monitor className="h-4 w-4" />
-              Quero um site profissional para mim
-            </button>
           </div>
         </div>
       </div>
