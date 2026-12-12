@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Monitor, Layout, Zap, Target } from 'lucide-react';
+import { LineMaskTitle, ScrambleText } from '../motion';
 
 const INK = 'var(--color-ink)';
 const ACCENT = 'var(--color-accent)';
@@ -38,11 +39,13 @@ export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWi
         >
           <div className="lg:col-span-7">
             <p className="text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: ACCENT }}>
-              Portfólio
+              <ScrambleText text="Portfólio" />
             </p>
-            <h2 className="mt-5 text-[30px] leading-[1.08] font-bold sm:text-[40px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
-              Padrão de Excelência Digital
-            </h2>
+            <LineMaskTitle
+              className="mt-5 text-[30px] leading-[1.08] font-bold sm:text-[40px]"
+              style={{ ...DISPLAY, letterSpacing: '-0.02em' }}
+              lines={['Padrão de excelência', 'digital']}
+            />
           </div>
           <p className="max-w-[54ch] text-[13px] leading-[1.65] lg:col-span-5" style={{ ...DISPLAY, color: MUTED }}>
             Veja um exemplo concreto do que entregamos: sites de alta conversão, responsivos e otimizados para velocidade, prontos para converter visitantes em clientes.

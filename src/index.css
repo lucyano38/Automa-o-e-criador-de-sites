@@ -322,6 +322,13 @@
   to { opacity: 1; transform: scale(1); }
 }
 .anim-pop { animation: techPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Zoom lento de imagem dentro de um .group (usado nos cards de vitrine) */
+.img-zoom {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms ease;
+  will-change: transform;
+}
+.group:hover .img-zoom { transform: scale(1.045); filter: saturate(1.08); }
 .anim-blink { animation: techBlink 1.8s steps(1, end) infinite; }
 .anim-scan { animation: techScanY 9s linear infinite; }
 .anim-float { animation: techFloat 6s ease-in-out infinite; }
@@ -387,6 +394,8 @@
   .line-mask > span > span { transform: none; transition: none; }
   .paper-lift:hover { transform: none; }
   .rule-fill::after { transition: none; }
+  .group:hover .img-zoom { transform: none; filter: none; }
+  .img-zoom { transition: none; }
 }
 
 html[data-motion="off"] { scroll-behavior: auto; }
@@ -399,6 +408,8 @@ html[data-motion="off"] .anim-grid-drift,
 html[data-motion="off"] .anim-pop,
 html[data-motion="off"] .tech-marquee-track { animation: none !important; }
 html[data-motion="off"] .sheen-host::after { display: none; }
+html[data-motion="off"] .img-zoom { transition: none; }
+html[data-motion="off"] .group:hover .img-zoom { transform: none; filter: none; }
 html[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
 html[data-motion="off"] .line-mask > span > span { transform: none; transition: none; }
 

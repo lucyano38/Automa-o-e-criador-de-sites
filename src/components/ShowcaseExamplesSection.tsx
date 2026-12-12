@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { LayoutGrid, ArrowRight, Target } from 'lucide-react';
+import { LineMaskTitle, ScrambleText } from '../motion';
 
 const INK = 'var(--color-ink)';
 const ACCENT = 'var(--color-accent)';
@@ -57,11 +58,13 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
               <LayoutGrid className="h-3.5 w-3.5" />
-              <span>Exemplos de Excelência Digital</span>
+              <ScrambleText text="Exemplos de Excelência Digital" />
             </p>
-            <h2 className="mt-5 text-[30px] leading-[1.08] font-bold sm:text-[40px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
-              Elevando o Padrão do seu Negócio Digital
-            </h2>
+            <LineMaskTitle
+              className="mt-5 text-[30px] leading-[1.08] font-bold sm:text-[40px]"
+              style={{ ...DISPLAY, letterSpacing: '-0.02em' }}
+              lines={['Elevando o padrão', 'do seu negócio digital']}
+            />
           </div>
           <p className="max-w-[54ch] text-[13px] leading-[1.65] lg:col-span-5" style={{ ...DISPLAY, color: MUTED }}>
             Não tem um site ainda? Veja o padrão de qualidade que entregamos. Transformamos ideias em máquinas de faturamento visualmente impactantes.
@@ -76,7 +79,7 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 }}
-              className="group flex flex-col overflow-hidden"
+              className="group sheen-host rim-hover flex flex-col overflow-hidden"
               style={cardStyle}
             >
               {/* Ficha do exemplo */}
@@ -98,7 +101,7 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
                   src={example.image}
                   alt={example.title}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="img-zoom h-full w-full object-cover"
                   style={{ borderRadius: 0 }}
                 />
               </div>

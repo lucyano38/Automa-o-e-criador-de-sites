@@ -15,6 +15,7 @@ import {
   Terminal,
   Cpu
 } from 'lucide-react';
+import { LineMaskTitle, ScrambleText } from '../motion';
 
 const INK = 'var(--color-ink)';
 const INK_2 = 'var(--color-ink-2)';
@@ -67,11 +68,13 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
           <div className="pb-8 lg:col-span-7 lg:pb-0">
             <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em]" style={{ ...MONO, color: ACCENT }}>
               <Sparkles className="h-3.5 w-3.5" />
-              <span>ENGENHARIA & PROPÓSITO · FOCO EM DADOS</span>
+              <ScrambleText text="ENGENHARIA & PROPÓSITO · FOCO EM DADOS" />
             </p>
-            <h2 className="mt-5 text-[30px] leading-[1.06] font-bold sm:text-[42px]" style={{ ...DISPLAY, letterSpacing: '-0.02em' }}>
-              DISCIPLINA, ENGENHARIA & ALTA PERFORMANCE
-            </h2>
+            <LineMaskTitle
+              className="mt-5 text-[30px] leading-[1.06] font-bold sm:text-[42px]"
+              style={{ ...DISPLAY, letterSpacing: '-0.02em' }}
+              lines={['DISCIPLINA, ENGENHARIA', '& ALTA PERFORMANCE']}
+            />
           </div>
           <p className="max-w-[54ch] pb-8 text-[13px] leading-[1.7] lg:col-span-5 lg:pb-0" style={{ ...DISPLAY, color: MUTED }}>
             Inteligência de dados, automações de atendimento 24/7 e arquiteturas digitais desenhadas para escala e conversão comercial contínua.
