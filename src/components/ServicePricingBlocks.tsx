@@ -350,12 +350,6 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
     setErrorMessage(null);
     setConfirmedOrder(null);
     setIsProcessingStripe(false);
-    // Prefill test card if not configured to facilitate verification
-    if (!stripeConfig?.isConfigured && !cardNumber) {
-      setCardNumber('4242 4242 4242 4242');
-      setCardExpiry('12/28');
-      setCardCvc('123');
-    }
   };
 
   // 1. Stripe Hosted Checkout Flow
@@ -414,7 +408,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
 
       if (!data.isStripeConfigured) {
         // Stripe secret key not yet injected in environment
-        setErrorMessage('A chave STRIPE_SECRET_KEY não foi encontrada nas variáveis de ambiente. Você pode utilizar a aba "Cartão Direto" abaixo para processar com segurança e validar a compra.');
+        setErrorMessage('Não foi possível iniciar o checkout seguro. Tente novamente ou fale com o Luciano pelo WhatsApp.');
         setPaymentTab('card');
       }
     } catch (err: any) {
@@ -1025,23 +1019,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                       </span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => { setPaymentTab('card'); setErrorMessage(null); }}
-                      className={`p-3 border text-xs font-mono font-bold transition-colors text-left flex flex-col gap-1 cursor-pointer ${
-                        paymentTab === 'card'
-                          ? 'bg-card border-ink text-ink'
-                          : 'bg-paper border-[var(--color-hairline)] text-muted hover:bg-paper-2 hover:text-ink'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 text-ink">
-                        <CreditCard className="w-3.5 h-3.5" />
-                        <span>Cartão Direto</span>
-                      </div>
-                      <span className="text-[10px] text-muted font-normal">
-                        Preenchimento no site via Gateway Seguro
-                      </span>
-                    </button>
+                    
                   </div>
 
                   {/* Tab 1: Stripe Hosted Checkout */}
@@ -1062,7 +1040,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                         <div className="p-2.5 pl-4 bg-paper-2 border border-[var(--color-hairline)] border-l-2 border-l-accent text-[11px] text-ink font-mono flex items-start gap-2">
                           <AlertCircle className="w-4 h-4 shrink-0 text-accent mt-0.5" />
                           <span>
-                            Chave <code>STRIPE_SECRET_KEY</code> pendente nas variáveis de ambiente. Você pode usar a aba <strong>"Cartão Direto"</strong> para testar a validação do gateway e automação no sistema.
+                            Não foi possível iniciar o checkout seguro. Tente novamente ou fale com o Luciano pelo WhatsApp.
                           </span>
                         </div>
                       )}
@@ -1092,121 +1070,7 @@ export const ServicePricingBlocks: React.FC<ServicePricingBlocksProps> = ({ onOp
                     </div>
                   )}
 
-                  {/* Tab 2: Direct Card Gateway */}
-                  {paymentTab === 'card' && (
-                    <div className="p-4 bg-paper border border-[var(--color-hairline)] space-y-3 animate-fade-in font-mono text-xs">
-                      
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-ink font-bold uppercase tracking-[0.16em]">
-                          Dados do Cartão de Crédito
-                        </span>
-                        <span className="px-2 py-0.5 bg-paper-2 border border-[var(--color-hairline)] text-muted text-[10px] font-bold uppercase tracking-[0.12em]">
-                          {getCardBrand(cardNumber)}
-                        </span>
-                      </div>
-
-                      {/* Card Number Input */}
-                      <div className="space-y-1">
-                        <label className="text-[11px] text-muted">Número do Cartão:</label>
-                        <div className="relative">
-                          <input
-                            type="text"
-                            maxLength={23}
-                            value={cardNumber}
-                            onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-                            placeholder="0000 0000 0000 0000"
-                            className="w-full px-3 py-2.5 bg-card border border-rule text-ink font-mono text-xs tracking-wider focus:outline-none focus:border-accent pl-9"
-                          />
-                          <CreditCard className="w-4 h-4 text-muted absolute left-3 top-3 pointer-events-none" />
-                        </div>
-                      </div>
-
-                      {/* Cardholder Name */}
-                      <div className="space-y-1">
-                        <label className="text-[11px] text-muted">Nome impresso no Cartão:</label>
-                        <input
-                          type="text"
-                          value={cardHolder}
-                          onChange={(e) => setCardHolder(e.target.value.toUpperCase())}
-                          placeholder="EX: CARLOS E MENDES"
-                          className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-accent"
-                        />
-                      </div>
-
-                      {/* Expiry, CVC & Installments Grid */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        <div className="space-y-1">
-                          <label className="text-[11px] text-muted">Validade (MM/AA):</label>
-                          <input
-                            type="text"
-                            maxLength={5}
-                            value={cardExpiry}
-                            onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
-                            placeholder="12/28"
-                            className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-accent text-center"
-                          />
-                        </div>
-
-                        <div className="space-y-1">
-                          <label className="text-[11px] text-muted">CVC / CVV:</label>
-                          <input
-                            type="password"
-                            maxLength={4}
-                            value={cardCvc}
-                            onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                            placeholder="123"
-                            className="w-full px-3 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-accent text-center tracking-widest"
-                          />
-                        </div>
-
-                        <div className="space-y-1 col-span-2 sm:col-span-1">
-                          <label className="text-[11px] text-muted">Parcelas:</label>
-                          <select
-                            value={installments}
-                            onChange={(e) => setInstallments(Number(e.target.value))}
-                            className="w-full px-2 py-2 bg-card border border-rule text-ink font-mono text-xs focus:outline-none focus:border-accent cursor-pointer"
-                          >
-                            <option value={1}>1x à vista (R$ {((selectedCheckoutItem.priceInCents) / 100).toFixed(2)})</option>
-                            <option value={2}>2x de R$ {((selectedCheckoutItem.priceInCents) / 200).toFixed(2)}</option>
-                            <option value={3}>3x de R$ {((selectedCheckoutItem.priceInCents) / 300).toFixed(2)}</option>
-                            <option value={6}>6x de R$ {((selectedCheckoutItem.priceInCents) / 600).toFixed(2)}</option>
-                            <option value={10}>10x de R$ {((selectedCheckoutItem.priceInCents) / 1000).toFixed(2)}</option>
-                            <option value={12}>12x de R$ {((selectedCheckoutItem.priceInCents) / 1200).toFixed(2)}</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      {/* Test credentials helper */}
-                      <div className="p-2 bg-paper-2 border border-[var(--color-hairline)] text-[10px] text-muted flex items-center justify-between">
-                        <span>Cartão de Validação / Testes Stripe:</span>
-                        <code className="text-ink font-bold">4242 4242 4242 4242</code>
-                      </div>
-
-                      <button
-                        onClick={handleProcessDirectCardPayment}
-                        disabled={isProcessingStripe}
-                        className={`w-full py-3.5 font-mono font-bold text-[11px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors ${
-                          isProcessingStripe
-                            ? 'bg-rule text-ink cursor-wait'
-                            : 'bg-ink text-paper hover:bg-accent cursor-pointer'
-                        }`}
-                      >
-                        {isProcessingStripe ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Validando Cartão no Stripe...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="w-4 h-4" />
-                            <span>
-                              Pagar {selectedCheckoutItem.promotionalPrice} via Stripe
-                            </span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  
                 </div>
 
                 {/* Error Banner */}
