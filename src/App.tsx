@@ -31,6 +31,8 @@ import { ServiceVitrineScreen } from './components/ServiceVitrineScreen';
 import { CheckoutSuccessModal } from './components/CheckoutSuccessModal';
 import { VideoEditorPro } from './components/VideoEditorPro';
 import { CreatorStudio } from './components/CreatorStudio';
+import TechBackground from './components/TechBackground';
+import { ScrollProgress } from './motion';
 import { useFirebase } from './contexts/FirebaseContext';
 
 export default function App() {
@@ -144,10 +146,16 @@ export default function App() {
   // View: Vitrine publica de oferta de servicos (/vitrine) — sem login
   if (currentPath === '/vitrine') {
     return (
-      <ServiceVitrineScreen
-        onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage}
-        onNavigate={navigate}
-      />
+      <div className="site-tinta relative min-h-screen bg-transparent text-ink font-sans">
+        <TechBackground />
+        <ScrollProgress />
+        <div className="relative z-10">
+          <ServiceVitrineScreen
+            onOpenWhatsAppWithMessage={handleOpenWhatsAppWithMessage}
+            onNavigate={navigate}
+          />
+        </div>
+      </div>
     );
   }
 
@@ -205,8 +213,11 @@ export default function App() {
 
   // View: Public Visitor Landing Page (focoemdados.com.br)
   return (
-    <div className="site-paper min-h-screen bg-paper text-ink font-sans selection:bg-crimson/15 selection:text-ink">
-      
+    <div className="site-tinta relative min-h-screen bg-transparent text-ink font-sans selection:bg-accent/25 selection:text-ink">
+      {/* Fundo tecnologico: glow + grelha + rede de nos (fixo, atras de tudo) */}
+      <TechBackground />
+      <ScrollProgress />
+
       {/* Header Navbar */}
       <Header 
         activeTab={activeTab} 
@@ -217,7 +228,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="pt-20">
+      <main className="relative z-10 pt-20">
         <AnimatePresence mode="wait">
           {/* Main Landing View (Soluções & Presença Digital) */}
           {activeTab === 'solucoes' && (
@@ -366,12 +377,12 @@ export default function App() {
 
       {/* Stripe Cancelled Toast Notification */}
       {checkoutCancelledNotice && (
-        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 border px-5 py-3 text-[11px] animate-fade-in" style={{ backgroundColor: '#060605', color: '#FBF9F4', borderColor: '#060605', borderRadius: 0, fontFamily: '"Geist Mono", monospace', letterSpacing: '0.04em' }}>
+        <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 border px-5 py-3 text-[11px] animate-fade-in" style={{ backgroundColor: 'var(--color-ink)', color: 'var(--color-paper)', borderColor: 'var(--color-ink)', borderRadius: 0, fontFamily: '"Geist Mono", monospace', letterSpacing: '0.04em' }}>
           <span>O checkout Stripe foi cancelado. Seus dados estão seguros e você pode retomar a qualquer momento.</span>
           <button 
             onClick={() => setCheckoutCancelledNotice(false)} 
             className="font-bold cursor-pointer"
-            style={{ color: '#FBF9F4', textDecoration: 'underline' }}
+            style={{ color: 'var(--color-paper)', textDecoration: 'underline' }}
           >
             OK
           </button>

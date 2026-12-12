@@ -8,6 +8,7 @@ import {
   ArrowDown,
   ExternalLink,
 } from 'lucide-react';
+import { LineMaskTitle, Reveal, ScrambleText, Spotlight, StaggerGroup, StaggerItem } from '../motion';
 
 interface ServiceVitrineScreenProps {
   onOpenWhatsAppWithMessage?: (customMessage?: string) => void;
@@ -19,11 +20,11 @@ const SUPPORT_EMAIL = 'atendimento@focoemdados.com.br';
 const FREE_ROW_LIMIT = 100;
 const PRO_PRICE_CENTS = 2990;
 
-const INK = '#060605';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const RULE = '#C7C7BF';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const RULE = 'var(--color-rule)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -266,12 +267,17 @@ export function ServiceVitrineScreen({
   return (
     <div
       className="min-h-screen w-full"
-      style={{ ...MONO, backgroundColor: PAPER, color: INK }}
+      style={{ ...MONO, backgroundColor: 'transparent', color: INK }}
     >
       {/* ---- Barra superior ---- */}
       <header
         className="sticky top-0 z-40"
-        style={{ ...hairline({ borderWidth: 0, borderBottomWidth: 1 }), backgroundColor: PAPER }}
+        style={{
+          ...hairline({ borderWidth: 0, borderBottomWidth: 1 }),
+          backgroundColor: 'rgba(11,14,15,0.86)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+        }}
       >
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
           <div className="flex items-baseline gap-3">
@@ -308,7 +314,7 @@ export function ServiceVitrineScreen({
             <button
               type="button"
               onClick={() => openWhatsApp('Olá Luciano! Vim pela vitrine de serviços do focoemdados.com.br e quero falar sobre BI, MicroSaaS, sites ou prospecção B2B.')}
-              className="flex items-center gap-2 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-white"
+              className="flex items-center gap-2 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-paper)]"
               style={{ ...hairline({ borderWidth: 1, borderColor: ACCENT }), backgroundColor: ACCENT, borderRadius: 0 }}
             >
               <MessageCircle className="h-3.5 w-3.5" />
@@ -326,18 +332,18 @@ export function ServiceVitrineScreen({
             style={hairline({ borderWidth: 0, borderBottomWidth: 1, borderRightWidth: 1 })}
           >
             <p className="text-[11px] uppercase tracking-[0.22em]" style={{ color: ACCENT }}>
-              FIG. 01 · Motor de BI por Planilha
+              <ScrambleText text="FIG. 01 · Motor de BI por Planilha" />
             </p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.18em]" style={{ color: MUTED }}>
               XLSX · CSV · Tempo real
             </p>
 
-            <h1
+            <LineMaskTitle
+              as="h1"
               className="mt-6 text-[34px] leading-[1.05] font-semibold sm:text-[46px]"
               style={{ ...DISPLAY, letterSpacing: '-0.02em', maxWidth: '18ch' }}
-            >
-              Suba sua planilha. Enxergue seus dados.
-            </h1>
+              lines={['Suba sua planilha.', 'Enxergue seus dados.']}
+            />
 
             <p className="mt-5 max-w-[62ch] text-[13px] leading-[1.7]" style={{ color: MUTED }}>
               Transforme arquivos .xlsx e .csv em relatórios interativos sem licenças caras, e expanda
@@ -362,7 +368,7 @@ export function ServiceVitrineScreen({
                 borderWidth: 1,
                 borderStyle: isDragging ? 'dashed' : 'solid',
                 borderColor: isDragging ? ACCENT : RULE,
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'var(--color-card)',
                 borderRadius: 0,
               })}
             >
@@ -385,7 +391,7 @@ export function ServiceVitrineScreen({
                   : 'Arraste seu arquivo ou clique para testar grátis até 100 linhas.'}
               </span>
               {pickedFile && withinFreeLimit && (
-                <span className="text-[11px] uppercase tracking-[0.14em]" style={{ color: '#15803D' }}>
+                <span className="text-[11px] uppercase tracking-[0.14em]" style={{ color: 'var(--color-success)' }}>
                   Dentro do limite do plano grátis
                 </span>
               )}
@@ -406,7 +412,7 @@ export function ServiceVitrineScreen({
               <button
                 type="button"
                 onClick={() => openWhatsApp(PLANS[0].message)}
-                className="flex items-center gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-white"
+                className="flex items-center gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-[var(--color-paper)]"
                 style={{ backgroundColor: INK, borderRadius: 0 }}
               >
                 Testar grátis
@@ -507,16 +513,16 @@ export function ServiceVitrineScreen({
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-px md:grid-cols-3" style={{ backgroundColor: RULE }}>
+          <StaggerGroup className="mt-10 grid grid-cols-1 gap-px md:grid-cols-3" style={{ backgroundColor: RULE }} amount={0.15}>
             {PLANS.map((plan) => (
-              <div
-                key={plan.code}
-                className="flex flex-col px-6 py-8 md:px-8"
-                style={{
-                  backgroundColor: plan.highlight ? '#FFFFFF' : PAPER,
-                  color: INK,
-                }}
-              >
+              <StaggerItem key={plan.code} className="flex">
+                <Spotlight
+                  className={`relative flex h-full w-full flex-col px-6 py-8 md:px-8 ${plan.highlight ? 'rim-hover' : ''}`}
+                  style={{
+                    backgroundColor: plan.highlight ? 'var(--color-card)' : 'rgba(13,16,17,0.55)',
+                    color: INK,
+                  }}
+                >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11px] uppercase tracking-[0.2em]">{plan.code}</span>
                   <span className="text-[10px] uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
@@ -553,15 +559,16 @@ export function ServiceVitrineScreen({
                   className="mt-8 flex items-center justify-center gap-2 px-4 py-3 text-[11px] uppercase tracking-[0.16em]"
                   style={
                     plan.highlight
-                      ? { backgroundColor: INK, color: '#FFFFFF', borderRadius: 0 }
+                      ? { backgroundColor: INK, color: 'var(--color-paper)', borderRadius: 0 }
                       : { ...hairline({ borderWidth: 1, borderRadius: 0 }), backgroundColor: 'transparent', color: INK }
                   }
                 >
                   {plan.subscribe && isSubscribing ? 'Abrindo checkout…' : plan.cta}
                 </button>
-              </div>
+                </Spotlight>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           {checkoutNote && (
             <p
@@ -594,7 +601,7 @@ export function ServiceVitrineScreen({
               <article
                 key={service.index}
                 className="flex flex-col p-7"
-                style={{ backgroundColor: '#FFFFFF', color: INK }}
+                style={{ backgroundColor: 'var(--color-card)', color: INK }}
               >
                 <div className="flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.16em]">
                   <span>
@@ -715,7 +722,7 @@ export function ServiceVitrineScreen({
               <button
                 type="button"
                 onClick={() => openWhatsApp('Olá Luciano! Vim pela vitrine do focoemdados.com.br e quero fechar um serviço.')}
-                className="flex items-center gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-white"
+                className="flex items-center gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-[var(--color-paper)]"
                 style={{ backgroundColor: ACCENT, borderRadius: 0 }}
               >
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -735,7 +742,7 @@ export function ServiceVitrineScreen({
       </main>
 
       {/* ---- Rodapé ---- */}
-      <footer style={hairline({ borderWidth: 0, borderTopWidth: 1, backgroundColor: '#F0EEE9' })}>
+      <footer style={hairline({ borderWidth: 0, borderTopWidth: 1, backgroundColor: 'var(--color-paper-2)' })}>
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-0 px-6 md:grid-cols-4">
           <div className="py-10 pr-6" style={hairline({ borderWidth: 0, borderRightWidth: 1 })}>
             <p className="text-[13px] font-semibold uppercase tracking-[0.18em]" style={DISPLAY}>

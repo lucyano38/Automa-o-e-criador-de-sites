@@ -58,6 +58,14 @@ type RevealProps = {
   as?: 'div' | 'section' | 'li' | 'span' | 'article';
 };
 
+const MOTION_TAGS = {
+  div: motion.div,
+  section: motion.section,
+  li: motion.li,
+  span: motion.span,
+  article: motion.article,
+} as const;
+
 export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
@@ -68,9 +76,9 @@ export const Reveal: React.FC<RevealProps> = ({
   as = 'div',
 }) => {
   const reduce = useReducedMotion();
-  const Tag = motion[as];
+  const Tag = MOTION_TAGS[as];
+  const Plain = as as any;
   if (reduce) {
-    const Plain = as as any;
     return <Plain className={className}>{children}</Plain>;
   }
   return (
@@ -93,13 +101,15 @@ export const Reveal: React.FC<RevealProps> = ({
 export const StaggerGroup: React.FC<{
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   amount?: number;
-}> = ({ children, className = '', amount = 0.2 }) => {
+}> = ({ children, className = '', style, amount = 0.2 }) => {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) return <div className={className} style={style}>{children}</div>;
   return (
     <motion.div
       className={className}
+      style={style}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount }}
@@ -140,18 +150,20 @@ export const LineMaskTitle: React.FC<{
   lineClassName?: string;
   style?: React.CSSProperties;
   delay?: number;
-}> = ({ lines, className = '', lineClassName = '', style, delay = 0 }) => {
+  as?: 'h1' | 'h2' | 'h3';
+}> = ({ lines, className = '', lineClassName = '', style, delay = 0, as = 'h2' }) => {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
+  const Heading = as;
   return (
-    <h2 ref={ref} className={`${className} ${inView || reduce ? 'is-in' : ''} line-mask`} style={style}>
+    <Heading ref={ref} className={`${className} ${inView || reduce ? 'is-in' : ''} line-mask`} style={style}>
       {lines.map((line, i) => (
         <span key={i} className={lineClassName}>
           <span style={reduce ? undefined : { transitionDelay: `${delay + i * 90}ms` }}>{line}</span>
         </span>
       ))}
-    </h2>
+    </Heading>
   );
 };
 
@@ -309,7 +321,7 @@ export const Tilt: React.FC<{
   const py = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), { stiffness: 180, damping: 20 });
   const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), { stiffness: 180, damping: 20 });
-  const glare = useTransform(
+  const glareBg = useTransform(
     [px, py],
     ([gx, gy]: number[]) =>
       `radial-gradient(220px circle at ${gx * 100}% ${gy * 100}%, rgba(250,189,0,0.13), transparent 65%)`,
@@ -349,7 +361,7 @@ export const Tilt: React.FC<{
           <motion.span
             aria-hidden
             className="pointer-events-none absolute inset-0"
-            style={{ background: glare, opacity: glareOpacity }}
+            style={{ background: glareBg, opacity: glareOpacity }}
           />
         ) : null}
       </motion.div>
@@ -364,9 +376,10 @@ export const Tilt: React.FC<{
 export const Spotlight: React.FC<{
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   radius?: number;
   color?: string;
-}> = ({ children, className = '', radius = 340, color = 'rgba(250,189,0,0.14)' }) => {
+}> = ({ children, className = '', style, radius = 340, color = 'rgba(250,189,0,0.14)' }) => {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -380,6 +393,7 @@ export const Spotlight: React.FC<{
     <div
       ref={ref}
       className={className}
+      style={style}
       onMouseMove={(event) => {
         if (reduce || !ref.current) return;
         const box = ref.current.getBoundingClientRect();
@@ -400,8 +414,38 @@ export function useParallax(distance = 40) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const reduce = useReducedMotion();
+  const flat = useMotionValue(0);
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
-  return { ref, y: reduce ? useMotionValue(0) : y };
+  return { ref, y: reduce ? flat : y };
+}
+
+/* ------------------------------------------------------------
+   useScrollProgress: 0..1 do documento, para linhas e efeitos
+   ligados ao scroll (o ScrollProgress acima faz a mesma coisa
+   com MotionValue; aqui devolve numero para usar em estilo).
+   ------------------------------------------------------------ */
+export function useScrollProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return progress;
 }
 
 /* ------------------------------------------------------------

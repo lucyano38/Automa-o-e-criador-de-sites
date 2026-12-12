@@ -12,25 +12,25 @@ import {
   Phone
 } from 'lucide-react';
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const PAPER_2 = '#F3F0E8';
-const CARD = '#FFFFFF';
-const RULE = '#C7C7BF';
-const HAIR = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const PAPER_2 = 'var(--color-paper-2)';
+const CARD = 'var(--color-card)';
+const RULE = 'var(--color-rule)';
+const HAIR = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
 
-/** Fio de 1px #C7C7BF para separar linhas. */
+/** Fio de 1px var(--color-rule) para separar linhas. */
 function wire(style: React.CSSProperties = {}): React.CSSProperties {
   return { borderColor: RULE, borderStyle: 'solid', ...style };
 }
 
-/** Borda de cartão: 1px #E4E0D5, canto 0, sem sombra. */
+/** Borda de cartão: 1px var(--color-hairline), canto 0, sem sombra. */
 const cardStyle: React.CSSProperties = {
   border: `1px solid ${HAIR}`,
   borderRadius: 0,
@@ -38,7 +38,7 @@ const cardStyle: React.CSSProperties = {
 };
 
 const fieldClass =
-  'w-full rounded-none border border-[#E4E0D5] bg-white px-4 py-3 text-[13px] text-[#060605] placeholder-[#8B8880] focus:border-[#B62419] focus:outline-none';
+  'w-full rounded-none border border-[var(--color-hairline)] bg-[var(--color-card)] px-4 py-3 text-[13px] text-[var(--color-ink)] placeholder-[var(--color-muted)] focus:border-[var(--color-accent)] focus:outline-none';
 
 const labelClass = 'block text-[10px] uppercase tracking-[0.16em]';
 
@@ -71,7 +71,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
       transition={{ duration: 1.0, ease: 'easeOut' }}
       id="contato" 
       className="relative py-16 sm:py-20"
-      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: PAPER, color: INK }}
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: 'transparent', color: INK }}
     >
       <div className="mx-auto max-w-[1280px] px-6">
 
@@ -118,7 +118,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                 {/* WhatsApp Direto */}
                 <button
                   onClick={() => onOpenWhatsAppWithMessage('Olá Luciano! Vi seu site e gostaria de conversar sobre um projeto.')}
-                  className="group flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[#F3F0E8]"
+                  className="group flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[var(--color-card-2)]"
                   style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
                 >
                   <span className="flex items-center gap-3">
@@ -140,7 +140,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                   href="https://www.linkedin.com/in/luciano-tavares41"
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#F3F0E8]"
+                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[var(--color-card-2)]"
                   style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
                 >
                   <span className="flex items-center gap-3">
@@ -160,7 +160,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                 {/* E-mail profissional */}
                 <a
                   href="mailto:atendimento@focoemdados.com.br"
-                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#F3F0E8]"
+                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[var(--color-card-2)]"
                   style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
                 >
                   <span className="flex items-center gap-3">
@@ -180,7 +180,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                 {/* E-mail de suporte */}
                 <a
                   href="mailto:lucyano.pci@gmail.com"
-                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#F3F0E8]"
+                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[var(--color-card-2)]"
                   style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
                 >
                   <span className="flex items-center gap-3">
@@ -402,7 +402,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenWhatsAppWi
                   <button
                     type="submit"
                     className="flex w-full min-h-[48px] cursor-pointer items-center justify-center gap-2.5 px-6 py-4 text-[11px] uppercase tracking-[0.16em] transition-opacity hover:opacity-90"
-                    style={{ ...MONO, backgroundColor: ACCENT, color: '#FFFFFF', borderRadius: 0 }}
+                    style={{ ...MONO, backgroundColor: ACCENT, color: 'var(--color-paper)', borderRadius: 0 }}
                   >
                     <MessageSquare className="h-4 w-4" />
                     <span>Enviar para Luciano no WhatsApp</span>

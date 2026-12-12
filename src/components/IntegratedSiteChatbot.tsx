@@ -139,15 +139,15 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
       const parts = cleanLine.split(/(\*\*.*?\*\*)/g);
       const formattedParts = parts.map((part, pIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={pIdx} className="text-white font-bold">{part.slice(2, -2)}</strong>;
+          return <strong key={pIdx} className="text-[var(--color-paper)] font-bold">{part.slice(2, -2)}</strong>;
         }
         return part;
       });
 
       if (isBullet) {
         return (
-          <div key={lIdx} className="my-0.5 flex items-start gap-1.5" style={{ color: '#2A2823' }}>
-            <span className="mt-0.5 select-none text-xs font-bold" style={{ color: '#B62419' }}>—</span>
+          <div key={lIdx} className="my-0.5 flex items-start gap-1.5" style={{ color: 'var(--color-ink-2)' }}>
+            <span className="mt-0.5 select-none text-xs font-bold" style={{ color: 'var(--color-accent)' }}>—</span>
             <span className="flex-1">{formattedParts}</span>
           </div>
         );
@@ -172,28 +172,28 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
       {isOpen && (
         <div
             className="w-[90vw] sm:w-[440px] h-[580px] max-h-[85vh] mb-4 flex animate-fade-in flex-col overflow-hidden"
-            style={{ backgroundColor: '#FBF9F4', border: '1px solid #060605', borderRadius: 0, boxShadow: '0 18px 40px rgba(6,6,5,0.14)', color: '#060605' }}
+            style={{ backgroundColor: 'var(--color-paper)', border: '1px solid var(--color-ink)', borderRadius: 0, boxShadow: '0 18px 40px rgba(0,0,0,0.14)', color: 'var(--color-ink)' }}
           >
           
           {/* Top Bar */}
-          <div className="flex items-center justify-between p-4" style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #E4E0D5' }}>
+          <div className="flex items-center justify-between p-4" style={{ backgroundColor: 'var(--color-card)', borderBottom: '1px solid var(--color-hairline)' }}>
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="flex h-10 w-10 items-center justify-center" style={{ backgroundColor: '#060605', color: '#FBF9F4', borderRadius: 0 }}>
-                  <div className="flex h-full w-full items-center justify-center font-bold" style={{ backgroundColor: '#060605', color: '#FBF9F4' }}>
+                <div className="flex h-10 w-10 items-center justify-center" style={{ backgroundColor: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 0 }}>
+                  <div className="flex h-full w-full items-center justify-center font-bold" style={{ backgroundColor: 'var(--color-ink)', color: 'var(--color-paper)' }}>
                     <Bot className="w-5 h-5" />
                   </div>
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-3 w-3 animate-pulse" style={{ backgroundColor: '#B62419', border: '2px solid #FFFFFF' }}></div>
+                <div className="absolute -bottom-1 -right-1 h-3 w-3 animate-pulse" style={{ backgroundColor: 'var(--color-accent)', border: '2px solid var(--color-card)' }}></div>
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h4 className="text-[14px] font-bold" style={{ color: '#060605', fontFamily: '"Archivo", sans-serif' }}>Consultor IA Oficial</h4>
-                  <span className="px-1.5 py-0.5 uppercase" style={{ fontFamily: '"Geist Mono", monospace', fontSize: 9, letterSpacing: '0.14em', color: '#B62419', border: '1px solid #E4E0D5', borderRadius: 0 }}>
+                  <h4 className="text-[14px] font-bold" style={{ color: 'var(--color-ink)', fontFamily: '"Archivo", sans-serif' }}>Consultor IA Oficial</h4>
+                  <span className="px-1.5 py-0.5 uppercase" style={{ fontFamily: '"Geist Mono", monospace', fontSize: 9, letterSpacing: '0.14em', color: 'var(--color-accent)', border: '1px solid var(--color-hairline)', borderRadius: 0 }}>
                     GEMINI
                   </span>
                 </div>
-                <p className="text-[10px] font-mono" style={{ color: '#5E615A' }}>
+                <p className="text-[10px] font-mono" style={{ color: 'var(--color-muted)' }}>
                   Foco em Dados · Responde qualquer dúvida
                 </p>
               </div>
@@ -202,14 +202,14 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => onOpenWhatsAppWithMessage('Olá! Estava no chat do Foco em Dados e gostaria de tirar uma dúvida personalizada.')}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:border-[#B62419] hover:text-[#B62419]" style={{ backgroundColor: '#F3F0E8', border: '1px solid #E4E0D5', color: '#060605', borderRadius: 0 }}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]" style={{ backgroundColor: 'var(--color-paper-2)', border: '1px solid var(--color-hairline)', color: 'var(--color-ink)', borderRadius: 0 }}
                 title="Falar no WhatsApp"
               >
                 <MessageSquare className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:border-[#060605] hover:text-[#060605]" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E4E0D5', color: '#5E615A', borderRadius: 0 }}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]" style={{ backgroundColor: 'var(--color-card)', border: '1px solid var(--color-hairline)', color: 'var(--color-muted)', borderRadius: 0 }}
                 title="Fechar Chat"
               >
                 <X className="w-4 h-4" />
@@ -218,12 +218,12 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
           </div>
 
           {/* Quick Questions Chips */}
-          <div className="flex gap-2 overflow-x-auto px-4 py-2.5" style={{ backgroundColor: '#FBF9F4', borderBottom: '1px solid #E4E0D5' }}>
+          <div className="flex gap-2 overflow-x-auto px-4 py-2.5" style={{ backgroundColor: 'var(--color-paper)', borderBottom: '1px solid var(--color-hairline)' }}>
             {SUGGESTED_QUESTIONS.map((q, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSendMessage(q)}
-                className="shrink-0 cursor-pointer whitespace-nowrap px-3 py-1.5 transition-colors hover:border-[#060605] hover:text-[#060605]" style={{ fontFamily: '"Geist Mono", monospace', fontSize: 10, letterSpacing: '0.06em', color: '#5E615A', backgroundColor: '#FFFFFF', border: '1px solid #C7C7BF', borderRadius: 0 }}
+                className="shrink-0 cursor-pointer whitespace-nowrap px-3 py-1.5 transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]" style={{ fontFamily: '"Geist Mono", monospace', fontSize: 10, letterSpacing: '0.06em', color: 'var(--color-muted)', backgroundColor: 'var(--color-card)', border: '1px solid var(--color-rule)', borderRadius: 0 }}
               >
                 {q}
               </button>
@@ -241,20 +241,20 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
                   className={`max-w-[88%] p-3.5 leading-relaxed ${
                     m.sender === 'user'
                       ? 'bg-ink text-paper font-medium'
-                      : 'bg-card text-ink-2 border border-[#E4E0D5] border-l-2 border-l-crimson'
+                      : 'bg-card text-ink-2 border border-[var(--color-hairline)] border-l-2 border-l-accent'
                   }`}
                 >
                   {renderFormattedText(m.text)}
                 </div>
-                <span className="px-1 pt-1 font-mono" style={{ fontSize: 9, color: '#5E615A' }}>
+                <span className="px-1 pt-1 font-mono" style={{ fontSize: 9, color: 'var(--color-muted)' }}>
                   {m.time}
                 </span>
               </div>
             ))}
 
             {isLoading && (
-              <div className="flex max-w-[80%] items-center gap-2 p-3 font-mono text-xs" style={{ backgroundColor: '#F3F0E8', border: '1px solid #E4E0D5', color: '#5E615A', borderRadius: 0 }}>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" style={{ color: '#B62419' }} />
+              <div className="flex max-w-[80%] items-center gap-2 p-3 font-mono text-xs" style={{ backgroundColor: 'var(--color-paper-2)', border: '1px solid var(--color-hairline)', color: 'var(--color-muted)', borderRadius: 0 }}>
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" style={{ color: 'var(--color-accent)' }} />
                 <span>Processando resposta com Gemini...</span>
               </div>
             )}
@@ -263,7 +263,7 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
           </div>
 
           {/* Direct Action Links within Chat */}
-          <div className="flex items-center justify-between px-4 py-2 font-mono text-[11px]" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #E4E0D5' }}>
+          <div className="flex items-center justify-between px-4 py-2 font-mono text-[11px]" style={{ backgroundColor: 'var(--color-card)', borderTop: '1px solid var(--color-hairline)' }}>
             <button
               onClick={() => {
                 const el = document.getElementById('servicos-precos');
@@ -271,7 +271,7 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
                 else if (onNavigateToPlans) onNavigateToPlans();
                 setIsOpen(false);
               }}
-              className="flex cursor-pointer items-center gap-1.5 font-bold transition-colors hover:opacity-70" style={{ color: '#B62419', fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.04em' }}
+              className="flex cursor-pointer items-center gap-1.5 font-bold transition-colors hover:opacity-70" style={{ color: 'var(--color-accent)', fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.04em' }}
             >
               <CreditCard className="w-3.5 h-3.5" />
               <span>Ver Preços (Stripe)</span>
@@ -279,7 +279,7 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
 
             <button
               onClick={() => onOpenWhatsAppWithMessage('Olá! Estava navegando pelo site e gostaria de solicitar um atendimento.')}
-              className="flex cursor-pointer items-center gap-1.5 font-bold transition-colors hover:opacity-70" style={{ color: '#060605', fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.04em' }}
+              className="flex cursor-pointer items-center gap-1.5 font-bold transition-colors hover:opacity-70" style={{ color: 'var(--color-ink)', fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.04em' }}
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Falar no WhatsApp</span>
@@ -292,19 +292,19 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
               e.preventDefault();
               handleSendMessage();
             }}
-            className="flex items-center gap-2 p-3" style={{ backgroundColor: '#FBF9F4', borderTop: '1px solid #E4E0D5' }}
+            className="flex items-center gap-2 p-3" style={{ backgroundColor: 'var(--color-paper)', borderTop: '1px solid var(--color-hairline)' }}
           >
             <input
               type="text"
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               placeholder="Pergunte qualquer dúvida técnica ou comercial..."
-              className="flex-1 px-4 py-2.5 text-xs focus:outline-none focus:border-[#B62419]" style={{ backgroundColor: '#FFFFFF', border: '1px solid #C7C7BF', color: '#060605', borderRadius: 0, fontFamily: '"Archivo", sans-serif' }}
+              className="flex-1 px-4 py-2.5 text-xs focus:outline-none focus:border-[var(--color-accent)]" style={{ backgroundColor: 'var(--color-card)', border: '1px solid var(--color-rule)', color: 'var(--color-ink)', borderRadius: 0, fontFamily: '"Archivo", sans-serif' }}
             />
             <button
               type="submit"
               disabled={isLoading || !inputMessage.trim()}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center font-bold transition-opacity disabled:cursor-not-allowed disabled:opacity-40 hover:opacity-85" style={{ backgroundColor: '#060605', color: '#FBF9F4', borderRadius: 0 }}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center font-bold transition-opacity disabled:cursor-not-allowed disabled:opacity-40 hover:opacity-85" style={{ backgroundColor: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 0 }}
             >
               <Send className="w-4 h-4" />
             </button>
@@ -316,19 +316,19 @@ export const IntegratedSiteChatbot: React.FC<IntegratedSiteChatbotProps> = ({
       {/* Floating Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative flex cursor-pointer items-center gap-3 p-3.5 transition-opacity hover:opacity-90 sm:px-5 sm:py-3.5 uppercase" style={{ backgroundColor: '#060605', color: '#FBF9F4', borderRadius: 0, fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.14em' }}
+        className="group relative flex cursor-pointer items-center gap-3 p-3.5 transition-opacity hover:opacity-90 sm:px-5 sm:py-3.5 uppercase" style={{ backgroundColor: 'var(--color-ink)', color: 'var(--color-paper)', borderRadius: 0, fontFamily: '"Geist Mono", monospace', fontSize: 11, letterSpacing: '0.14em' }}
         title="Assistente IA Oficial · Responde qualquer dúvida"
       >
         <div className="relative">
           <Bot className="w-5 h-5" />
-          <span className="absolute -top-1 -right-1 h-2.5 w-2.5 animate-ping" style={{ backgroundColor: '#B62419' }}></span>
+          <span className="absolute -top-1 -right-1 h-2.5 w-2.5 animate-ping" style={{ backgroundColor: 'var(--color-accent)' }}></span>
         </div>
 
         <span className="hidden sm:inline">
           {isOpen ? 'Fechar Assistente' : 'Pergunte Qualquer Coisa · IA'}
         </span>
 
-        <Sparkles className="hidden w-4 w-4 sm:inline" style={{ color: '#B62419' }} />
+        <Sparkles className="hidden w-4 w-4 sm:inline" style={{ color: 'var(--color-accent)' }} />
       </button>
 
     </div>

@@ -18,13 +18,13 @@ interface FooterProps {
   isOwner?: boolean;
 }
 
-const INK = '#060605';
-const PAPER = '#FBF9F4';
-const PAPER_2 = '#F3F0E8';
-const ACCENT = '#B62419';
-const RULE = '#C7C7BF';
-const HAIRLINE = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const PAPER = 'var(--color-paper)';
+const PAPER_2 = 'var(--color-paper-2)';
+const ACCENT = 'var(--color-accent)';
+const RULE = 'var(--color-rule)';
+const HAIRLINE = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO: React.CSSProperties = {
   fontFamily: '"Geist Mono", "JetBrains Mono", monospace',
@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
               </div>
             </div>
 
-            <p className="max-w-sm text-[13px] leading-[1.65]" style={{ color: '#2A2823' }}>
+            <p className="max-w-sm text-[13px] leading-[1.65]" style={{ color: 'var(--color-ink-2)' }}>
               Presença digital, planilhas que viram decisão e automação comercial para empresas que
               querem vender com método. Projeto por projeto, com escopo e prazo definidos antes de começar.
             </p>
@@ -178,17 +178,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
             </h4>
             <ul className="space-y-3">
               <li>
-                <button onClick={() => handleNavLink('home')} className="cursor-pointer hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => handleNavLink('home')} className="cursor-pointer hover:text-[var(--color-accent)]" style={linkStyle}>
                   Início
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavLink('planos')} className="cursor-pointer hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => handleNavLink('planos')} className="cursor-pointer hover:text-[var(--color-accent)]" style={linkStyle}>
                   Serviços &amp; planos
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavLink('vitrine')} className="flex cursor-pointer items-center gap-2 hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => handleNavLink('vitrine')} className="flex cursor-pointer items-center gap-2 hover:text-[var(--color-accent)]" style={linkStyle}>
                   <span>Vitrine de serviços</span>
                   <span className="px-1.5 py-0.5 text-[9px]" style={{ ...MONO, color: INK, border: `1px solid ${RULE}`, fontSize: 9, letterSpacing: '0.1em' }}>
                     Público
@@ -196,7 +196,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavLink('dashboard')} className="flex cursor-pointer items-center gap-2 hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => handleNavLink('dashboard')} className="flex cursor-pointer items-center gap-2 hover:text-[var(--color-accent)]" style={linkStyle}>
                   <span>Painel do titular</span>
                   <span className="px-1.5 py-0.5 text-[9px]" style={{ ...MONO, color: ACCENT, border: `1px solid ${HAIRLINE}`, fontSize: 9, letterSpacing: '0.1em' }}>
                     Acesso
@@ -204,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavLink('growth')} className="cursor-pointer hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => handleNavLink('growth')} className="cursor-pointer hover:text-[var(--color-accent)]" style={linkStyle}>
                   Prospecção B2B
                 </button>
               </li>
@@ -218,12 +218,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
             </h4>
             <ul className="space-y-3">
               <li>
-                <button onClick={() => setActiveModal('termos')} className="cursor-pointer hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => setActiveModal('termos')} className="cursor-pointer hover:text-[var(--color-accent)]" style={linkStyle}>
                   Termos de serviço
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveModal('privacidade')} className="cursor-pointer hover:text-[#060605]" style={linkStyle}>
+                <button onClick={() => setActiveModal('privacidade')} className="cursor-pointer hover:text-[var(--color-accent)]" style={linkStyle}>
                   Política de privacidade
                 </button>
               </li>
@@ -248,8 +248,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
                   target="_blank"
                   rel="noreferrer"
                   title={title}
-                  className="flex h-10 w-10 items-center justify-center transition-colors hover:border-[#060605] hover:text-[#060605]"
-                  style={{ border: `1px solid ${RULE}`, color: MUTED, borderRadius: 0, backgroundColor: '#FFFFFF' }}
+                  className="flex h-10 w-10 items-center justify-center transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  style={{ border: `1px solid ${RULE}`, color: MUTED, borderRadius: 0, backgroundColor: 'var(--color-card)' }}
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -260,7 +260,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
         </div>
 
         {/* Aviso legal */}
-        <div className="p-6 sm:p-7" style={{ backgroundColor: '#FFFFFF', border: `1px solid ${HAIRLINE}`, borderRadius: 0 }}>
+        <div className="p-6 sm:p-7" style={{ backgroundColor: 'var(--color-card)', border: `1px solid ${HAIRLINE}`, borderRadius: 0 }}>
           <div className="flex flex-col items-start gap-4 sm:flex-row">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center"
@@ -272,7 +272,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
               <h5 className="text-[11px] font-bold" style={{ ...MONO, color: INK }}>
                 Aviso legal e natureza da plataforma
               </h5>
-              <p className="text-[12.5px] leading-[1.65]" style={{ color: '#2A2823' }}>
+              <p className="text-[12.5px] leading-[1.65]" style={{ color: 'var(--color-ink-2)' }}>
                 O <strong style={{ color: INK }}>Foco em Dados</strong> é um estúdio de sites, dados e automação que
                 trabalha com fontes públicas e ferramentas tecnológicas. <strong style={{ color: INK }}>Não garantimos
                 resultados comerciais específicos de terceiros.</strong> Toda abordagem, negociação e fechamento são de
@@ -300,7 +300,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
             {onOpenAuthModal && (
               <button
                 onClick={onOpenAuthModal}
-                className="flex min-h-[38px] cursor-pointer items-center gap-2 px-3.5 py-2 transition-colors hover:border-[#060605] hover:text-[#060605]"
+                className="flex min-h-[38px] cursor-pointer items-center gap-2 px-3.5 py-2 transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 style={{ ...MONO, fontSize: 10, color: MUTED, border: `1px solid ${RULE}`, borderRadius: 0, backgroundColor: PAPER_2 }}
                 title="Acesso exclusivo do titular"
               >
@@ -326,7 +326,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
       {activeModal && (
         <div
           className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center p-4"
-          style={{ backgroundColor: 'rgba(6,6,5,0.55)' }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.55)' }}
         >
           <div
             className="relative w-full max-w-2xl space-y-4 p-6 sm:p-8"
@@ -339,14 +339,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
               </h3>
               <button
                 onClick={() => setActiveModal(null)}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:text-[#060605]"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-colors hover:text-[var(--color-accent)]"
                 style={{ border: `1px solid ${RULE}`, color: MUTED, borderRadius: 0 }}
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-2 text-[13px] leading-[1.7]" style={{ color: '#2A2823' }}>
+            <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-2 text-[13px] leading-[1.7]" style={{ color: 'var(--color-ink-2)' }}>
               {activeModal === 'termos' ? (
                 <>
                   <p><strong style={{ color: INK }}>1. Objeto:</strong> O Foco em Dados fornece serviços de desenvolvimento de websites, automações de mensagens e ferramentas de inteligência analítica de negócios.</p>

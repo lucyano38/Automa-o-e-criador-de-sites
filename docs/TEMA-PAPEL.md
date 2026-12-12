@@ -1,5 +1,9 @@
 # TEMA PAPEL — spec de conversão (referência: `src/components/ServiceVitrineScreen.tsx`)
 
+> **REVOGADO em 12/12/2026.** O site público voltou ao tema escuro/tecnológico
+> (TINTA): veja [TEMA-TINTA.md](TEMA-TINTA.md). Este arquivo fica só como
+> referência histórica dos tokens que chegaram a ficar no ar de 10/12 a 12/12.
+
 Objetivo: todo o site público precisa parecer a vitrine nova. Nada de neon, gradiente,
 glassmorphism ou cantos arredondados. Editorial-técnico: papel, tinta, um acento, fios de 1px.
 

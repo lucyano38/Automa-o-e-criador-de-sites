@@ -27,6 +27,7 @@
   --color-accent-soft: rgba(250, 189, 0, 0.12);
   --color-on-accent: #14120a;     /* texto sobre âmbar */
   --color-crimson: #ff5f4d;       /* sinalizacao pontual (alerta, risco) */
+  --color-success: #3ddc97;       /* confirmado / pago */
   --color-cyan: #45e0d2;
   --color-violet: #a974ff;
   --font-display: "Archivo", "Plus Jakarta Sans", sans-serif;
@@ -196,6 +197,11 @@
     linear-gradient(180deg, #12171a 0%, #0d1011 100%);
 }
 
+/* Faixas translucidas: deixam o fundo animado aparecer atras do conteudo.
+   (no tema papel cada secao pintava #FBF9F4 solido e abafava tudo) */
+.band-veil { background: rgba(13, 16, 17, 0.5); }
+.band-veil-alt { background: rgba(18, 23, 26, 0.62); }
+
 /* Barra âmbar que preenche ao entrar na viewport. */
 .rule-fill { position: relative; overflow: hidden; background: var(--color-hairline); }
 .rule-fill::after {
@@ -211,6 +217,62 @@
 /* Linhas de tabela / zebrado. */
 .hairline-row { border-bottom: 1px solid var(--color-hairline); }
 .zebra-alt { background: rgba(242, 239, 230, 0.025); }
+
+/* ============================================================
+   COMPATIBILIDADE (utilitarios que ja existiam no tema anterior
+   e continuam sendo usados por componentes publicos e privados)
+   ============================================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.glass-card-hover {
+  transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out, transform 0.25s ease-out;
+}
+.glass-card-hover:hover {
+  border-color: rgba(250, 189, 0, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(250, 189, 0, 0.15);
+  transform: translateY(-2px);
+}
+.paper-hairline { border: 1px solid var(--color-hairline); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kenburns-slow {
+  0% { transform: scale(1.02) translate(0%, 0%); }
+  50% { transform: scale(1.08) translate(-1.5%, -1%); }
+  100% { transform: scale(1.02) translate(0%, 0%); }
+}
+@keyframes scanline-radar {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.6; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes tech-pulse-fx {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.04); }
+}
+.animate-fade-in { animation: fade-in-up 0.22s ease-out both; }
+.animate-shake { animation: shake 0.3s ease-in-out; }
+.animate-kenburns { animation: kenburns-slow 24s ease-in-out infinite alternate; }
+.animate-scanline { animation: scanline-radar 8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.animate-tech-pulse { animation: tech-pulse-fx 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns, .animate-scanline, .animate-tech-pulse { animation: none !important; }
+  .glass-card-hover:hover { transform: none; }
+}
 
 /* ============================================================
    CAMADA DE MOTION

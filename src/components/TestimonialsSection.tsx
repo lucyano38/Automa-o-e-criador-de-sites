@@ -2,11 +2,11 @@ import React from 'react';
 import { Testimonial } from '../types';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const RULE = '#C7C7BF';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const RULE = 'var(--color-rule)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -49,7 +49,7 @@ export const TestimonialsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-paper relative border-t border-[#E4E0D5]">
+    <section className="py-16 sm:py-20 band-veil relative border-t border-[var(--color-hairline)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -70,11 +70,11 @@ export const TestimonialsSection: React.FC = () => {
           {testimonials.map((item, idx) => (
             <div
               key={item.id}
-              className="rounded-none p-6 flex flex-col justify-between space-y-6 relative bg-card border border-[#E4E0D5] hover:border-[#B62419] transition-colors"
+              className="rounded-none p-6 flex flex-col justify-between space-y-6 relative bg-card border border-[var(--color-hairline)] hover:border-[var(--color-accent)] transition-colors"
             >
               <div className="space-y-4">
                 {/* Rating & Highlight */}
-                <div className="flex items-center justify-between gap-3 border-b border-[#E4E0D5] pb-4">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--color-hairline)] pb-4">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] font-mono uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
                       Nº {String(idx + 1).padStart(2, '0')}
@@ -99,7 +99,7 @@ export const TestimonialsSection: React.FC = () => {
               </div>
 
               {/* Author Info */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[#E4E0D5]">
+              <div className="flex items-center gap-3 pt-4 border-t border-[var(--color-hairline)]">
                 <img
                   src={item.avatar}
                   alt={item.name}

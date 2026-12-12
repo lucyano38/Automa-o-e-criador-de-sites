@@ -19,11 +19,11 @@ interface InsightsSectionProps {
   onOpenWhatsAppWithMessage: (msg: string) => void;
 }
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const RULE = '#C7C7BF';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const RULE = 'var(--color-rule)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -110,22 +110,22 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
   const getCategoryBadgeStyle = (category: string) => {
     switch (category) {
       case 'automacao':
-        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
+        return 'bg-paper-2 text-ink-2 border-[var(--color-hairline)]';
       case 'conversao':
-        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
+        return 'bg-paper-2 text-ink-2 border-[var(--color-hairline)]';
       case 'instagram':
-        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
+        return 'bg-paper-2 text-ink-2 border-[var(--color-hairline)]';
       case 'projeto':
-        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
+        return 'bg-paper-2 text-ink-2 border-[var(--color-hairline)]';
       case 'dados':
-        return 'bg-paper-2 text-ink-2 border-[#E4E0D5]';
+        return 'bg-paper-2 text-ink-2 border-[var(--color-hairline)]';
       default:
-        return 'bg-card text-muted border-[#E4E0D5]';
+        return 'bg-card text-muted border-[var(--color-hairline)]';
     }
   };
 
   return (
-    <section id="insights" className="py-16 sm:py-20 bg-paper relative border-t border-[#E4E0D5]">
+    <section id="insights" className="py-16 sm:py-20 band-veil relative border-t border-[var(--color-hairline)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -146,7 +146,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
         </div>
 
         {/* Category Pills Filter */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 border-t border-[#E4E0D5] pt-6">
+        <div className="flex flex-wrap items-center gap-2 mb-10 border-t border-[var(--color-hairline)] pt-6">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -154,7 +154,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
               className={`px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-none text-[11px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer border ${
                 selectedCategory === cat.id
                   ? 'bg-ink text-paper border-ink'
-                  : 'bg-card text-muted border-[#E4E0D5] hover:text-ink hover:border-[#B62419]'
+                  : 'bg-card text-muted border-[var(--color-hairline)] hover:text-ink hover:border-[var(--color-accent)]'
               }`}
             >
               {cat.label}
@@ -190,11 +190,11 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
             {insights.map((item) => (
               <div
                 key={item.id}
-                className="rounded-none p-6 flex flex-col justify-between space-y-5 bg-card border border-[#E4E0D5] hover:border-[#B62419] transition-colors relative group"
+                className="rounded-none p-6 flex flex-col justify-between space-y-5 bg-card border border-[var(--color-hairline)] hover:border-[var(--color-accent)] transition-colors relative group"
               >
                 <div className="space-y-3">
                   {/* Category Badge & Meta */}
-                  <div className="flex items-center justify-between gap-3 border-b border-[#E4E0D5] pb-3">
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--color-hairline)] pb-3">
                     <span className={`text-[10px] font-mono px-2.5 py-1 rounded-none border uppercase tracking-[0.14em] ${getCategoryBadgeStyle(item.category)}`}>
                       {item.categoryLabel}
                     </span>
@@ -205,7 +205,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-[15px] sm:text-base font-bold group-hover:text-crimson transition-colors leading-snug text-ink" style={DISPLAY}>
+                  <h3 className="text-[15px] sm:text-base font-bold group-hover:text-accent transition-colors leading-snug text-ink" style={DISPLAY}>
                     {item.title}
                   </h3>
 
@@ -215,7 +215,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                   </p>
 
                   {/* Key Takeaway Box */}
-                  <div className="p-4 rounded-none bg-paper-2 border-l-2 border-[#B62419] text-xs leading-[1.65] space-y-1">
+                  <div className="p-4 rounded-none bg-paper-2 border-l-2 border-[var(--color-accent)] text-xs leading-[1.65] space-y-1">
                     <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: MUTED }}>
                       <Sparkles className="w-3 h-3" />
                       <span>Sacada Prática:</span>
@@ -227,11 +227,11 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                 </div>
 
                 {/* Bottom Actions Row */}
-                <div className="pt-3 border-t border-[#E4E0D5] space-y-3">
+                <div className="pt-3 border-t border-[var(--color-hairline)] space-y-3">
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1">
                     {item.tags.map((tag) => (
-                      <span key={tag} className="text-[9px] font-mono px-2 py-1 rounded-none bg-card text-muted border border-[#E4E0D5]">
+                      <span key={tag} className="text-[9px] font-mono px-2 py-1 rounded-none bg-card text-muted border border-[var(--color-hairline)]">
                         #{tag}
                       </span>
                     ))}
@@ -241,7 +241,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                     {/* Copy Button */}
                     <button
                       onClick={() => handleCopyInsight(item)}
-                      className="p-2.5 rounded-none bg-card hover:bg-paper-2 border border-[#E4E0D5] hover:border-[#B62419] transition-colors cursor-pointer"
+                      className="p-2.5 rounded-none bg-card hover:bg-paper-2 border border-[var(--color-hairline)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
                       style={{ color: MUTED }}
                       title="Copiar resumo e sacada"
                     >
@@ -255,7 +255,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({ onOpenWhatsApp
                     {/* Discuss on WhatsApp Button */}
                     <button
                       onClick={() => handleDiscussInsight(item)}
-                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-none text-[11px] font-mono uppercase tracking-[0.16em] bg-ink text-paper hover:bg-crimson transition-colors cursor-pointer"
+                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-none text-[11px] font-mono uppercase tracking-[0.16em] bg-ink text-paper hover:bg-accent transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Aplicar no Meu Negócio</span>

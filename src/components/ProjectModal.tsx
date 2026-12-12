@@ -17,9 +17,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(6,6,5,0.55)] animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.55)] animate-fade-in overflow-y-auto">
       <div 
-        className="relative w-full max-w-3xl my-8 bg-card border border-[#E4E0D5] overflow-hidden text-left"
+        className="relative w-full max-w-3xl my-8 bg-card border border-[var(--color-hairline)] overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Image Banner */}
@@ -32,13 +32,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
 
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 bg-card text-muted hover:text-ink border border-[#E4E0D5] hover:border-ink transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-2 bg-card text-muted hover:text-ink border border-[var(--color-hairline)] hover:border-ink transition-colors cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="absolute bottom-0 left-0 right-0 bg-paper border-t border-[#E4E0D5] px-6 py-3 space-y-1">
+          <div className="absolute bottom-0 left-0 right-0 bg-paper border-t border-[var(--color-hairline)] px-6 py-3 space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 uppercase tracking-[0.16em] bg-ink text-paper">
                 {project.platform}
@@ -55,7 +55,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
         <div className="p-6 sm:p-8 space-y-6">
           
           {/* Key Metrics Banner */}
-          <div className="grid grid-cols-3 gap-3 p-4 bg-paper-2 border border-[#E4E0D5] text-center">
+          <div className="grid grid-cols-3 gap-3 p-4 bg-paper-2 border border-[var(--color-hairline)] text-center">
             {project.metrics.map((m, idx) => (
               <div key={idx}>
                 <div className="text-lg sm:text-xl font-bold font-mono text-ink">{m.value}</div>
@@ -91,7 +91,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
               <div className="space-y-2">
                 {project.fullCaseStudy.results.map((res, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs text-ink-2">
-                    <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
                     <span>{res}</span>
                   </div>
                 ))}
@@ -104,7 +104,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             <span className="text-[11px] font-mono text-muted uppercase tracking-[0.16em] block mb-2">Tecnologias Utilizadas:</span>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((t) => (
-                <span key={t} className="px-2.5 py-1 text-xs font-mono bg-paper-2 border border-[#E4E0D5] text-muted">
+                <span key={t} className="px-2.5 py-1 text-xs font-mono bg-paper-2 border border-[var(--color-hairline)] text-muted">
                   {t}
                 </span>
               ))}
@@ -112,7 +112,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
           </div>
 
           {/* CTA Footer */}
-          <div className="pt-4 border-t border-[#E4E0D5] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-4 border-t border-[var(--color-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="text-xs text-muted">
               Quer resultados semelhantes na sua operação?
             </span>

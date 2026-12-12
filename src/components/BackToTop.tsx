@@ -53,11 +53,11 @@ export const BackToTop: React.FC = () => {
           title="Voltar ao topo"
           className="fixed bottom-6 left-6 z-40 flex cursor-pointer items-center gap-2 transition-all duration-200"
           style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #C7C7BF',
+            backgroundColor: 'var(--color-card)',
+            border: '1px solid var(--color-rule)',
             borderRadius: 0,
             padding: '10px 14px',
-            color: '#060605',
+            color: 'var(--color-ink)',
             boxShadow: 'none',
           }}
         >
@@ -65,7 +65,7 @@ export const BackToTop: React.FC = () => {
           <div className="relative flex items-center justify-center w-6 h-6">
             <svg className="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
               <path
-                style={{ stroke: 'rgba(6,6,5,0.12)' }}
+                style={{ stroke: 'rgba(0,0,0,0.12)' }}
                 strokeWidth="3.5"
                 fill="none"
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
@@ -74,17 +74,17 @@ export const BackToTop: React.FC = () => {
                 strokeDasharray={`${scrollProgress}, 100`}
                 strokeWidth="3.5"
                 strokeLinecap="butt"
-                style={{ stroke: '#B62419' }}
+                style={{ stroke: 'var(--color-accent)' }}
                 fill="none"
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
               />
             </svg>
-            <ArrowUp className="absolute w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" style={{ color: '#060605' }} />
+            <ArrowUp className="absolute w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" style={{ color: 'var(--color-ink)' }} />
           </div>
           
           <span
             className="hidden sm:inline-block font-bold uppercase"
-            style={{ fontFamily: '"Geist Mono", monospace', fontSize: 10, letterSpacing: '0.16em', color: '#5E615A' }}
+            style={{ fontFamily: '"Geist Mono", monospace', fontSize: 10, letterSpacing: '0.16em', color: 'var(--color-muted)' }}
           >
             Topo
           </span>

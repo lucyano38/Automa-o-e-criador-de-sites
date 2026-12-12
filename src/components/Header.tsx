@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Menu, X, MessageSquare, ArrowRight, LogIn } from 'lucide-react';
+import { MagneticButton, useScrollProgress } from '../motion';
 
 interface HeaderProps {
   activeTab: string;
@@ -9,11 +11,11 @@ interface HeaderProps {
   isOwner?: boolean;
 }
 
-const INK = '#060605';
-const PAPER = '#FBF9F4';
-const ACCENT = '#B62419';
-const RULE = '#C7C7BF';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const PAPER = 'var(--color-paper)';
+const ACCENT = 'var(--color-accent)';
+const RULE = 'var(--color-rule)';
+const MUTED = 'var(--color-muted)';
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
@@ -24,6 +26,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const scrollProgress = useScrollProgress();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -133,14 +137,23 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       id="main-header"
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-200"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        backgroundColor: scrolled ? 'rgba(251,249,244,0.96)' : PAPER,
-        borderBottom: `1px solid ${scrolled ? RULE : 'rgba(6,6,5,0.08)'}`,
+        backgroundColor: scrolled ? 'rgba(11, 14, 15, 0.86)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(10px)' : 'none',
+        borderBottom: `1px solid ${scrolled ? RULE : 'rgba(242,239,230,0.05)'}`,
+        boxShadow: scrolled ? '0 18px 40px -34px rgba(0,0,0,0.9)' : 'none',
         paddingTop: scrolled ? 8 : 10,
         paddingBottom: scrolled ? 8 : 12,
       }}
     >
+      {/* fio de progresso do scroll colado no topo do cabecalho */}
+      <span
+        aria-hidden
+        className="absolute bottom-0 left-0 h-[1px] origin-left bg-accent"
+        style={{ width: '100%', transform: `scaleX(${scrollProgress})`, transition: 'transform 90ms linear' }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3 sm:gap-6">
 
@@ -180,13 +193,16 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => handleNavClick(tab.id)}
-                  className="relative cursor-pointer whitespace-nowrap py-1 transition-colors focus:outline-none"
+                  className="group relative cursor-pointer whitespace-nowrap py-1 transition-colors focus:outline-none"
                   style={{ ...monoLabel, fontWeight: isActive ? 700 : 500, color: isActive ? INK : MUTED }}
                 >
-                  <span>{tab.label}</span>
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 h-[2px] w-full" style={{ backgroundColor: ACCENT }} />
-                  )}
+                  <span className="transition-colors group-hover:text-accent">{tab.label}</span>
+                  {/* sublinha: aparece da esquerda no hover, vira barra fixa no ativo */}
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-1 left-0 h-[2px] w-full origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+                    style={{ transform: isActive ? 'scaleX(1)' : undefined }}
+                  />
                 </button>
               );
             })}
@@ -217,7 +233,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenWhatsApp}
               className="cursor-pointer px-4 py-2.5 transition-opacity hover:opacity-85 focus:outline-none"
-              style={{ ...monoLabel, color: '#FFFFFF', backgroundColor: ACCENT, borderRadius: 0 }}
+              style={{ ...monoLabel, color: 'var(--color-paper)', backgroundColor: ACCENT, borderRadius: 0 }}
               title="Falar no WhatsApp"
             >
               Falar no WhatsApp
@@ -229,7 +245,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenWhatsApp}
               className="hidden h-11 w-11 cursor-pointer items-center justify-center sm:flex"
-              style={{ color: '#FFFFFF', backgroundColor: ACCENT, borderRadius: 0 }}
+              style={{ color: 'var(--color-paper)', backgroundColor: ACCENT, borderRadius: 0 }}
               aria-label="Falar no WhatsApp"
               title="Falar no WhatsApp"
             >
@@ -256,12 +272,18 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Drawer mobile/tablet */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-tablet-drawer"
-          className="animate-fade-in lg:hidden"
-          style={{ backgroundColor: PAPER, borderTop: `1px solid ${RULE}` }}
-        >
+      <AnimatePresence initial={false}>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-tablet-drawer"
+            key="drawer"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.34, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden lg:hidden"
+            style={{ backgroundColor: 'rgba(11,14,15,0.97)', backdropFilter: 'blur(10px)', borderTop: `1px solid ${RULE}` }}
+          >
           <div className="mx-auto max-w-7xl px-4 pb-6 pt-3 sm:px-6">
             <div className="flex flex-col">
               {navTabs.map((tab) => {
@@ -279,7 +301,7 @@ export const Header: React.FC<HeaderProps> = ({
                       minHeight: 46,
                       fontWeight: isActive ? 700 : 500,
                       color: isActive ? ACCENT : INK,
-                      borderColor: 'rgba(6,6,5,0.08)',
+                      borderColor: 'rgba(0,0,0,0.08)',
                       borderLeft: isActive ? `2px solid ${ACCENT}` : '2px solid transparent',
                       paddingLeft: 10,
                     }}
@@ -322,8 +344,9 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </header>
   );

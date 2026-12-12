@@ -2,13 +2,13 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { LayoutGrid, ArrowRight, Target } from 'lucide-react';
 
-const INK = '#060605';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const CARD = '#FFFFFF';
-const RULE = '#C7C7BF';
-const HAIR = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const CARD = 'var(--color-card)';
+const RULE = 'var(--color-rule)';
+const HAIR = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -44,7 +44,7 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
   return (
     <section
       className="relative py-16 sm:py-20"
-      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: PAPER, color: INK }}
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: 'transparent', color: INK }}
     >
       <div className="mx-auto max-w-[1280px] px-6">
         <motion.div 
@@ -118,7 +118,7 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
               <div className="mt-auto p-6">
                 <button
                   onClick={() => onOpenWhatsAppWithMessage(`Olá! Gostei dos exemplos de site que vi no seu portfólio. Gostaria de um projeto com esse nível de qualidade para o meu negócio: ${example.title}`)}
-                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 px-5 py-3.5 text-[11px] uppercase tracking-[0.16em] transition-colors hover:bg-[#060605] hover:text-[#FBF9F4]"
+                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 px-5 py-3.5 text-[11px] uppercase tracking-[0.16em] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)]"
                   style={{ ...MONO, ...wire({ borderWidth: 1 }), borderRadius: 0, backgroundColor: 'transparent', color: INK }}
                 >
                   <Target className="h-4 w-4" />

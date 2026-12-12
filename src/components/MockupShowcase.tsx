@@ -2,14 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Monitor, Layout, Zap, Target } from 'lucide-react';
 
-const INK = '#060605';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const PAPER_2 = '#F3F0E8';
-const CARD = '#FFFFFF';
-const RULE = '#C7C7BF';
-const HAIR = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const PAPER_2 = 'var(--color-paper-2)';
+const CARD = 'var(--color-card)';
+const RULE = 'var(--color-rule)';
+const HAIR = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };

@@ -98,7 +98,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWhatsA
                   L
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-[var(--color-paper)] flex items-center gap-1.5">
                     <span>Luciano</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   </div>
@@ -107,7 +107,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWhatsA
               </div>
               <button
                 onClick={() => setOpenDrawer(false)}
-                className="text-slate-400 hover:text-white p-1"
+                className="text-slate-400 hover:text-[var(--color-paper)] p-1"
               >
                 <X className="w-4 h-4" />
               </button>

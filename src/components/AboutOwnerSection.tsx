@@ -16,15 +16,15 @@ import {
   Cpu
 } from 'lucide-react';
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const PAPER_2 = '#F3F0E8';
-const CARD = '#FFFFFF';
-const RULE = '#C7C7BF';
-const HAIR = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const PAPER_2 = 'var(--color-paper-2)';
+const CARD = 'var(--color-card)';
+const RULE = 'var(--color-rule)';
+const HAIR = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -51,7 +51,7 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
       transition={{ duration: 1.0, ease: 'easeOut' }}
       id="sobre" 
       className="relative py-16 sm:py-20 md:py-24"
-      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: PAPER, color: INK }}
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1 }), backgroundColor: 'transparent', color: INK }}
     >
       <div className="relative z-10 mx-auto max-w-[1280px] space-y-12 px-6">
         
@@ -134,7 +134,7 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
                 href="https://focoemdados.com.br" 
                 target="_blank" 
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-4 border-b border-[#C7C7BF] py-4 transition-colors hover:bg-[#F3F0E8] sm:border-r sm:pr-6"
+                className="group flex items-center justify-between gap-4 border-b border-[var(--color-rule)] py-4 transition-colors hover:bg-[var(--color-card-2)] sm:border-r sm:pr-6"
                 style={{ borderRadius: 0 }}
               >
                 <div className="flex items-center gap-3">
@@ -153,7 +153,7 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
                 href="https://soscuidadores.com" 
                 target="_blank" 
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-[#F3F0E8] sm:pl-6"
+                className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-[var(--color-card-2)] sm:pl-6"
                 style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
               >
                 <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export const AboutOwnerSection: React.FC<AboutOwnerSectionProps> = ({ onOpenWhat
               ].map((item, idx) => (
                 <div
                   key={item.title}
-                  className={`flex items-start gap-3 border-b border-[#C7C7BF] py-5 ${idx % 2 === 0 ? 'sm:pr-8 sm:border-r' : 'sm:pl-8'}`}
+                  className={`flex items-start gap-3 border-b border-[var(--color-rule)] py-5 ${idx % 2 === 0 ? 'sm:pr-8 sm:border-r' : 'sm:pl-8'}`}
                   style={{ borderRadius: 0 }}
                 >
                   <item.icon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: INK }} />

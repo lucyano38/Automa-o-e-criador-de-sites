@@ -9,15 +9,15 @@ import {
   Zap
 } from 'lucide-react';
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const PAPER_2 = '#F3F0E8';
-const CARD = '#FFFFFF';
-const RULE = '#C7C7BF';
-const HAIR = '#E4E0D5';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const PAPER_2 = 'var(--color-paper-2)';
+const CARD = 'var(--color-card)';
+const RULE = 'var(--color-rule)';
+const HAIR = 'var(--color-hairline)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
@@ -222,14 +222,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 {/* Bot de WhatsApp */}
                 <label
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
-                    needWhatsappBot ? 'border-[#060605] bg-[#F3F0E8]' : 'border-[#E4E0D5] bg-white hover:border-[#C7C7BF]'
+                    needWhatsappBot ? 'border-[var(--color-ink)] bg-[var(--color-paper-2)]' : 'border-[var(--color-hairline)] bg-[var(--color-card)] hover:border-[var(--color-accent)]'
                   } rounded-none`}
                 >
                   <input
                     type="checkbox"
                     checked={needWhatsappBot}
                     onChange={(e) => setNeedWhatsappBot(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded-none accent-[#060605]"
+                    className="mt-0.5 h-4 w-4 rounded-none accent-[var(--color-ink)]"
                   />
                   <span>
                     <span className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>
@@ -244,14 +244,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 {/* Bot de Telegram */}
                 <label
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
-                    needTelegramBot ? 'border-[#060605] bg-[#F3F0E8]' : 'border-[#E4E0D5] bg-white hover:border-[#C7C7BF]'
+                    needTelegramBot ? 'border-[var(--color-ink)] bg-[var(--color-paper-2)]' : 'border-[var(--color-hairline)] bg-[var(--color-card)] hover:border-[var(--color-accent)]'
                   } rounded-none`}
                 >
                   <input
                     type="checkbox"
                     checked={needTelegramBot}
                     onChange={(e) => setNeedTelegramBot(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded-none accent-[#060605]"
+                    className="mt-0.5 h-4 w-4 rounded-none accent-[var(--color-ink)]"
                   />
                   <span>
                     <span className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>
@@ -266,14 +266,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 {/* Posts de Instagram */}
                 <label
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
-                    needInstagramPosts ? 'border-[#060605] bg-[#F3F0E8]' : 'border-[#E4E0D5] bg-white hover:border-[#C7C7BF]'
+                    needInstagramPosts ? 'border-[var(--color-ink)] bg-[var(--color-paper-2)]' : 'border-[var(--color-hairline)] bg-[var(--color-card)] hover:border-[var(--color-accent)]'
                   } rounded-none`}
                 >
                   <input
                     type="checkbox"
                     checked={needInstagramPosts}
                     onChange={(e) => setNeedInstagramPosts(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded-none accent-[#060605]"
+                    className="mt-0.5 h-4 w-4 rounded-none accent-[var(--color-ink)]"
                   />
                   <span>
                     <span className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>
@@ -288,14 +288,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 {/* Dashboard */}
                 <label
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
-                    needDataDashboard ? 'border-[#060605] bg-[#F3F0E8]' : 'border-[#E4E0D5] bg-white hover:border-[#C7C7BF]'
+                    needDataDashboard ? 'border-[var(--color-ink)] bg-[var(--color-paper-2)]' : 'border-[var(--color-hairline)] bg-[var(--color-card)] hover:border-[var(--color-accent)]'
                   } rounded-none`}
                 >
                   <input
                     type="checkbox"
                     checked={needDataDashboard}
                     onChange={(e) => setNeedDataDashboard(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded-none accent-[#060605]"
+                    className="mt-0.5 h-4 w-4 rounded-none accent-[var(--color-ink)]"
                   />
                   <span>
                     <span className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>
@@ -310,14 +310,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenWhatsAppWith
                 {/* Integrações */}
                 <label
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors sm:col-span-2 ${
-                    needSystemIntegration ? 'border-[#060605] bg-[#F3F0E8]' : 'border-[#E4E0D5] bg-white hover:border-[#C7C7BF]'
+                    needSystemIntegration ? 'border-[var(--color-ink)] bg-[var(--color-paper-2)]' : 'border-[var(--color-hairline)] bg-[var(--color-card)] hover:border-[var(--color-accent)]'
                   } rounded-none`}
                 >
                   <input
                     type="checkbox"
                     checked={needSystemIntegration}
                     onChange={(e) => setNeedSystemIntegration(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded-none accent-[#060605]"
+                    className="mt-0.5 h-4 w-4 rounded-none accent-[var(--color-ink)]"
                   />
                   <span>
                     <span className="block text-[13px] font-bold" style={{ ...DISPLAY, color: INK }}>

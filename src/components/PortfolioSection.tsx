@@ -36,7 +36,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.0, ease: 'easeOut' }}
       id="portfolio" 
-      className="py-16 md:py-24 bg-paper relative border-t border-[#E4E0D5]"
+      className="py-16 md:py-24 band-veil relative border-t border-[var(--color-hairline)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -47,13 +47,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="text-center max-w-3xl mx-auto space-y-3 mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-paper-2 border border-[#E4E0D5] text-muted text-[10px] font-mono uppercase tracking-[0.16em]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-paper-2 border border-[var(--color-hairline)] text-muted text-[10px] font-mono uppercase tracking-[0.16em]">
             <FolderGit2 className="w-3.5 h-3.5 text-muted" />
             <span>Portfólio & Portais Oficiais</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight font-display">
             Casos Reais de Sucesso &{' '}
-            <span className="text-crimson">
+            <span className="text-accent">
               Resultados Práticos
             </span>
           </h2>
@@ -67,7 +67,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E4E0D5]"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-[var(--color-hairline)]"
         >
           
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
@@ -78,7 +78,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                 className={`px-3.5 py-2 text-[11px] font-bold transition-colors cursor-pointer font-mono uppercase tracking-[0.12em] border ${
                   activeCategory === cat.id
                     ? 'bg-ink text-paper border-ink'
-                    : 'bg-card text-muted border-[#E4E0D5] hover:bg-paper-2 hover:text-ink'
+                    : 'bg-card text-muted border-[var(--color-hairline)] hover:bg-paper-2 hover:text-ink'
                 }`}
               >
                 {cat.label}
@@ -86,7 +86,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-paper-2 p-1 border border-[#E4E0D5] shrink-0">
+          <div className="flex items-center gap-1 bg-paper-2 p-1 border border-[var(--color-hairline)] shrink-0">
             <button
               onClick={() => setViewMode('both')}
               className={`px-3 py-2 text-[10px] font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer uppercase tracking-[0.1em] ${
@@ -147,7 +147,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {isLoading ? (
                 Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="overflow-hidden bg-card border border-[#E4E0D5] h-[400px]">
+                  <div key={i} className="overflow-hidden bg-card border border-[var(--color-hairline)] h-[400px]">
                     <Skeleton className="h-48 w-full" />
                     <div className="p-5 space-y-4">
                       <Skeleton className="h-4 w-3/4" />
@@ -164,7 +164,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
-                    className="overflow-hidden flex flex-col justify-between group bg-card border border-[#E4E0D5] hover:border-ink transition-colors"
+                    className="overflow-hidden flex flex-col justify-between group bg-card border border-[var(--color-hairline)] hover:border-ink transition-colors"
                   >
                     <div className="relative h-48 w-full bg-paper-2 overflow-hidden">
                       <img
@@ -178,9 +178,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                         {project.platform}
                       </span>
 
-                      <div className="absolute bottom-0 left-0 right-0 bg-paper border-t border-[#E4E0D5] px-4 py-2.5">
+                      <div className="absolute bottom-0 left-0 right-0 bg-paper border-t border-[var(--color-hairline)] px-4 py-2.5">
                         <span className="text-[10px] font-mono text-muted uppercase tracking-[0.16em] block">{project.client}</span>
-                        <h3 className="text-sm font-bold text-ink leading-snug font-display group-hover:text-crimson transition-colors">
+                        <h3 className="text-sm font-bold text-ink leading-snug font-display group-hover:text-accent transition-colors">
                           {project.title}
                         </h3>
                       </div>
@@ -191,7 +191,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                         {project.description}
                       </p>
 
-                      <div className="grid grid-cols-3 gap-2 py-2 px-3 bg-paper-2 border border-[#E4E0D5] text-center">
+                      <div className="grid grid-cols-3 gap-2 py-2 px-3 bg-paper-2 border border-[var(--color-hairline)] text-center">
                         {project.metrics.map((m, idx) => (
                           <div key={idx}>
                             <div className="text-xs font-bold font-mono text-ink">{m.value}</div>
@@ -206,14 +206,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {project.tags.map((t) => (
-                            <span key={t} className="px-2 py-0.5 text-[10px] font-mono bg-card text-muted border border-[#E4E0D5]">
+                            <span key={t} className="px-2 py-0.5 text-[10px] font-mono bg-card text-muted border border-[var(--color-hairline)]">
                               {t}
                             </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-[#E4E0D5] space-y-2">
+                      <div className="pt-2 border-t border-[var(--color-hairline)] space-y-2">
                         {project.projectUrl ? (
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span className="text-muted uppercase tracking-[0.12em]">Link de Demonstração:</span>
@@ -221,7 +221,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                               href={project.projectUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-ink hover:text-crimson font-bold flex items-center gap-1 hover:underline"
+                              className="text-ink hover:text-accent font-bold flex items-center gap-1 hover:underline"
                             >
                               <span>Demonstração Ao Vivo</span>
                               <ExternalLink className="w-3 h-3" />
@@ -239,7 +239,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                               href={project.projectUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center justify-center p-3 bg-card text-ink border border-[#E4E0D5] hover:bg-paper-2 hover:border-ink transition-colors cursor-pointer"
+                              className="inline-flex items-center justify-center p-3 bg-card text-ink border border-[var(--color-hairline)] hover:bg-paper-2 hover:border-ink transition-colors cursor-pointer"
                               title="Acessar demonstração ao vivo"
                             >
                               <ExternalLink className="w-4 h-4" />
@@ -247,7 +247,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                           )}
                           <button
                             onClick={() => setSelectedProject(project)}
-                            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold font-mono uppercase tracking-[0.14em] bg-ink text-paper hover:bg-crimson transition-colors cursor-pointer"
+                            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold font-mono uppercase tracking-[0.14em] bg-ink text-paper hover:bg-accent transition-colors cursor-pointer"
                           >
                             <span>Ver Case & Detalhes</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />

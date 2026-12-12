@@ -1,23 +1,26 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { HelpCircle, ChevronDown } from 'lucide-react';
+import { Reveal } from '../motion';
 
-const INK = '#060605';
-const INK_2 = '#2A2823';
-const ACCENT = '#B62419';
-const PAPER = '#FBF9F4';
-const RULE = '#C7C7BF';
-const MUTED = '#5E615A';
+const INK = 'var(--color-ink)';
+const INK_2 = 'var(--color-ink-2)';
+const ACCENT = 'var(--color-accent)';
+const PAPER = 'var(--color-paper)';
+const RULE = 'var(--color-rule)';
+const MUTED = 'var(--color-muted)';
 
 const MONO = { fontFamily: '"Geist Mono", "JetBrains Mono", monospace' };
 const DISPLAY = { fontFamily: '"Archivo", "Plus Jakarta Sans", sans-serif' };
 
-/** Fio de 1px #C7C7BF — separa linhas em vez de sombra. */
+/** Fio de 1px var(--color-rule) — separa linhas em vez de sombra. */
 function wire(style: React.CSSProperties = {}): React.CSSProperties {
   return { borderColor: RULE, borderStyle: 'solid', ...style };
 }
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduceMotion = useReducedMotion();
 
   const faqs = [
     {
@@ -63,7 +66,7 @@ export const FaqSection: React.FC = () => {
     <section
       id="faq"
       className="relative py-16 sm:py-20"
-      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1, borderBottomWidth: 1 }), backgroundColor: PAPER, color: INK }}
+      style={{ ...wire({ borderWidth: 0, borderTopWidth: 1, borderBottomWidth: 1 }), backgroundColor: 'transparent', color: INK }}
     >
       <script
         type="application/ld+json"
@@ -96,40 +99,53 @@ export const FaqSection: React.FC = () => {
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
+              <Reveal key={idx} delay={idx * 0.04} y={14}>
               <div
-                key={idx}
                 style={wire({ borderWidth: 0, borderBottomWidth: 1 })}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full min-h-[52px] cursor-pointer items-center justify-between gap-5 py-4 text-left transition-colors"
+                  className="group flex w-full min-h-[52px] cursor-pointer items-center justify-between gap-5 py-4 text-left transition-colors"
                 >
                   <span className="flex items-baseline gap-4">
-                    <span className="text-[11px] tracking-[0.16em]" style={{ ...MONO, color: MUTED }}>
+                    <span className="text-[11px] tracking-[0.16em]" style={{ ...MONO, color: isOpen ? ACCENT : MUTED }}>
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span
-                      className="text-[14px] leading-snug font-bold sm:text-[15px]"
+                      className="text-[14px] leading-snug font-bold transition-colors group-hover:text-accent sm:text-[15px]"
                       style={{ ...DISPLAY, color: isOpen ? INK : INK_2, letterSpacing: '-0.01em' }}
                     >
                       {faq.q}
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
                     style={{ color: isOpen ? ACCENT : MUTED }}
                   />
                 </button>
 
-                {isOpen && (
-                  <div
-                    className="pb-5 pl-0 text-[13px] leading-[1.75] sm:pl-[44px]"
-                    style={{ ...DISPLAY, color: MUTED }}
-                  >
-                    {faq.a}
-                  </div>
-                )}
+                {/* abertura com altura animada (nao pula a pagina) */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="body"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div
+                        className="pb-5 pl-0 text-[13px] leading-[1.75] sm:pl-[44px]"
+                        style={{ ...DISPLAY, color: MUTED }}
+                      >
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
+              </Reveal>
             );
           })}
         </div>
