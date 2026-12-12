@@ -195,14 +195,15 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 Foco em Dados
               </span>
-              <span className="mt-1.5 hidden text-[10px] leading-none sm:inline-block" style={{ ...monoLabel, color: MUTED }}>
+              <span className="mt-1.5 hidden text-[10px] leading-none xl:inline-block" style={{ ...monoLabel, color: MUTED }}>
                 Sites, dados &amp; automação B2B
               </span>
             </span>
           </button>
 
-          {/* Nav desktop */}
-          <nav className="hidden items-center gap-5 xl:gap-6 lg:flex">
+          {/* Nav desktop: em telas medias some o subtitulo da marca e a nav
+              fica mais compacta para o botao do WhatsApp nao sair da tela. */}
+          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex">
             {navTabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -210,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
                   key={tab.id}
                   onClick={() => handleNavClick(tab.id)}
                   className="group relative cursor-pointer whitespace-nowrap py-1 transition-colors focus:outline-none"
-                  style={{ ...monoLabel, fontWeight: isActive ? 700 : 500, color: isActive ? INK : MUTED }}
+                  style={{ ...monoLabel, fontSize: 10, fontWeight: isActive ? 700 : 500, color: isActive ? INK : MUTED }}
                 >
                   <span className="transition-colors group-hover:text-accent">{tab.label}</span>
                   {/* sublinha: aparece da esquerda no hover, vira barra fixa no ativo */}
@@ -229,8 +230,8 @@ export const Header: React.FC<HeaderProps> = ({
             {isOwner ? (
               <button
                 onClick={() => onNavigate('/dashboard')}
-                className="cursor-pointer px-4 py-2.5 transition-opacity hover:opacity-85 focus:outline-none"
-                style={{ ...monoLabel, color: PAPER, backgroundColor: INK, borderRadius: 0 }}
+                className="cursor-pointer px-3 py-2.5 transition-opacity hover:opacity-85 focus:outline-none xl:px-4"
+                style={{ ...monoLabel, fontSize: 10, color: PAPER, backgroundColor: INK, borderRadius: 0 }}
                 title="Acessar o Painel Executivo Foco em Dados"
               >
                 Painel
@@ -238,8 +239,8 @@ export const Header: React.FC<HeaderProps> = ({
             ) : (
               <button
                 onClick={() => onNavigate('/login')}
-                className="flex cursor-pointer items-center gap-1.5 px-4 py-2.5 transition-colors focus:outline-none"
-                style={{ ...monoLabel, color: INK, border: `1px solid ${RULE}`, borderRadius: 0 }}
+                className="flex cursor-pointer items-center gap-1.5 px-3 py-2.5 transition-colors focus:outline-none xl:px-4"
+                style={{ ...monoLabel, fontSize: 10, color: INK, border: `1px solid ${RULE}`, borderRadius: 0 }}
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Entrar</span>
@@ -248,8 +249,15 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenWhatsApp}
-              className="cursor-pointer px-4 py-2.5 transition-opacity hover:opacity-85 focus:outline-none"
-              style={{ ...monoLabel, color: 'var(--color-paper)', backgroundColor: ACCENT, borderRadius: 0 }}
+              className="max-w-[190px] cursor-pointer px-3 py-2.5 text-center leading-tight transition-opacity hover:opacity-85 focus:outline-none xl:max-w-none xl:px-4 xl:whitespace-nowrap"
+              style={{
+                ...monoLabel,
+                fontSize: 10,
+                color: 'var(--color-paper)',
+                backgroundColor: ACCENT,
+                borderRadius: 0,
+                overflowWrap: 'break-word',
+              }}
               title="Falar no WhatsApp"
             >
               Falar no WhatsApp
