@@ -1,22 +1,34 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN SYSTEM "PAPEL" (referencia: src/components/ServiceVitrineScreen.tsx)
-   papel #FBF9F4 · tinta #060605 · carmesim #B62419 · regra #C7C7BF · suave #5E615A
+   DESIGN SYSTEM "TINTA" (tema tecnologico, volta de 12/12/2026)
+   fundo grafite #0d1011 · superfice #171c1f · texto #f2efe6
+   acento âmbar #fabd00 (marca) · ciano #45e0d2 · violeta #a974ff
    Tipografia: Archivo (titulos) + Geist Mono (rotulos). Cantos: 0px.
    ============================================================ */
 @theme {
+  /* --- marca historica --- */
   --color-amber: #fabd00;
-  --color-neonPurple: #5203d5;
-  --color-darkBg: #121414;
-  --color-paper: #fbf9f4;
-  --color-paper-2: #f3f0e8;
-  --color-card: #ffffff;
-  --color-ink: #060605;
-  --color-ink-2: #2a2823;
-  --color-muted: #5e615a;
-  --color-rule: #c7c7bf;
-  --color-crimson: #b62419;
+  --color-neonPurple: #a974ff;
+  --color-darkBg: #0d1011;
+
+  /* --- tokens semanticos (os componentes usam estes) --- */
+  --color-paper: #0d1011;         /* fundo de pagina */
+  --color-paper-2: #12171a;       /* faixas alternadas */
+  --color-card: #171d21;          /* superficie de cartao */
+  --color-card-2: #1d242a;        /* superficie elevada / hover */
+  --color-ink: #f2efe6;           /* texto forte + preenchimento do botao primario */
+  --color-ink-2: #cfcabf;         /* texto de apoio */
+  --color-muted: #8d9aa0;         /* rotulos e legendas */
+  --color-rule: #29323a;          /* fios de 1px */
+  --color-hairline: rgba(242, 239, 230, 0.10);
+  --color-accent: #fabd00;        /* âmbar: CTA, regra ativa, hover */
+  --color-accent-2: #ffd85c;      /* âmbar claro (gradiente/glow) */
+  --color-accent-soft: rgba(250, 189, 0, 0.12);
+  --color-on-accent: #14120a;     /* texto sobre âmbar */
+  --color-crimson: #ff5f4d;       /* sinalizacao pontual (alerta, risco) */
+  --color-cyan: #45e0d2;
+  --color-violet: #a974ff;
   --font-display: "Archivo", "Plus Jakarta Sans", sans-serif;
   --font-sans: "Archivo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", monospace;
@@ -29,617 +41,313 @@
 
   body {
     font-family: "Archivo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #fbf9f4;
+    background-color: #0d1011;
+    /* Glow radial do tema anterior de volta (ambar + violeta) */
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(250, 189, 0, 0.10) 0%, transparent 46%),
+      radial-gradient(circle at 84% 22%, rgba(169, 116, 255, 0.12) 0%, transparent 48%),
+      radial-gradient(circle at 50% 96%, rgba(69, 224, 210, 0.07) 0%, transparent 42%);
     min-height: 100vh;
-    color: #060605;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: "Archivo", "Plus Jakarta Sans", sans-serif;
-    letter-spacing: -0.02em;
+    background-attachment: fixed;
+    color: #f2efe6;
   }
 
   code, pre, .font-mono {
     font-family: "Geist Mono", "JetBrains Mono", monospace;
   }
+
+  ::selection {
+    background: rgba(250, 189, 0, 0.26);
+    color: #f2efe6;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0d1011; }
+  ::-webkit-scrollbar-thumb {
+    background: #29323a;
+    border: 3px solid #0d1011;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(250, 189, 0, 0.65); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  input, textarea, select, button { font-family: inherit; }
 }
 
-/* ------------------------------------------------------------
-   CAMADA DE COMPATIBILIDADE .site-paper
-   Converte o tema escuro antigo do site publico para o papel,
-   sem reescrever cada componente. Regras fora de @layer tem
-   precedencia sobre as utilities do Tailwind.
-   ------------------------------------------------------------ */
-.site-paper,
-.site-paper .bg-slate-950,
-.site-paper .bg-slate-900,
-.site-paper .bg-slate-800,
-.site-paper .bg-slate-950\/95,
-.site-paper .bg-slate-950\/90,
-.site-paper .bg-slate-950\/80,
-.site-paper .bg-slate-950\/60,
-.site-paper .bg-\[\#0b0e10\],
-.site-paper .bg-\[\#0e1011\],
-.site-paper .bg-\[\#121414\],
-.site-paper .bg-\[\#161a1d\] {
-  background-color: #fbf9f4;
-  background-image: none;
-}
+/* ============================================================
+   UTILITARIOS DE SUPERFICIE
+   ============================================================ */
+.text-ink { color: var(--color-ink); }
+.text-ink-2 { color: var(--color-ink-2); }
+.text-muted { color: var(--color-muted); }
+.text-accent { color: var(--color-accent); }
+.text-paper { color: var(--color-paper); }
+.border-rule { border-color: var(--color-rule); }
+.bg-paper { background-color: var(--color-paper); }
+.bg-card { background-color: var(--color-card); }
 
-/* veus e overlays escuros viram lavagem de tinta (nunca bloco opaco) */
-.site-paper .bg-black,
-.site-paper [class*="bg-black/"] {
-  background-color: rgba(6, 6, 5, 0.55);
-  background-image: none;
+.hairline-b { border-bottom: 1px solid var(--color-hairline); }
+.hairline-t { border-top: 1px solid var(--color-hairline); }
+.hairline-x {
+  border-left: 1px solid var(--color-hairline);
+  border-right: 1px solid var(--color-hairline);
 }
+.hairline-box { border: 1px solid var(--color-hairline); }
 
-.site-paper .bg-black\/40,
-.site-paper .bg-black\/60 {
-  background-color: rgba(6, 6, 5, 0.08);
-  background-image: none;
-}
-
-.site-paper .bg-slate-900\/90,
-.site-paper .bg-slate-900\/80,
-.site-paper .bg-slate-900\/70,
-.site-paper .bg-slate-900\/60,
-.site-paper .bg-slate-800\/80,
-.site-paper .bg-slate-800\/60,
-.site-paper .bg-white\/5,
-.site-paper .bg-white\/10,
-.site-paper .bg-white\/\[0\.03\],
-.site-paper .bg-white\/\[0\.04\],
-.site-paper .bg-white\/\[0\.06\] {
-  background-color: #ffffff;
-  background-image: none;
-}
-
-.site-paper .glass-card {
-  background: #ffffff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid #e4e0d5;
-  box-shadow: none;
-}
-
-.site-paper .glass-card-hover:hover {
-  border-color: #b62419;
-  box-shadow: none;
-  transform: none;
-}
-
-/* texto: tinta no lugar de branco/cinza-claro */
-.site-paper .text-white,
-.site-paper .text-slate-50,
-.site-paper .text-slate-100,
-.site-paper .text-slate-200,
-.site-paper .text-slate-300 {
-  color: #060605;
-}
-
-.site-paper .text-slate-400,
-.site-paper .text-slate-500,
-.site-paper .text-slate-600 {
-  color: #5e615a;
-}
-
-/* acentos neon viram carmesim ou tinta */
-.site-paper .text-emerald-200,
-.site-paper .text-emerald-300,
-.site-paper .text-emerald-400,
-.site-paper .text-cyan-200,
-.site-paper .text-cyan-300,
-.site-paper .text-cyan-400,
-.site-paper .text-teal-300,
-.site-paper .text-sky-300,
-.site-paper .text-sky-400,
-.site-paper .text-amber-300,
-.site-paper .text-amber-400,
-.site-paper .text-yellow-400,
-.site-paper .text-purple-300,
-.site-paper .text-purple-400,
-.site-paper .text-violet-300,
-.site-paper .text-violet-400,
-.site-paper .text-indigo-300,
-.site-paper .text-indigo-400,
-.site-paper .text-pink-300,
-.site-paper .text-pink-400,
-.site-paper .text-fuchsia-400,
-.site-paper .text-rose-300,
-.site-paper .text-green-300,
-.site-paper .text-green-400 {
-  color: #b62419;
-}
-
-/* bordas: fio de 1px no lugar de branco-translucido */
-.site-paper .border-white\/10,
-.site-paper .border-white\/5,
-.site-paper .border-white\/20,
-.site-paper .border-slate-700,
-.site-paper .border-slate-800,
-.site-paper .border-slate-900,
-.site-paper .border-cyan-500\/20,
-.site-paper .border-cyan-500\/30,
-.site-paper .border-emerald-500\/20,
-.site-paper .border-emerald-500\/30,
-.site-paper .border-emerald-500\/40 {
-  border-color: #e4e0d5;
-}
-
-/* chips e selos coloridos viram carimbo discreto sobre papel */
-.site-paper .bg-emerald-500\/10,
-.site-paper .bg-emerald-500\/20,
-.site-paper .bg-emerald-500\/30,
-.site-paper .bg-cyan-500\/10,
-.site-paper .bg-cyan-500\/20,
-.site-paper .bg-cyan-500\/30,
-.site-paper .bg-amber-500\/10,
-.site-paper .bg-amber-500\/20,
-.site-paper .bg-purple-500\/10,
-.site-paper .bg-purple-500\/20,
-.site-paper .bg-violet-500\/10,
-.site-paper .bg-violet-500\/20,
-.site-paper .bg-indigo-500\/10,
-.site-paper .bg-indigo-500\/20,
-.site-paper .bg-pink-500\/10,
-.site-paper .bg-pink-500\/20,
-.site-paper .bg-rose-500\/10,
-.site-paper .bg-rose-500\/20,
-.site-paper .bg-white\/\[0\.02\] {
-  background-color: #f3f0e8;
-  background-image: none;
-}
-
-/* gradientos decorativos: none (o papel nao usa gradiente) */
-.site-paper .bg-gradient-to-r,
-.site-paper .bg-gradient-to-l,
-.site-paper .bg-gradient-to-b,
-.site-paper .bg-gradient-to-t,
-.site-paper .bg-gradient-to-tr,
-.site-paper .bg-gradient-to-br {
-  background-image: none;
-}
-
-/* botoes que eram "texto escuro sobre neon" ficam tinta + fio */
-.site-paper .from-cyan-500,
-.site-paper .from-emerald-500,
-.site-paper .from-amber-400,
-.site-paper .to-emerald-500,
-.site-paper .to-cyan-600,
-.site-paper .to-amber-600 {
-  --tw-gradient-from: transparent;
-  --tw-gradient-to: transparent;
-}
-
-.site-paper .shadow-2xl,
-.site-paper .shadow-xl,
-.site-paper .shadow-lg,
-.site-paper .shadow-cyan-500\/20,
-.site-paper .shadow-emerald-500\/20,
-.site-paper .shadow-\[0_0_\#fabd00\] {
-  box-shadow: none;
-}
-
-.site-paper .backdrop-blur-md,
-.site-paper .backdrop-blur-lg,
-.site-paper .backdrop-blur-xl,
-.site-paper .backdrop-blur-sm,
-.site-paper .backdrop-blur {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* cantos 0px, como na vitrine */
-.site-paper .rounded-md,
-.site-paper .rounded-lg,
-.site-paper .rounded-xl,
-.site-paper .rounded-2xl,
-.site-paper .rounded-3xl {
-  border-radius: 0;
-}
-
-.site-paper .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(6, 6, 5, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 6, 5, 0.05) 1px, transparent 1px);
-}
-
-.site-paper .bg-radial-gradient {
-  background: none;
-}
-
-/* fundos escuros escritos como hex arbitrario (mapeados em lote) */
-.site-paper .bg-\[\#090b0d\],
-.site-paper .bg-\[\#090b0c\],
-.site-paper .bg-\[\#0a0c0e\],
-.site-paper .bg-\[\#0b0d0f\],
-.site-paper .bg-\[\#0b0e10\],
-.site-paper .bg-\[\#0c0e0f\],
-.site-paper .bg-\[\#0c1117\],
-.site-paper .bg-\[\#0d0f10\],
-.site-paper .bg-\[\#0d1012\],
-.site-paper .bg-\[\#0f1112\],
-.site-paper .bg-\[\#0f1113\],
-.site-paper .bg-\[\#0f141b\],
-.site-paper .bg-\[\#101214\],
-.site-paper .bg-\[\#101315\],
-.site-paper .bg-\[\#111315\],
-.site-paper .bg-\[\#111416\],
-.site-paper .bg-\[\#111417\],
-.site-paper .bg-\[\#11161d\],
-.site-paper .bg-\[\#121414\],
-.site-paper .bg-\[\#121417\] {
-  background-color: #fbf9f4;
-  background-image: none;
-}
-
-.site-paper .bg-\[\#121517\],
-.site-paper .bg-\[\#121518\],
-.site-paper .bg-\[\#13171b\],
-.site-paper .bg-\[\#131b24\],
-.site-paper .bg-\[\#141719\],
-.site-paper .bg-\[\#14171a\],
-.site-paper .bg-\[\#15181a\],
-.site-paper .bg-\[\#15181b\],
-.site-paper .bg-\[\#161819\],
-.site-paper .bg-\[\#18191a\],
-.site-paper .bg-\[\#181b1e\],
-.site-paper .bg-\[\#1a1e20\],
-.site-paper .bg-\[\#1e2528\],
-.site-paper .bg-\[\#1f2325\],
-.site-paper .bg-\[\#0e1010\],
-.site-paper .bg-\[\#0e1011\] {
-  background-color: #ffffff;
-  background-image: none;
-}
-
-/* textos claros escritos em hex viram tinta */
-.site-paper .text-\[\#f8fafc\],
-.site-paper .text-\[\#e2e8f0\],
-.site-paper .text-\[\#cbd5e1\],
-.site-paper .text-\[\#94a3b8\],
-.site-paper .text-\[\#ffffff\] {
-  color: #060605;
-}
-
-.site-paper .border-\[\#1e293b\],
-.site-paper .border-\[\#0e1010\],
-.site-paper .border-\[\#121517\],
-.site-paper .border-\[\#141719\] {
-  border-color: #e4e0d5;
-}
-
-/* selos solidos escuros viram bloco de tinta com texto papel */
-.site-paper .bg-cyan-500,
-.site-paper .bg-emerald-500,
-.site-paper .bg-emerald-600,
-.site-paper .bg-amber-400,
-.site-paper .bg-amber-500,
-.site-paper .bg-purple-600,
-.site-paper .bg-violet-600 {
-  background-color: #060605;
-}
-
-.site-paper .text-slate-950,
-.site-paper .text-slate-900 {
-  color: #fbf9f4;
-}
-
-.site-paper input,
-.site-paper textarea,
-.site-paper select {
-  color: #060605;
-}
-
-.site-paper ::placeholder {
-  color: #8b8880;
-}
-
-/* ------------------------------------------------------------
-   VARREDURA GERAL .site-paper
-   Pegou as variantes translucidas e hex que ficaram de fora das
-   listas explicitas acima (modais e blocos legados). Ordem das
-   regras importa: a ultima vence em caso de empate de especificidade.
-   ------------------------------------------------------------ */
-.site-paper [class*="bg-slate-950"],
-.site-paper [class*="bg-slate-900"],
-.site-paper [class*="bg-slate-800"] {
-  background-color: #ffffff;
-  background-image: none;
-}
-
-.site-paper [class*="bg-white/"] {
-  background-color: rgba(6, 6, 5, 0.05);
-  background-image: none;
-}
-
-.site-paper [class*="text-white"] {
-  color: #060605;
-}
-
-/* fundos hex escuros: #0x = pagina, #1x = cartao */
-.site-paper [class*="bg-[#0"]:not([class*="bg-[#060605"]) {
-  background-color: #fbf9f4;
-  background-image: none;
-}
-
-.site-paper [class*="bg-[#1"]:not([class*="bg-[#15803"]) {
-  background-color: #ffffff;
-  background-image: none;
-}
-
-/* textos de acento neon viram carmesim */
-.site-paper [class*="text-cyan-"],
-.site-paper [class*="text-emerald-"],
-.site-paper [class*="text-teal-"],
-.site-paper [class*="text-sky-"],
-.site-paper [class*="text-amber-"],
-.site-paper [class*="text-yellow-"],
-.site-paper [class*="text-purple-"],
-.site-paper [class*="text-violet-"],
-.site-paper [class*="text-indigo-"],
-.site-paper [class*="text-pink-"],
-.site-paper [class*="text-rose-"],
-.site-paper [class*="text-fuchsia-"],
-.site-paper [class*="text-green-"] {
-  color: #b62419;
-}
-
-/* todo fio vira fio de papel */
-.site-paper [class*="border-white/"],
-.site-paper [class*="border-slate-6"],
-.site-paper [class*="border-slate-7"],
-.site-paper [class*="border-slate-8"],
-.site-paper [class*="border-slate-9"],
-.site-paper [class*="border-cyan-"],
-.site-paper [class*="border-emerald-"],
-.site-paper [class*="border-teal-"],
-.site-paper [class*="border-amber-"],
-.site-paper [class*="border-purple-"],
-.site-paper [class*="border-violet-"],
-.site-paper [class*="border-indigo-"],
-.site-paper [class*="border-pink-"],
-.site-paper [class*="border-rose-"] {
-  border-color: #e4e0d5;
-}
-
-/* chips translucidos: lavagem de tinta no lugar do neon */
-.site-paper [class*="bg-cyan-500/"],
-.site-paper [class*="bg-cyan-400/"],
-.site-paper [class*="bg-emerald-500/"],
-.site-paper [class*="bg-emerald-400/"],
-.site-paper [class*="bg-teal-500/"],
-.site-paper [class*="bg-sky-500/"],
-.site-paper [class*="bg-amber-500/"],
-.site-paper [class*="bg-amber-400/"],
-.site-paper [class*="bg-purple-500/"],
-.site-paper [class*="bg-violet-500/"],
-.site-paper [class*="bg-indigo-500/"],
-.site-paper [class*="bg-pink-500/"],
-.site-paper [class*="bg-rose-500/"] {
-  background-color: rgba(6, 6, 5, 0.06);
-  background-image: none;
-}
-
-/* selos solidos de neon viram bloco de tinta com texto papel (por ultimo para vencer) */
-.site-paper [class~="bg-cyan-500"],
-.site-paper [class~="bg-cyan-400"],
-.site-paper [class~="bg-emerald-500"],
-.site-paper [class~="bg-emerald-400"],
-.site-paper [class~="bg-emerald-600"],
-.site-paper [class~="bg-teal-400"],
-.site-paper [class~="bg-amber-400"],
-.site-paper [class~="bg-amber-500"],
-.site-paper [class~="bg-purple-600"],
-.site-paper [class~="bg-violet-600"] {
-  background-color: #060605;
-  color: #fbf9f4;
-}
-
-/* cantos, sombras, blur e gradientes decorativos fora do padrao */
-.site-paper [class*="rounded-"]:not([class*="rounded-none"]),
-.site-paper [class*="rounded-["] {
-  border-radius: 0;
-}
-
-.site-paper [class*="shadow-"]:not([class*="shadow-none"]) {
-  box-shadow: none;
-}
-
-.site-paper [class*="backdrop-blur"] {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.site-paper [class*="bg-gradient-to-"],
-.site-paper [class*="bg-linear-to-"] {
-  background-image: none;
-}
-
-/* excecao: texto claro sobre bloco de tinta continua texto de papel */
-.site-paper [class*="bg-[#060605"][class*="text-white"],
-.site-paper [class*="bg-[#0b0e10"][class*="text-white"],
-.site-paper [class*="bg-ink"][class*="text-white"],
-.site-paper [class*="bg-black"][class*="text-white"],
-.site-paper [class~="bg-cyan-500"][class*="text-white"],
-.site-paper [class~="bg-emerald-500"][class*="text-white"],
-.site-paper [class~="bg-amber-500"][class*="text-white"] {
-  color: #fbf9f4;
-}
-
-/* ------------------------------------------------------------
-   Classes globais legadas (mantidas para as telas privadas e
-   componentes fora da vitrine publica). Dentro de .site-paper
-   elas sao sobrescritas pelas regras acima.
-   ------------------------------------------------------------ */
-.glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.glass-card-hover {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.glass-card-hover:hover {
-  border-color: rgba(34, 211, 238, 0.35);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  transform: translateY(-2px);
-}
-
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-}
-
-.bg-radial-gradient {
-  background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.12) 0%, transparent 60%);
-}
-
-/* utilitarios proprios do padrao papel */
-.paper-hairline {
-  border: 1px solid #e4e0d5;
-}
-
+/* Rotulo monoespacado com espacamento amplo. */
 .paper-eyebrow {
   font-family: "Geist Mono", "JetBrains Mono", monospace;
   font-size: 10px;
+  line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5e615a;
+  color: var(--color-muted);
+}
+.paper-eyebrow-accent { color: var(--color-accent); }
+
+/* Cartao-base: superficie + fio + canto 0. */
+.paper-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 0;
 }
 
+/* Botoes. */
 .btn-ink {
-  background-color: #060605;
-  color: #fbf9f4;
+  background: var(--color-ink);
+  color: var(--color-paper);
   border-radius: 0;
-  font-family: "Geist Mono", "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 12px 20px;
+  font-weight: 700;
+  transition: transform 260ms cubic-bezier(0.16, 1, 3, 1), background 200ms ease, box-shadow 240ms ease;
 }
-
+.btn-ink:hover {
+  background: #ffffff;
+  box-shadow: 0 14px 40px -18px rgba(242, 239, 230, 0.55);
+}
 .btn-crimson {
-  background-color: #b62419;
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border-radius: 0;
-  font-family: "Geist Mono", "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 12px 20px;
+  font-weight: 700;
+  transition: transform 260ms cubic-bezier(0.16, 1, 3, 1), box-shadow 240ms ease, filter 200ms ease;
 }
-
+.btn-crimson:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 16px 44px -16px rgba(250, 189, 0, 0.55);
+}
 .btn-hairline {
-  border: 1px solid #c7c7bf;
-  color: #060605;
-  border-radius: 0;
-  font-family: "Geist Mono", "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 12px 20px;
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
   background: transparent;
-}
-
-/* Custom scrollbars (papel) */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f3f0e8;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c7c7bf;
   border-radius: 0;
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+.btn-hairline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.btn-ghost {
+  color: var(--color-muted);
+  background: transparent;
+  transition: color 160ms ease, background 160ms ease;
+}
+.btn-ghost:hover { color: var(--color-ink); background: rgba(242, 239, 230, 0.05); }
+
+/* Subida do card. */
+.paper-lift {
+  transition: transform 320ms cubic-bezier(0.16, 1, 3, 1), border-color 260ms ease, box-shadow 320ms ease, background 260ms ease;
+}
+.paper-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 189, 0, 0.45);
+  box-shadow: 0 26px 54px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(242, 239, 230, 0.06);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #060605;
+/* Grelha de fundo estilo blueprint. */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 230, 0.045) 1px, transparent 1px);
+}
+.bg-grid-fine {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 230, 0.035) 1px, transparent 1px);
+}
+.bg-grid-rgba {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(69, 224, 210, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 224, 210, 0.06) 1px, transparent 1px);
+}
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(250, 189, 0, 0.16) 0%, rgba(13, 16, 17, 0) 70%);
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+.tech-globe-ambient {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 189, 0, 0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #12171a 0%, #0d1011 100%);
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Barra âmbar que preenche ao entrar na viewport. */
+.rule-fill { position: relative; overflow: hidden; background: var(--color-hairline); }
+.rule-fill::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--rule-progress, 0);
+  background: var(--color-accent);
+  transition: width 80ms linear;
 }
 
-.animate-fade-in {
-  animation: fade-in-up 0.22s ease-out both;
+/* Linhas de tabela / zebrado. */
+.hairline-row { border-bottom: 1px solid var(--color-hairline); }
+.zebra-alt { background: rgba(242, 239, 230, 0.025); }
+
+/* ============================================================
+   CAMADA DE MOTION
+   Toda animacao mora aqui. Com `prefers-reduced-motion` ou
+   `html[data-motion="off"]` nada se move: o conteudo aparece pronto.
+   ============================================================ */
+@keyframes techPulseRing {
+  0%   { transform: scale(0.55); opacity: 0.55; }
+  70%  { opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes techBlink {
+  0%, 45%  { opacity: 1; }
+  50%, 95% { opacity: 0.15; }
+  100%     { opacity: 1; }
+}
+@keyframes techScanY {
+  0%   { transform: translateY(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+@keyframes techMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes techSheen {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+@keyframes techFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes techSpinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes techGridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 64px 64px; }
 }
 
-.animate-shake {
-  animation: shake 0.3s ease-in-out;
+.anim-ring { animation: techPulseRing 3.2s cubic-bezier(0.16, 1, 3, 1) infinite; }
+.anim-blink { animation: techBlink 1.8s steps(1, end) infinite; }
+.anim-scan { animation: techScanY 9s linear infinite; }
+.anim-float { animation: techFloat 6s ease-in-out infinite; }
+.anim-spin-slow { animation: techSpinSlow 28s linear infinite; }
+.anim-grid-drift { animation: techGridDrift 24s linear infinite; }
+
+/* Marquee de tecnologias (a lista vem duplicada no JSX). */
+.tech-marquee { overflow: hidden; }
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techMarquee 34s linear infinite;
+}
+.tech-marquee:hover .tech-marquee-track { animation-play-state: paused; }
+
+/* Brilho que atravessa o cartao no hover. */
+.sheen-host { position: relative; overflow: hidden; }
+.sheen-host::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(250, 189, 0, 0.16), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.sheen-host:hover::after { opacity: 1; animation: techSheen 900ms cubic-bezier(0.16, 1, 3, 1) 1; }
+
+/* Foco em dados: o fio do cartao acende na borda interna. */
+.rim-hover { transition: box-shadow 320ms ease, border-color 320ms ease; }
+.rim-hover:hover {
+  box-shadow: inset 0 0 0 1px rgba(250, 189, 0, 0.35), 0 22px 50px -30px rgba(0, 0, 0, 0.9);
 }
 
-@keyframes kenburns-slow {
-  0% {
-    transform: scale(1.02) translate(0%, 0%);
-  }
-  50% {
-    transform: scale(1.08) translate(-1.5%, -1%);
-  }
-  100% {
-    transform: scale(1.02) translate(0%, 0%);
-  }
+/* Reveal controlado por classe (usado onde o IntersectionObserver marca .is-in). */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 3, 1), transform 640ms cubic-bezier(0.16, 1, 3, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Mascara de linha para titulos. */
+.line-mask > span {
+  display: block;
+  overflow: hidden;
+}
+.line-mask > span > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 900ms cubic-bezier(0.16, 1, 3, 1);
+}
+.line-mask.is-in > span > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-ring, .anim-blink, .anim-scan, .anim-float, .anim-spin-slow,
+  .anim-grid-drift, .tech-marquee-track { animation: none !important; }
+  .sheen-host::after { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .line-mask > span > span { transform: none; transition: none; }
+  .paper-lift:hover { transform: none; }
+  .rule-fill::after { transition: none; }
 }
 
-@keyframes scanline-radar {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.6;
-  }
-  85% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(1000%);
-    opacity: 0;
-  }
+html[data-motion="off"] .anim-ring,
+html[data-motion="off"] .anim-blink,
+html[data-motion="off"] .anim-scan,
+html[data-motion="off"] .anim-float,
+html[data-motion="off"] .anim-spin-slow,
+html[data-motion="off"] .anim-grid-drift,
+html[data-motion="off"] .tech-marquee-track { animation: none !important; }
+html[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
+html[data-motion="off"] .line-mask > span > span { transform: none; transition: none; }
+
+/* ============================================================
+   AREA PRIVADA (continua escura, sem herdar os tokens publicos)
+   ============================================================ */
+.owner-console {
+  --color-paper: #0b0d0e;
+  --color-paper-2: #101416;
+  --color-card: #14181b;
+  --color-ink: #f6f5f2;
+  --color-ink-2: #d9d7d1;
+  --color-muted: #979e9c;
+  --color-rule: #2a3034;
+  --color-hairline: rgba(246, 245, 242, 0.11);
+  --color-accent: #fabd00;
+  background: #0b0d0e;
+  color: #f6f5f2;
 }
 
-@keyframes tech-pulse {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.04);
-  }
-}
-
-.animate-kenburns {
-  animation: kenburns-slow 24s ease-in-out infinite alternate;
-}
-
-.animate-scanline {
-  animation: scanline-radar 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.animate-tech-pulse {
-  animation: tech-pulse 6s ease-in-out infinite;
+@media print {
+  body { background: #ffffff; color: #000000; }
 }
