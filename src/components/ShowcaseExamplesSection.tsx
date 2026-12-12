@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { LayoutGrid, ArrowRight, Target } from 'lucide-react';
 import { LineMaskTitle, ScrambleText } from '../motion';
+import exampleHealth from '../assets/images/exemplo_landing_servico_1792676479718.jpg';
+import exampleTech from '../assets/images/exemplo_landing_tech_1792676479800.jpg';
 
 const INK = 'var(--color-ink)';
 const ACCENT = 'var(--color-accent)';
@@ -33,12 +35,12 @@ export const ShowcaseExamplesSection: React.FC<ShowcaseExamplesSectionProps> = (
     {
       title: 'Exemplo: Clínica de Saúde Avançada',
       description: 'Landing page focada em conversão para serviços de saúde, com destaque para agendamentos rápidos e credibilidade.',
-      image: '/src/assets/images/exemplo_landing_servico_1792676479718.jpg'
+      image: exampleHealth
     },
     {
       title: 'Exemplo: Consultoria B2B Tech',
       description: 'Landing page focada em B2B para consultorias de transformação digital, com foco em dados e estratégias de crescimento.',
-      image: '/src/assets/images/exemplo_landing_tech_1792676479800.jpg'
+      image: exampleTech
     }
   ];
 

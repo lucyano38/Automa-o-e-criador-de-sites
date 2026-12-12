@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useMotionPreference } from '../motion';
+import InteractiveVideoBackground from './InteractiveVideoBackground';
 
 
 /**
@@ -141,6 +142,8 @@ const TechBackground: React.FC = () => {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {/* video interativo de fundo (parallax suave, sem capturar cliques) */}
+      <InteractiveVideoBackground />
       {/* grelha blueprint com deriva */}
       <div className="anim-grid-drift absolute inset-0 bg-grid-pattern opacity-70" />
       {/* nos e fios */}

@@ -1,4 +1,6 @@
 import { Project } from '../types';
+import sosPreview from '../assets/images/sos_cuidadores_preview_1786575237737.jpg';
+import focoPreview from '../assets/images/foco_em_dados_preview_1786575253931.jpg';
 
 export const PROJECTS_DATA: Project[] = [
   {
@@ -24,7 +26,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: 'Satisfação', value: '4.9/5.0' }
     ],
     tags: ['Website', 'Acessibilidade', 'WhatsApp API', 'Formulários Inteligentes', 'SEO'],
-    imageUrl: '/src/assets/images/sos_cuidadores_preview_1786575237737.jpg',
+    imageUrl: sosPreview,
     featured: true
   },
   {
@@ -50,7 +52,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: 'Painéis Ativos', value: 'Tempo Real' }
     ],
     tags: ['Data Analytics', 'BI', 'Dashboards', 'Telegram Bot', 'SQL', 'Python/Node'],
-    imageUrl: '/src/assets/images/foco_em_dados_preview_1786575253931.jpg',
+    imageUrl: focoPreview,
     featured: true
   },
   {

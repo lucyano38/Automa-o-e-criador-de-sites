@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Monitor, Layout, Zap, Target } from 'lucide-react';
 import { LineMaskTitle, ScrambleText } from '../motion';
+import exampleTech from '../assets/images/exemplo_landing_tech_1792676479800.jpg';
 
 const INK = 'var(--color-ink)';
 const ACCENT = 'var(--color-accent)';
@@ -71,7 +72,7 @@ export const MockupShowcase: React.FC<MockupShowcaseProps> = ({ onOpenWhatsAppWi
                 </span>
               </div>
               <img
-                src="/src/assets/images/exemplo_landing_tech_1792676479800.jpg"
+                src={exampleTech}
                 alt="Exemplo de Site Profissional"
                 referrerPolicy="no-referrer"
                 className="block h-auto w-full"
