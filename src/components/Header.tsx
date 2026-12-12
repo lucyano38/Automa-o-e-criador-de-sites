@@ -249,18 +249,15 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenWhatsApp}
-              className="max-w-[190px] cursor-pointer px-3 py-2.5 text-center leading-tight transition-opacity hover:opacity-85 focus:outline-none xl:max-w-none xl:px-4 xl:whitespace-nowrap"
-              style={{
-                ...monoLabel,
-                fontSize: 10,
-                color: 'var(--color-paper)',
-                backgroundColor: ACCENT,
-                borderRadius: 0,
-                overflowWrap: 'break-word',
-              }}
+              className="hidden h-11 w-11 cursor-pointer items-center justify-center transition-opacity hover:opacity-85 focus:outline-none xl:flex xl:h-auto xl:w-auto xl:max-w-none xl:whitespace-nowrap xl:px-4 xl:py-2.5"
+              style={{ color: 'var(--color-paper)', backgroundColor: ACCENT, borderRadius: 0 }}
+              aria-label="Falar no WhatsApp"
               title="Falar no WhatsApp"
             >
-              Falar no WhatsApp
+              <MessageSquare className="h-4 w-4 xl:hidden" />
+              <span className="hidden text-[11px] font-medium xl:inline" style={{ fontFamily: monoLabel.fontFamily, letterSpacing: monoLabel.letterSpacing }}>
+                Falar no WhatsApp
+              </span>
             </button>
           </div>
 
