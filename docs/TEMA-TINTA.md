@@ -102,6 +102,18 @@ quanto os kits de JS, inclusive o canvas do fundo (que vira quadro estatico).
   o proximo ajuste de paleta. `audit-css.cjs` compara o CSS com a versao publicada e
   avisa se algum utilitario ainda usado desapareceu.
 - Antes de publicar: `npx tsc --noEmit` e `npx vite build`.
+- Depois de publicar, rodar o Lighthouse (pegou bugs reais de tema/contraste e de formulario):
+
+  ```powershell
+  $env:CHROME_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+  npx --yes lighthouse https://focoemdados.com.br --only-categories=accessibility,seo --output-path=lh.json
+  ```
+
+  Meta: acessibilidade 100. O primeiro passe deu 87 por label sem `htmlFor`, `select` sem nome,
+  `dt`/`dd` fora de `dl`, salto de `h2` para `h4` e `input type=range` sem `aria-label`.
+  Sem leitura de imagem disponivel, a conferencia visual e feita assim: `vite preview` +
+  Edge headless `--dump-dom` (conta classes: `line-mask`, `band-veil`, `anim-pop`) e
+  `--screenshot` com medicao de luminancia por regiao em PowerShell (System.Drawing).
 - Area privada nao herda o tema: as rotas `/dashboard`, `/prospecting`, `/crm`,
   `/content`, `/data-analysis`, `/site-builder`, `/produtividade`, `/editor-pro` e
   `/login` mantem `bg-[#0d0f10]` + classes Tailwind proprias. `ExecutionDashboard`
