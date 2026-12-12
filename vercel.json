@@ -1,5 +1,17 @@
 {
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/audio-notes/genius-switch",
+      "destination": "/genius-switch/",
+      "permanent": false
+    },
+    {
+      "source": "/audio-notes/genius-switch/",
+      "destination": "/genius-switch/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|compre\\.html|review-memory-foam-pillow\\.html|review-woodworking-plans\\.html|genius-switch/).*)",
