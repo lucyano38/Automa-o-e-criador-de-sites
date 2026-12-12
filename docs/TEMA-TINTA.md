@@ -76,8 +76,22 @@ Utilitarios de CSS: `.anim-ring`, `.anim-blink`, `.anim-scan`, `.anim-float`,
 `.anim-spin-slow`, `.anim-grid-drift`, `.tech-marquee`, `.sheen-host`, `.rim-hover`,
 `.reveal`, `.line-mask`, `.rule-fill`.
 
-`html[data-motion="off"]` desliga tudo (o hook esta no CSS para permitir um botao
-de "menos movimento" sem reescrever componentes).
+`html[data-motion="off"]` desliga tudo. O botao **"Menos movimento"** no rodape
+(`Footer.tsx`) grava `localStorage['fd-motion']` e marca o atributo; um script inline
+em [index.html](../index.html) reaplica a preferencia antes da primeira pintura e
+`useMotionPreference()` (em `src/motion/index.tsx`) junta a preferencia do sistema
+(`prefers-reduced-motion`) com o botao — entao o interruptor derruba tanto o CSS
+quanto os kits de JS, inclusive o canvas do fundo (que vira quadro estatico).
+
+## Cartao de compartilhamento e SEO
+
+- `public/og.jpg` (1200x630, ~110 kB): regerar com `powershell scripts/gera-og.ps1`.
+  Ele desenha a mesma paleta (grafite + glow âmbar/violeta/ciano + rede de nos), entao
+  mexer nos tokens exige rodar o script de novo.
+- `index.html` traz `og:image`, `og:url`, `og:locale`, `canonical` e `twitter:image`
+  (e-mail/WhatsApp mostram o cartao grande).
+- `public/robots.txt` libera as paginas publicas e bloqueia area logada + `api/`;
+  `public/sitemap.xml` lista `/` e `/vitrine`.
 
 ## Como nao quebrar
 
