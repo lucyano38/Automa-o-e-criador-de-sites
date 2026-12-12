@@ -1,6 +1,7 @@
 import React from 'react';
 import { Testimonial } from '../types';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
+import { LineMaskTitle, Reveal, ScrambleText, Spotlight, StaggerGroup, StaggerItem } from '../motion';
 
 const INK = 'var(--color-ink)';
 const INK_2 = 'var(--color-ink-2)';
@@ -55,22 +56,26 @@ export const TestimonialsSection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto mb-14">
           <p className="text-[11px] uppercase tracking-[0.22em]" style={{ ...MONO, color: ACCENT }}>
-            FIG. 03 · Depoimentos & Recomendação
+            <ScrambleText text="FIG. 03 · Depoimentos & Recomendação" />
           </p>
-          <h2 className="mt-6 text-[28px] leading-[1.1] font-bold text-ink sm:text-[36px]" style={DISPLAY}>
-            O Que Dizem Parceiros & Clientes
-          </h2>
-          <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.65]" style={{ color: INK_2 }}>
-            Histórias de quem confia no trabalho do Luciano em desenvolvimento web, automações de mensagens e estratégia visual.
-          </p>
+          <LineMaskTitle
+            className="mt-6 text-[28px] leading-[1.1] font-bold text-ink sm:text-[36px]"
+            style={DISPLAY}
+            lines={['O Que Dizem Parceiros', '& Clientes']}
+          />
+          <Reveal delay={0.1} y={12}>
+            <p className="mt-4 max-w-[68ch] text-[14px] leading-[1.65]" style={{ color: INK_2 }}>
+              Histórias de quem confia no trabalho do Luciano em desenvolvimento web, automações de mensagens e estratégia visual.
+            </p>
+          </Reveal>
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6" amount={0.15}>
           {testimonials.map((item, idx) => (
-            <div
-              key={item.id}
-              className="rounded-none p-6 flex flex-col justify-between space-y-6 relative bg-card border border-[var(--color-hairline)] hover:border-[var(--color-accent)] transition-colors"
+            <StaggerItem key={item.id} className="h-full">
+            <Spotlight
+              className="sheen-host rim-hover rounded-none p-6 flex flex-col justify-between space-y-6 relative bg-card border border-[var(--color-hairline)] hover:border-[var(--color-accent)] transition-colors h-full"
             >
               <div className="space-y-4">
                 {/* Rating & Highlight */}
@@ -81,7 +86,13 @@ export const TestimonialsSection: React.FC = () => {
                     </span>
                     <div className="flex items-center gap-1" style={{ color: INK }}>
                       {[...Array(item.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5" style={{ fill: INK }} />
+                        <span
+                          key={i}
+                          className="anim-pop inline-block"
+                          style={{ animationDelay: `${idx * 90 + i * 70}ms` }}
+                        >
+                          <Star className="w-3.5 h-3.5" style={{ fill: INK }} />
+                        </span>
                       ))}
                     </div>
                   </div>
@@ -118,9 +129,10 @@ export const TestimonialsSection: React.FC = () => {
                 </div>
               </div>
 
-            </div>
+            </Spotlight>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
       </div>
     </section>

@@ -38,6 +38,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
@@ -316,6 +317,11 @@
 }
 
 .anim-ring { animation: techPulseRing 3.2s cubic-bezier(0.16, 1, 3, 1) infinite; }
+@keyframes techPop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-pop { animation: techPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .anim-blink { animation: techBlink 1.8s steps(1, end) infinite; }
 .anim-scan { animation: techScanY 9s linear infinite; }
 .anim-float { animation: techFloat 6s ease-in-out infinite; }
@@ -375,7 +381,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .anim-ring, .anim-blink, .anim-scan, .anim-float, .anim-spin-slow,
-  .anim-grid-drift, .tech-marquee-track { animation: none !important; }
+  .anim-grid-drift, .anim-pop, .tech-marquee-track { animation: none !important; }
   .sheen-host::after { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .line-mask > span > span { transform: none; transition: none; }
@@ -383,13 +389,16 @@
   .rule-fill::after { transition: none; }
 }
 
+html[data-motion="off"] { scroll-behavior: auto; }
 html[data-motion="off"] .anim-ring,
 html[data-motion="off"] .anim-blink,
 html[data-motion="off"] .anim-scan,
 html[data-motion="off"] .anim-float,
 html[data-motion="off"] .anim-spin-slow,
 html[data-motion="off"] .anim-grid-drift,
+html[data-motion="off"] .anim-pop,
 html[data-motion="off"] .tech-marquee-track { animation: none !important; }
+html[data-motion="off"] .sheen-host::after { display: none; }
 html[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
 html[data-motion="off"] .line-mask > span > span { transform: none; transition: none; }
 

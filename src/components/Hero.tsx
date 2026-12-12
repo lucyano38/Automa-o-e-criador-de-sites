@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   MessageSquare,
@@ -19,6 +19,7 @@ import {
   StaggerItem,
   TextShimmer,
   Tilt,
+  useMotionPreference,
 } from '../motion';
 
 interface HeroProps {
@@ -89,7 +90,7 @@ export const Hero: React.FC<HeroProps> = ({
   onLogin,
   setActiveTab
 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
 
   const scrollTo = (id: string) => {
     if (setActiveTab) {

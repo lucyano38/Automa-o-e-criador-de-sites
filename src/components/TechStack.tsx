@@ -1,7 +1,14 @@
 import React from 'react';
-import { useReducedMotion } from 'motion/react';
+
 import { Cpu, Code2, Server, Globe, MessageSquare, BarChart3, Instagram } from 'lucide-react';
-import { LineMaskTitle, Reveal, ScrambleText, StaggerGroup, StaggerItem } from '../motion';
+import {
+  LineMaskTitle,
+  Reveal,
+  ScrambleText,
+  StaggerGroup,
+  StaggerItem,
+  useMotionPreference,
+} from '../motion';
 
 const INK = 'var(--color-ink)';
 const INK_2 = 'var(--color-ink-2)';
@@ -20,7 +27,7 @@ const MARQUEE = [
 ];
 
 export const TechStack: React.FC = () => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const stackCategories = [
     {
       category: 'Websites & Landing Pages',

@@ -144,7 +144,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div key={activeCategory} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {isLoading ? (
                 Array.from({ length: 3 }).map((_, i) => (
                   <div key={i} className="overflow-hidden bg-card border border-[var(--color-hairline)] h-[400px]">
@@ -164,7 +164,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenWhatsA
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
-                    className="overflow-hidden flex flex-col justify-between group bg-card border border-[var(--color-hairline)] hover:border-ink transition-colors"
+                    className="sheen-host rim-hover overflow-hidden flex flex-col justify-between group bg-card border border-[var(--color-hairline)] hover:border-ink transition-colors"
                   >
                     <div className="relative h-48 w-full bg-paper-2 overflow-hidden">
                       <img

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useMotionPreference } from '../motion';
+
 
 /**
  * Fundo tecnologico do site publico (volta do tema anterior, 12/12/2026).
@@ -28,7 +29,7 @@ const CYAN = '69, 224, 210';
 
 const TechBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
 
   useEffect(() => {
     const canvas = canvasRef.current;

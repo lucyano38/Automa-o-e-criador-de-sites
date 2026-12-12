@@ -36,6 +36,23 @@ const DISPLAY: React.CSSProperties = { fontFamily: '"Archivo", "Plus Jakarta San
 
 export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isOwner }) => {
   const [activeModal, setActiveModal] = useState<'termos' | 'privacidade' | null>(null);
+  // Kill-switch de animacao: grava a preferencia e marca <html data-motion="off">.
+  const [motionOff, setMotionOff] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.motion === 'off',
+  );
+  const toggleMotion = () => {
+    const next = !motionOff;
+    setMotionOff(next);
+    if (typeof document !== 'undefined') {
+      if (next) document.documentElement.dataset.motion = 'off';
+      else delete document.documentElement.dataset.motion;
+      try {
+        window.localStorage.setItem('fd-motion', next ? 'off' : 'on');
+      } catch {
+        /* preferencia nao sobrevive ao recarregar, ok */
+      }
+    }
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -296,7 +313,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuthModal, onNavigate, isO
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-end">
+            <button
+              onClick={toggleMotion}
+              className="flex min-h-[38px] cursor-pointer items-center gap-2 px-3.5 py-2 transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              style={{ ...MONO, fontSize: 10, color: MUTED, border: `1px solid ${RULE}`, borderRadius: 0, backgroundColor: PAPER_2 }}
+              title="Liga ou desliga as animações do site"
+              aria-pressed={motionOff}
+            >
+              <span style={{ color: motionOff ? MUTED : ACCENT }}>{motionOff ? '○' : '●'}</span>
+              <span>{motionOff ? 'Movimento desligado' : 'Menos movimento'}</span>
+            </button>
+
             {onOpenAuthModal && (
               <button
                 onClick={onOpenAuthModal}

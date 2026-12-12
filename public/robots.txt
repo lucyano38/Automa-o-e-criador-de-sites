@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /prospecting
+Disallow: /crm
+Disallow: /content
+Disallow: /data-analysis
+Disallow: /site-builder
+Disallow: /produtividade
+Disallow: /editor-pro
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://focoemdados.com.br/sitemap.xml

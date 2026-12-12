@@ -29,10 +29,36 @@ import {
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 /* ------------------------------------------------------------
+   useMotionPreference: junta prefers-reduced-motion do sistema com
+   o botao "Menos movimento" (html[data-motion="off"]). Todos os kits
+   usam isto, entao o interruptor do rodape desliga o JS e o CSS.
+   ------------------------------------------------------------ */
+export const useMotionPreference = (): boolean => {
+  const systemReduce = Boolean(useReducedMotion());
+  const [switchedOff, setSwitchedOff] = useState(() => {
+    if (typeof document === 'undefined') return false;
+    return document.documentElement.dataset.motion === 'off';
+  });
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const root = document.documentElement;
+    const sync = () => setSwitchedOff(root.dataset.motion === 'off');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return systemReduce || switchedOff;
+};
+
+
+/* ------------------------------------------------------------
    ScrollProgress: fio âmbar no topo que preenche com o scroll.
    ------------------------------------------------------------ */
 export const ScrollProgress: React.FC = () => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll();
   const width = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.3 });
   if (reduce) return null;
@@ -75,7 +101,7 @@ export const Reveal: React.FC<RevealProps> = ({
   once = true,
   as = 'div',
 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const Tag = MOTION_TAGS[as];
   const Plain = as as any;
   if (reduce) {
@@ -104,7 +130,7 @@ export const StaggerGroup: React.FC<{
   style?: React.CSSProperties;
   amount?: number;
 }> = ({ children, className = '', style, amount = 0.2 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return <div className={className} style={style}>{children}</div>;
   return (
     <motion.div
@@ -125,7 +151,7 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
   className = '',
   y = 20,
 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
@@ -152,7 +178,7 @@ export const LineMaskTitle: React.FC<{
   delay?: number;
   as?: 'h1' | 'h2' | 'h3';
 }> = ({ lines, className = '', lineClassName = '', style, delay = 0, as = 'h2' }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
   const Heading = as;
@@ -179,7 +205,7 @@ export const CountUp: React.FC<{
   className?: string;
   style?: React.CSSProperties;
 }> = ({ to, decimals = 0, prefix = '', suffix = '', duration = 1.5, className = '', style }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const [value, setValue] = useState(reduce ? to : 0);
@@ -216,7 +242,7 @@ export const ScrambleText: React.FC<{
   style?: React.CSSProperties;
   speed?: number;
 }> = ({ text, className = '', style, speed = 26 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const [out, setOut] = useState(reduce ? text : '');
@@ -264,7 +290,7 @@ export const MagneticButton: React.FC<{
   strength?: number;
   ariaLabel?: string;
 }> = ({ children, className = '', onClick, href, strength = 0.28, ariaLabel }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -315,7 +341,7 @@ export const Tilt: React.FC<{
   max?: number;
   glare?: boolean;
 }> = ({ children, className = '', max = 6, glare = true }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -380,7 +406,7 @@ export const Spotlight: React.FC<{
   radius?: number;
   color?: string;
 }> = ({ children, className = '', style, radius = 340, color = 'rgba(250,189,0,0.14)' }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
@@ -413,7 +439,7 @@ export const Spotlight: React.FC<{
 export function useParallax(distance = 40) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const flat = useMotionValue(0);
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
   return { ref, y: reduce ? flat : y };
@@ -455,7 +481,7 @@ export const TextShimmer: React.FC<{ children: React.ReactNode; className?: stri
   children,
   className = '',
 }) => {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return <span className={className}>{children}</span>;
   return (
     <motion.span

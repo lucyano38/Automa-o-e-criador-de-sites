@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, MessageSquare, ArrowRight, LogIn } from 'lucide-react';
-import { MagneticButton, useScrollProgress } from '../motion';
+import {
+  MagneticButton,
+  useMotionPreference,
+  useScrollProgress,
+} from '../motion';
 
 interface HeaderProps {
   activeTab: string;
@@ -27,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const scrollProgress = useScrollProgress();
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
 
   useEffect(() => {
     const handleScroll = () => {

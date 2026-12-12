@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { HelpCircle, ChevronDown } from 'lucide-react';
-import { Reveal } from '../motion';
+import {
+  Reveal,
+  useMotionPreference,
+} from '../motion';
 
 const INK = 'var(--color-ink)';
 const INK_2 = 'var(--color-ink-2)';
@@ -20,7 +23,7 @@ function wire(style: React.CSSProperties = {}): React.CSSProperties {
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   const faqs = [
     {
