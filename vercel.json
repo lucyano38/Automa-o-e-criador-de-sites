@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|compre\\.html|review-memory-foam-pillow\\.html|review-woodworking-plans\\.html|genius-switch/).*)",
+      "source": "/((?!api/|compre\\.html|review-memory-foam-pillow\\.html|review-woodworking-plans\\.html|genius-switch/|ia-que-vende/).*)",
       "destination": "/index.html"
     }
   ]

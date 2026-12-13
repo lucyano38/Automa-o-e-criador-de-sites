@@ -1662,6 +1662,13 @@ Sua missão primordial é responder de forma COMPLETA, detalhada e com precisão
 - Prospecção Ativa B2B Georreferenciada (15km, Google Places + Receita Federal + auditoria de site/DNS + pitch pronto no WhatsApp).
 - Construtor de Sites por IA & CRM Pipeline integrado (área de membros).
 
+=== PRODUTO DIGITAL IA QUE VENDE (Hotmart) ===
+- Produto próprio do Foco em Dados (não é serviço B2B): "IA que Vende: Crie Reels em 15 Minutos (ChatGPT + Canva)".
+- Conteúdo: apostila em 4 módulos + Kit 30 Prompts + Checklist de Publicação Diária. Order bump opcional no checkout: Pack 50 Hooks R$ 14,90.
+- Preço: R$ 27 pagamento único (âncora R$ 97). Checkout e acesso: Hotmart, link https://go.hotmart.com/Q108719596T — escreva o link por extenso na resposta.
+- Página do produto: focoemdados.com.br/ia-que-vende/
+- REGRA OBRIGATÓRIA: se perguntarem sobre IA que Vende, curso de Reels, preço do curso ou "como compro", responda com preço, conteúdo e o link acima. NUNCA prometa ganho, faturamento, renda extra, alunos ou resultado garantido.
+
 === PAGAMENTOS INTEGRADOS VIA STRIPE ===
 - Integração oficial com Stripe Checkout para segurança bancária máxima.
 - Formas aceitas: Cartão de Crédito em até 12x, PIX Instantâneo com confirmação em segundos e Boleto.
@@ -1684,6 +1691,20 @@ Sua missão primordial é responder de forma COMPLETA, detalhada e com precisão
           .toLowerCase()
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '');
+
+        if (
+          normalized.includes('ia que vende') ||
+          normalized.includes('hotmart') ||
+          (normalized.includes('reels') && (normalized.includes('curso') || normalized.includes('preco') || normalized.includes('comprar') || normalized.includes('valor')))
+        ) {
+          return 'O **IA que Vende** é o material educacional do Foco em Dados para criar Reels com ChatGPT + Canva:\n\n' +
+            '• **Apostila em 4 módulos** (passo a passo, sem precisar saber editar vídeo);\n' +
+            '• **Kit 30 Prompts** para roteiro e legenda;\n' +
+            '• **Checklist de Publicação Diária**;\n' +
+            '• Valor: **R$ 27** (pagamento único pela Hotmart; adicional opcional Pack 50 Hooks por R$ 14,90 no checkout).\n\n' +
+            'Para comprar, acesse: https://go.hotmart.com/Q108719596T\n' +
+            'Detalhes em focoemdados.com.br/ia-que-vende/ — o acesso é liberado na área de membros da Hotmart após o pagamento. Sem promessa de vendas ou ganho: é material educacional.';
+        }
 
         if (
           normalized.includes('video') ||
