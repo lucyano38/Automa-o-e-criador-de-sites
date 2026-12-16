@@ -3,94 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IA que Vende: Crie Reels em 15 Minutos (ChatGPT + Canva) | Foco em Dados</title>
-<meta name="description" content="Apostila prática com 4 módulos, Kit 30 Prompts e Checklist de Publicação Diária para criar Reels com ChatGPT + Canva. Acesso imediato pela Hotmart por R$ 27.">
+<title>IA que Vende: Crie Reels em 15 Minutos | Foco em Dados</title>
+<meta name="description" content="Apostila prática em 4 módulos para criar Reels com ChatGPT e Canva. Inclui 30 prompts prontos e checklist de publicação. R$ 27, acesso imediato pela Hotmart.">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="IA que Vende: Crie Reels em 15 Minutos (ChatGPT + Canva)">
-<meta property="og:description" content="Apostila em 4 módulos + Kit 30 Prompts + Checklist de Publicação Diária. Pagamento único de R$ 27 pela Hotmart, acesso imediato.">
+<meta property="og:description" content="4 módulos + 30 prompts + checklist de publicação. Pagamento único de R$ 27 pela Hotmart, acesso imediato.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://focoemdados.com.br/ia-que-vende/">
 <meta property="og:locale" content="pt_BR">
 <style>
-:root{--ink:#14202b;--soft:#5b6b7a;--line:#e2e8ee;--accent:#155e75;--accent2:#0e4a5c;--bg:#f7fafc;--card:#ffffff}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.brand{font-weight:700;letter-spacing:.2px}
-.brand span{color:var(--soft);font-weight:400}
-.brand a{color:inherit;text-decoration:none}
-main{padding:34px 0 60px}
-h1{font-size:30px;line-height:1.25;margin:0 0 12px}
-h2{font-size:21px;margin:34px 0 10px}
-p{margin:0 0 14px}
-ul{margin:0 0 16px;padding-left:22px}
-li{margin:0 0 7px}
-.lead{font-size:19px;color:#243546}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:22px 0}
-.price{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:0 0 6px}
-.price b{font-size:28px}
-.price .old{color:var(--soft);text-decoration:line-through;font-size:18px}
-.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:600;margin:8px 0 4px;font-size:17px}
-.cta:hover{background:var(--accent2)}
-.cta.wa{background:#128c4b}
-.cta.wa:hover{background:#0d6e3a}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.note{font-size:15px;color:var(--soft)}
-.notice{background:#eef6f9;border:1px solid #cfe3ec;border-radius:10px;padding:14px 16px;font-size:15.5px;color:#24475b}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:15.5px}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
-th{background:#eef4f8}
-footer{border-top:1px solid var(--line);background:#fff;padding:24px 0 40px;font-size:14.5px;color:var(--soft)}
-a{color:var(--accent)}
-.toplink{font-size:14.5px}
-@media (max-width:560px){ h1{font-size:26px} .cta{display:block;text-align:center} }
+:root{--bg:#0d1011;--bg2:#14191c;--card:#171d21;--line:#2a343a;--ink:#f2efe6;--muted:#b7c4ca;--amber:#fabd00;--amber2:#ffc933;--ok:#58d68d;--wa:#1f9d5a;--wa2:#18824b}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--amber)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,16,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:800;letter-spacing:.4px;color:var(--ink);text-decoration:none;font-size:15px}
+.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:0;font-size:12px;margin-top:2px}
+.head-cta{background:var(--amber);color:#111;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.head-cta:hover{background:var(--amber2)}
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 70% 60% at 70% 0%, rgba(250,189,0,.10), transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--amber);border-radius:2px}
+h1{font-size:42px;line-height:1.15;margin:0 0 16px;max-width:760px;letter-spacing:-.5px}
+.lead{font-size:20px;color:#dbe5e8;max-width:720px;margin:0 0 22px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:start;margin-top:10px}
+.bullets{list-style:none;padding:0;margin:0 0 24px}
+.bullets li{padding:8px 0 8px 28px;position:relative;color:#dbe5e8}
+.bullets li:before{content:"✓";position:absolute;left:0;top:8px;color:var(--ok);font-weight:800}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 10px}
+.cta{display:inline-block;background:var(--amber);color:#111;text-decoration:none;padding:16px 26px;border-radius:10px;font-weight:800;font-size:17px}
+.cta:hover{background:var(--amber2)}
+.cta.sec{background:transparent;color:var(--ink);border:1px solid #50606a;font-weight:700}
+.cta.sec:hover{border-color:var(--amber);color:var(--amber)}
+.micro{font-size:14px;color:var(--muted);margin:8px 0 0}
+.price-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.price-card .label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.price .old{color:#8fa0a8;text-decoration:line-through;font-size:20px}
+.price b{font-size:44px;line-height:1;color:var(--ink)}
+.price .once{font-size:15px;color:var(--muted);font-weight:500}
+.price-note{font-size:14px;color:var(--muted);margin:0 0 18px}
+.price-card ul{list-style:none;padding:0;margin:0 0 18px}
+.price-card ul li{padding:7px 0;border-bottom:1px solid #232b30;font-size:15px;color:#dbe5e8;padding-left:22px;position:relative}
+.price-card ul li:before{content:"•";position:absolute;left:4px;color:var(--amber);font-weight:700}
+.price-card ul li:last-child{border-bottom:0}
+.price-card .cta{display:block;text-align:center;width:100%}
+.safe{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+h2{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:700px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .num{display:inline-block;font-size:12px;font-weight:800;color:#111;background:var(--amber);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.card li{margin-bottom:6px}
+.fit{padding:0;margin:0;list-style:none}
+.fit li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid #232b30;color:#dbe5e8;font-size:15px}
+.fit li:last-child{border-bottom:0}
+.fit.yes li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.fit.no li:before{content:"×";position:absolute;left:2px;color:#d07a7a;font-weight:800;font-size:18px;line-height:1}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0}
+.faq summary{padding:16px 18px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:42px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:18px;top:14px;color:var(--amber);font-size:22px;font-weight:400}
+.faq details[open] summary:after{content:"–"}
+.faq .ans{padding:0 18px 16px;color:var(--muted);font-size:15px}
+.faq .ans p{margin:0}
+.cta-band{background:linear-gradient(180deg,#171d21,#12171a);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-band h2{margin:0 0 6px;font-size:28px}
+.cta-band p{margin:0;color:var(--muted)}
+.disclaimer{background:#12171a;border:1px solid #3a3a2a;border-radius:12px;padding:18px 20px;color:#d6d9cf;font-size:15px}
+.disclaimer b{color:var(--ink)}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 10px}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.sticky{display:none}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}h1{font-size:34px}}
+@media (max-width:560px){h1{font-size:30px}.lead{font-size:18px}.cta{display:block;text-align:center}.head-cta{display:none}.sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:rgba(13,16,17,.96);border-top:1px solid var(--line);padding:12px 16px;z-index:30}.sticky a{display:block;background:var(--amber);color:#111;text-align:center;text-decoration:none;padding:14px;border-radius:10px;font-weight:800}body{padding-bottom:76px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap"><span class="brand"><a href="/">Foco em Dados</a> <span>/ produto digital</span></span></div>
-</header>
-<main class="wrap">
-  <p class="toplink"><a href="/">&larr; Voltar à página inicial</a></p>
-  <h1>IA que Vende: Crie Reels em 15 Minutos (ChatGPT + Canva)</h1>
-  <p class="lead">Uma apostila prática, em 4 módulos, para você usar o ChatGPT e o Canva na hora de montar roteiros e artes dos seus Reels, com um passo a passo simples, sem precisar saber editar vídeo.</p>
-
-  <div class="card">
-    <p class="price"><span class="old">R$ 97</span> <b>R$ 27</b> <span class="note">pagamento único, pela Hotmart</span></p>
-    <p class="cta-row">
-      <a class="cta" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Quero o IA que Vende</a>
-      <a class="cta wa" href="https://wa.me/5511994411307?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20IA%20que%20Vende%20(R%24%2027)." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
-    </p>
-    <p class="note">O link acima abre a página de pagamento da Hotmart em nova aba. Nada é cobrado até você concluir a compra lá.</p>
+  <div class="wrap head">
+    <a class="brand" href="/">FOCO EM DADOS <small>Produto digital</small></a>
+    <a class="head-cta" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Quero o IA que Vende</a>
   </div>
+</header>
 
-  <h2>O que você recebe</h2>
-  <ul>
-    <li><b>Apostila em 4 módulos</b> — o passo a passo para criar Reels usando ChatGPT + Canva, do roteiro à publicação.</li>
-    <li><b>Kit 30 Prompts Virais</b> — 30 comandos prontos para colar no ChatGPT e gerar ideias de roteiro e legenda.</li>
-    <li><b>Checklist de Publicação Diária</b> — uma lista simples para organizar a sua rotina de posts, dia após dia.</li>
-    <li><b>Opcional no checkout:</b> o <b>Pack 50 Hooks</b> por R$ 14,90, oferecido como adicional na página de pagamento da Hotmart. É opcional; o IA que Vende funciona sem ele.</li>
-  </ul>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Apostila prática · ChatGPT + Canva</div>
+      <div class="hero-grid">
+        <div>
+          <h1>Crie Reels com ajuda da IA, mesmo começando do zero</h1>
+          <p class="lead">O <b>IA que Vende</b> é um passo a passo em 4 módulos para você usar o ChatGPT e o Canva na hora de montar roteiro, legenda e arte dos seus Reels, sem precisar saber editar vídeo.</p>
+          <ul class="bullets">
+            <li>Roteiros e ideias com comandos prontos para o ChatGPT</li>
+            <li>Montagem no Canva pelo celular ou pelo computador</li>
+            <li>Checklist para organizar sua rotina de publicação</li>
+            <li>Acesso imediato após a confirmação na Hotmart</li>
+          </ul>
+          <div class="cta-row">
+            <a class="cta" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Quero acessar por R$ 27</a>
+            <a class="cta sec" href="#conteudo">Ver o que vem dentro</a>
+          </div>
+          <p class="micro">Pagamento único pela Hotmart. Nada é cobrado até você concluir a compra no checkout.</p>
+        </div>
+        <aside class="price-card" aria-label="Oferta">
+          <div class="label">Oferta de lançamento</div>
+          <div class="price"><span class="old">R$ 97</span> <b>R$ 27</b> <span class="once">pagamento único</span></div>
+          <p class="price-note">Acesso digital pela Hotmart</p>
+          <ul>
+            <li>Apostila em 4 módulos (passo a passo)</li>
+            <li>Kit com 30 prompts prontos</li>
+            <li>Checklist de publicação diária</li>
+            <li>Uso no celular (ChatGPT + Canva)</li>
+          </ul>
+          <a class="cta" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Ir para o checkout seguro</a>
+          <p class="safe">Você será levado à página de pagamento da Hotmart.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-  <div class="notice"><b>Acesso imediato:</b> depois da confirmação do pagamento na Hotmart, o acesso ao material é liberado na área de membros da plataforma, para você baixar e usar quando quiser. É um produto digital: não há envio físico.</div>
+  <section id="conteudo">
+    <div class="wrap">
+      <h2>O que você recebe</h2>
+      <p class="sub">Material direto ao ponto, feito para você abrir, seguir e aplicar no seu ritmo.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="num">MÓDULOS</div>
+          <h3>Apostila em 4 módulos</h3>
+          <p>O caminho completo, do roteiro à publicação:</p>
+          <ul>
+            <li>Como preparar seu ChatGPT para criar roteiros</li>
+            <li>Como montar o Reel no Canva</li>
+            <li>Como publicar com legenda e hashtags</li>
+            <li>Como manter uma rotina simples de posts</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="num">PROMPTS</div>
+          <h3>Kit 30 Prompts Virais</h3>
+          <p>30 comandos prontos para colar no ChatGPT e gerar ideias de roteiro, ganchos e legendas. Você adapta para o seu tema e usa quando quiser.</p>
+        </div>
+        <div class="card">
+          <div class="num">ROTINA</div>
+          <h3>Checklist de Publicação Diária</h3>
+          <p>Uma lista simples para não travar na hora de postar. Ajuda a organizar o que fazer em cada dia, do roteiro à publicação.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin-bottom:6px">Opcional no checkout: Pack 50 Hooks</h3>
+        <p>Na página de pagamento da Hotmart você pode adicionar o <b>Pack 50 Hooks</b> por <b>R$ 14,90</b>. É um extra opcional. O IA que Vende funciona sozinho, sem ele.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>Perguntas frequentes</h2>
-  <p><b>É para iniciante?</b> Sim. A apostila foi escrita em linguagem simples, com o passo a passo em ordem, para quem está começando.</p>
-  <p><b>Preciso saber editar vídeo?</b> Não. O material usa ChatGPT para o roteiro e o Canva para a arte e a montagem, sem softwares profissionais de edição.</p>
-  <p><b>Funciona no celular?</b> As ferramentas usadas (ChatGPT e Canva) têm versão para celular, então dá para acompanhar o passo a passo pelo telefone.</p>
-  <p><b>Como recebo o acesso?</b> O pagamento é feito na Hotmart e o acesso é liberado na área de membros da plataforma logo após a confirmação.</p>
-  <p><b>Quais as formas de pagamento?</b> As opções aparecem no checkout da Hotmart (cartão, Pix e boleto, conforme a plataforma). Confira o valor final na tela antes de confirmar.</p>
+  <section>
+    <div class="wrap">
+      <h2>Para quem é (e para quem não é)</h2>
+      <p class="sub">Para você decidir com clareza antes de comprar.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Faz sentido para você se…</h3>
+          <ul class="fit yes">
+            <li>Você quer começar a postar Reels e não sabe por onde começar.</li>
+            <li>Você já usa Instagram, mas trava na hora de criar roteiro e arte.</li>
+            <li>Você prefere um passo a passo simples, sem termos técnicos.</li>
+            <li>Você quer usar o celular e ferramentas que já conhece (ChatGPT e Canva).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">Não é para você se…</h3>
+          <ul class="fit no">
+            <li>Você procura promessa de faturamento, vendas ou seguidores.</li>
+            <li>Você quer um curso avançado de edição profissional de vídeo.</li>
+            <li>Você não pretende aplicar o passo a passo no seu próprio conteúdo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Aviso importante</h2>
-  <p>Este é um material educacional sobre uso de ferramentas de IA e design. <b>Não há garantia de vendas, de seguidores ou de qualquer resultado financeiro.</b> O que você publicar depende do seu conteúdo, da sua constância e do seu público. Preço e condições são os exibidos no checkout da Hotmart e podem mudar.</p>
+  <section>
+    <div class="wrap">
+      <h2>Como funciona a compra</h2>
+      <p class="sub">Simples e direto, sem complicação.</p>
+      <div class="grid3">
+        <div class="card"><div class="num">1</div><h3>Você clica no botão</h3><p>O botão abre a página de pagamento do produto na Hotmart, em ambiente seguro.</p></div>
+        <div class="card"><div class="num">2</div><h3>Confere e finaliza</h3><p>Você confere o valor e as opções de pagamento (Pix, cartão ou boleto, conforme a Hotmart) antes de concluir.</p></div>
+        <div class="card"><div class="num">3</div><h3>Recebe o acesso</h3><p>Depois da confirmação, o acesso ao material é liberado na área de membros da Hotmart para baixar e usar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>É para iniciante?</summary><div class="ans"><p>Sim. A apostila foi escrita em linguagem simples, com o passo a passo em ordem, para quem está começando.</p></div></details>
+        <details><summary>Preciso saber editar vídeo?</summary><div class="ans"><p>Não. O material usa o ChatGPT para o roteiro e o Canva para a arte e a montagem. Não é preciso usar software profissional de edição.</p></div></details>
+        <details><summary>Funciona no celular?</summary><div class="ans"><p>Sim. O ChatGPT e o Canva têm versão para celular, então dá para acompanhar o passo a passo pelo telefone.</p></div></details>
+        <details><summary>Como recebo o acesso?</summary><div class="ans"><p>O pagamento é feito pela Hotmart. Depois da confirmação, o acesso é liberado na área de membros da plataforma.</p></div></details>
+        <details><summary>Quais são as formas de pagamento?</summary><div class="ans"><p>As opções aparecem no checkout da Hotmart (cartão, Pix e boleto, conforme disponível). Confira o valor final na tela antes de confirmar.</p></div></details>
+        <details><summary>O Pack 50 Hooks é obrigatório?</summary><div class="ans"><p>Não. Ele aparece como oferta adicional no checkout e custa R$ 14,90. O IA que Vende funciona sem ele.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:0;padding-bottom:24px">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Pronto para começar com um passo a passo simples?</h2>
+          <p>Acesso imediato ao IA que Vende por R$ 27, pela Hotmart.</p>
+        </div>
+        <div class="cta-row" style="margin:0">
+          <a class="cta" href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Quero o IA que Vende</a>
+          <a class="cta sec" href="https://wa.me/5511994411307?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20IA%20que%20Vende%20(R%24%2027)." target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+        </div>
+      </div>
+      <div class="disclaimer" style="margin-top:22px">
+        <b>Aviso importante:</b> este é um material educacional sobre uso de ferramentas de IA e design. Não há garantia de vendas, seguidores ou qualquer resultado financeiro. O que você publica depende do seu conteúdo, da sua constância e do seu público. Preço e condições são os exibidos no checkout da Hotmart e podem mudar.
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer>
   <div class="wrap">
-    <p><a href="/">Foco em Dados</a> · <a href="/genius-switch/privacy.html">Política de privacidade</a></p>
-    <p>Produto digital vendido pela Hotmart. Este site fornece informações gerais sobre o produto; nomes e marcas pertencem aos seus donos. Não há garantia de resultado financeiro decorrente do uso do material.</p>
-    <p>&copy; 2026 Foco em Dados.</p>
+    <div class="footer-links">
+      <a href="/">Foco em Dados</a>
+      <a href="/genius-switch/privacy.html">Política de privacidade</a>
+      <a href="https://wa.me/5511994411307" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p>Produto digital vendido pela Hotmart. Este site traz informações gerais sobre o produto; nomes e marcas pertencem aos seus donos.</p>
+    <p>Não há garantia de resultado financeiro decorrente do uso do material. &copy; 2026 Foco em Dados.</p>
   </div>
 </footer>
+
+<div class="sticky"><a href="https://go.hotmart.com/Q108719596T" target="_blank" rel="noopener">Quero acessar por R$ 27</a></div>
 </body>
 </html>
