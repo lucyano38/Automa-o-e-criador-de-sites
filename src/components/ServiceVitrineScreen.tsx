@@ -132,14 +132,15 @@ const SERVICES: Array<{
     deadline: 'PRONTO PARA IMPLANTAR',
     title: 'Sistema de Compras e Controle de Estoque',
     description:
-      'Sistema pronto para pequeno empresário controlar compras e estoque pelo celular ou computador, com login próprio de cada usuário, curva ABC (quais produtos concentram o dinheiro) e sugestão de reposição agrupada por fornecedor, já descontando pedidos em aberto e avisando o pedido mínimo.',
+      'Sistema pronto para pequeno empresário controlar compras e estoque pelo celular ou computador, com login próprio de cada usuário, curva ABC (quais produtos concentram o dinheiro) e sugestão de reposição agrupada por fornecedor, já descontando pedidos em aberto e avisando o pedido mínimo. Teste por 30 dias por R$ 9,90.',
     specs: [
+      { label: 'Teste de 30 dias', value: 'R$ 9,90' },
       { label: 'Curva ABC e alertas de estoque', value: 'Incluso' },
       { label: 'Reposição por fornecedor', value: 'Incluso' },
       { label: 'Login próprio (admin e operador)', value: 'Incluso' },
     ],
     message:
-      'Olá Luciano! Quero conhecer o Sistema de Compras e Controle de Estoque (curva ABC e reposição por fornecedor) para minha empresa.',
+      'Olá Luciano! Quero testar o Sistema de Compras e Controle de Estoque por 30 dias por R$ 9,90 na minha empresa.',
   },
   {
     index: '03',
@@ -195,8 +196,8 @@ const PACKAGES: Array<{ solution: string; scope: string; deadline: string; price
   {
     solution: 'Compras & Estoque',
     scope: 'Curva ABC + Reposição por fornecedor + Login próprio da equipe',
-    deadline: 'Pronto para implantar',
-    price: 'Sob consulta',
+    deadline: 'Teste de 30 dias',
+    price: 'R$ 9,90',
   },
   {
     solution: 'Combo Ecossistema',
