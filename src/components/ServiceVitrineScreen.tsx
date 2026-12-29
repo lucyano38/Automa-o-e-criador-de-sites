@@ -128,6 +128,21 @@ const SERVICES: Array<{
   },
   {
     index: '02',
+    code: 'COMPRAS & ESTOQUE',
+    deadline: 'PRONTO PARA IMPLANTAR',
+    title: 'Sistema de Compras e Controle de Estoque',
+    description:
+      'Sistema pronto para pequeno empresário controlar compras e estoque pelo celular ou computador, com login próprio de cada usuário, curva ABC (quais produtos concentram o dinheiro) e sugestão de reposição agrupada por fornecedor, já descontando pedidos em aberto e avisando o pedido mínimo.',
+    specs: [
+      { label: 'Curva ABC e alertas de estoque', value: 'Incluso' },
+      { label: 'Reposição por fornecedor', value: 'Incluso' },
+      { label: 'Login próprio (admin e operador)', value: 'Incluso' },
+    ],
+    message:
+      'Olá Luciano! Quero conhecer o Sistema de Compras e Controle de Estoque (curva ABC e reposição por fornecedor) para minha empresa.',
+  },
+  {
+    index: '03',
     code: 'WEBSITES & LOJAS',
     deadline: '10 A 15 DIAS ÚTEIS',
     title: 'Websites e Lojas Virtuais',
@@ -142,7 +157,7 @@ const SERVICES: Array<{
       'Olá Luciano! Quero um orçamento de website ou loja virtual com checkout PIX/Stripe.',
   },
   {
-    index: '03',
+    index: '04',
     code: 'PROSPECÇÃO B2B',
     deadline: '5 A 7 DIAS ÚTEIS',
     title: 'Prospecção B2B 24/7',
@@ -175,6 +190,12 @@ const PACKAGES: Array<{ solution: string; scope: string; deadline: string; price
     solution: 'MicroSaaS MVP',
     scope: 'Auth multi-tenant + Assinaturas Stripe + Dashboard e API',
     deadline: '15 a 25 dias úteis',
+    price: 'Sob consulta',
+  },
+  {
+    solution: 'Compras & Estoque',
+    scope: 'Curva ABC + Reposição por fornecedor + Login próprio da equipe',
+    deadline: 'Pronto para implantar',
     price: 'Sob consulta',
   },
   {
