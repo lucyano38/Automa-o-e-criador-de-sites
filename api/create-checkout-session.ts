@@ -25,19 +25,28 @@ const FALLBACK_PRICE_ID: Record<string, string> = {
   'editor-pro': 'STRIPE_EDITOR_PRO_PRICE_ID'
 };
 
+// Catalogo com preco fixo no servidor: o navegador nao consegue alterar o valor.
+const FIXED_PRICE_CATALOG: Record<string, { amount: number; title: string }> = {
+  'compras-estoque-teste': {
+    amount: 990,
+    title: 'Sistema de Compras e Controle de Estoque — teste de 30 dias'
+  }
+};
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Metodo nao permitido' });
   }
 
   const body: Body = req.body || {};
-  const billingMode = body.mode === 'subscription' ? 'subscription' : 'payment';
+  const fixedPrice = FIXED_PRICE_CATALOG[body.serviceId || ''];
+  const billingMode = fixedPrice ? 'payment' : body.mode === 'subscription' ? 'subscription' : 'payment';
   const billingInterval = ['day', 'week', 'month', 'year'].includes(String(body.interval))
     ? String(body.interval)
     : 'month';
-  const amount = Number(body.priceInCents) > 0 ? Number(body.priceInCents) : 49700;
+  const amount = fixedPrice ? fixedPrice.amount : Number(body.priceInCents) > 0 ? Number(body.priceInCents) : 49700;
   const origin = req.headers?.origin || process.env.APP_URL || 'https://focoemdados.com.br';
-  const returnPath = billingMode === 'subscription' ? '/vitrine' : '/';
+  const returnPath = billingMode === 'subscription' || fixedPrice ? '/vitrine' : '/';
   const secretKey = process.env.STRIPE_SECRET_KEY || '';
 
   const envPriceVar = FALLBACK_PRICE_ID[body.serviceId || ''];
@@ -67,7 +76,7 @@ export default async function handler(req: any, res: any) {
           price_data: {
             currency: 'brl',
             product_data: {
-              name: body.title || 'Servico Foco em Dados',
+              name: fixedPrice ? fixedPrice.title : body.title || 'Servico Foco em Dados',
               description: 'Contratacao com valor promocional de entrada - Foco em Dados (focoemdados.com.br)'
             },
             unit_amount: amount,

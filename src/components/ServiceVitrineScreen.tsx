@@ -110,6 +110,7 @@ const SERVICES: Array<{
   description: string;
   specs: Array<{ label: string; value: string }>;
   message: string;
+  checkout?: { serviceId: string; priceInCents: number; cta: string };
 }> = [
   {
     index: '01',
@@ -141,6 +142,11 @@ const SERVICES: Array<{
     ],
     message:
       'Olá Luciano! Quero testar o Sistema de Compras e Controle de Estoque por 30 dias por R$ 9,90 na minha empresa.',
+    checkout: {
+      serviceId: 'compras-estoque-teste',
+      priceInCents: 990,
+      cta: 'Testar 30 dias por R$ 9,90',
+    },
   },
   {
     index: '03',
@@ -228,6 +234,7 @@ export function ServiceVitrineScreen({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [checkoutNote, setCheckoutNote] = useState<string | null>(null);
   const [isSubscribing, setIsSubscribing] = useState<boolean>(false);
+  const [checkoutServiceId, setCheckoutServiceId] = useState<string | null>(null);
 
   const openWhatsApp = (message: string) => {
     if (onOpenWhatsAppWithMessage) {
@@ -280,6 +287,36 @@ export function ServiceVitrineScreen({
       setCheckoutNote('Não foi possível abrir o checkout agora. Fale comigo pelo WhatsApp para concluir a assinatura.');
     } finally {
       setIsSubscribing(false);
+    }
+  };
+
+  const startServiceCheckout = async (service: (typeof SERVICES)[number]) => {
+    if (!service.checkout) return;
+    setCheckoutServiceId(service.checkout.serviceId);
+    setCheckoutNote(null);
+    try {
+      const res = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          serviceId: service.checkout.serviceId,
+          title: service.title,
+          priceInCents: service.checkout.priceInCents,
+          mode: 'payment',
+        }),
+      });
+      const data = await res.json();
+      if (data && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setCheckoutNote(
+        'Pagamento online ainda sem chave configurada neste ambiente. Fale comigo pelo WhatsApp que eu envio o link de pagamento do teste de R$ 9,90.',
+      );
+    } catch (err) {
+      setCheckoutNote('Não foi possível abrir o checkout agora. Fale comigo pelo WhatsApp para ativar o teste de R$ 9,90.');
+    } finally {
+      setCheckoutServiceId(null);
     }
   };
 
@@ -652,18 +689,40 @@ export function ServiceVitrineScreen({
                   ))}
                 </dl>
 
+                {service.checkout && (
+                  <button
+                    type="button"
+                    onClick={() => startServiceCheckout(service)}
+                    disabled={checkoutServiceId === service.checkout.serviceId}
+                    className="mt-6 flex items-center justify-center gap-2 px-4 py-3 text-[11px] uppercase tracking-[0.16em]"
+                    style={{ backgroundColor: ACCENT, color: PAPER, borderRadius: 0 }}
+                  >
+                    {checkoutServiceId === service.checkout.serviceId
+                      ? 'Abrindo checkout…'
+                      : service.checkout.cta}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => openWhatsApp(service.message)}
-                  className="mt-6 flex items-center justify-center gap-2 px-4 py-3 text-[11px] uppercase tracking-[0.16em]"
+                  className={`${service.checkout ? 'mt-3' : 'mt-6'} flex items-center justify-center gap-2 px-4 py-3 text-[11px] uppercase tracking-[0.16em]`}
                   style={hairline({ borderWidth: 1, borderRadius: 0, borderColor: INK })}
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  Solicitar orçamento no WhatsApp
+                  {service.checkout ? 'Tirar dúvidas no WhatsApp' : 'Solicitar orçamento no WhatsApp'}
                 </button>
               </article>
             ))}
           </div>
+
+          {checkoutNote && (
+            <p
+              className="mt-6 max-w-[80ch] py-3 pl-4 text-[12px] leading-[1.7]"
+              style={{ ...hairline({ borderWidth: 0, borderLeftWidth: 2, borderColor: ACCENT }), color: INK }}
+            >
+              {checkoutNote}
+            </p>
+          )}
         </section>
 
         {/* ---- Tabela de pacotes ---- */}
